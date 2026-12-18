@@ -98,6 +98,7 @@ header h1 {
   cursor: pointer;
   transition: all 0.25s;
   text-align: center;
+  position: relative;
 }
 .choice:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
 .choice.selected {
@@ -107,6 +108,18 @@ header h1 {
 }
 .choice h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; margin-bottom: 0.3rem; }
 .choice p { font-size: 0.85rem; opacity: 0.85; }
+.details-btn {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--gold);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+.choice.selected .details-btn { color: var(--gold-soft); }
 .journey-bar {
   background: rgba(10,22,40,0.85);
   color: var(--gold-soft);
@@ -164,6 +177,58 @@ footer a { color: var(--gold); text-decoration: none; }
   font-weight: 500;
   text-decoration: none;
 }
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,22,40,0.75);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal.open { display: flex; }
+.modal-content {
+  background: var(--ivory);
+  max-width: 560px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 6px;
+  padding: 1.5rem;
+  position: relative;
+  border-top: 3px solid var(--gold);
+}
+.modal-content img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+.modal-content h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+.rec {
+  background: #fff8e7;
+  border-left: 3px solid var(--gold);
+  padding: 0.8rem 1rem;
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+}
+.close-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--muted);
+}
 @media (max-width: 600px) {
   .stage { padding: 1.4rem 1rem; }
   .choice-grid { grid-template-columns: 1fr; }
@@ -198,14 +263,17 @@ footer a { color: var(--gold); text-decoration: none; }
       <div class="choice" data-theme="paris" data-key="dining-paris" data-value="Le Jules Verne" onclick="selectChoice(this)">
         <h3>Le Jules Verne</h3>
         <p>Michelin-starred fine dining inside the Eiffel Tower. Once-in-a-lifetime views. Formal and special.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-jules')">View photo, menu & recommendation</button>
       </div>
       <div class="choice" data-theme="paris" data-key="dining-paris" data-value="Madame Brasserie" onclick="selectChoice(this)">
         <h3>Madame Brasserie</h3>
         <p>Relaxed contemporary French on the 1st floor of the Tower. Strong views, more approachable.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-madame')">View photo, menu & recommendation</button>
       </div>
       <div class="choice" data-theme="paris" data-key="dining-paris" data-value="Café de l'Homme" onclick="selectChoice(this)">
         <h3>Café de l'Homme</h3>
         <p>Classic terrace views of the Tower from Trocadéro. Lively and elegant.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-cafe')">View photo, menu & recommendation</button>
       </div>
     </div>
     <h3 style="margin-top:1.2rem;">Paris Hotel</h3>
@@ -246,11 +314,13 @@ footer a { color: var(--gold); text-decoration: none; }
     <div class="choice-grid">
       <div class="choice" data-theme="normandy" data-key="dining-normandy" data-value="L'Alcôve" onclick="selectChoice(this)">
         <h3>L'Alcôve (Bayeux)</h3>
-        <p>High-quality modern French / bistronomic. Cozy, well-reviewed.</p>
+        <p>High-quality modern French / bistronomic. Cozy, well-reviewed. Bib Gourmand.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-alcove')">View photo, menu & recommendation</button>
       </div>
       <div class="choice" data-theme="normandy" data-key="dining-normandy" data-value="La Rapière" onclick="selectChoice(this)">
         <h3>La Rapière (Bayeux)</h3>
-        <p>Traditional French / Norman dishes. Classic regional flavors.</p>
+        <p>Traditional French / Norman dishes with modern touches. Historic setting.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-rapiere')">View photo, menu & recommendation</button>
       </div>
     </div>
   </section>
@@ -262,14 +332,17 @@ footer a { color: var(--gold); text-decoration: none; }
       <div class="choice" data-theme="scotland" data-key="dining-scotland" data-value="The Witchery" onclick="selectChoice(this)">
         <h3>The Witchery by the Castle</h3>
         <p>Iconic gothic fine dining near Edinburgh Castle. Memorable and atmospheric.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-witchery')">View photo, menu & recommendation</button>
       </div>
       <div class="choice" data-theme="scotland" data-key="dining-scotland" data-value="Dishoom" onclick="selectChoice(this)">
         <h3>Dishoom Edinburgh</h3>
         <p>Lively Bombay-style café. Fun for groups, excellent sharing plates.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-dishoom')">View photo, menu & recommendation</button>
       </div>
       <div class="choice" data-theme="scotland" data-key="dining-scotland" data-value="St Andrews local" onclick="selectChoice(this)">
         <h3>St Andrews Local</h3>
         <p>Settle straight into the town near the Old Course. Casual or local restaurant.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-standrews')">View notes & local tips</button>
       </div>
     </div>
     <div class="summary-box">
@@ -299,10 +372,12 @@ footer a { color: var(--gold); text-decoration: none; }
       <div class="choice" data-theme="london" data-key="dining-london" data-value="St. John" onclick="selectChoice(this)">
         <h3>St. John</h3>
         <p>Iconic nose-to-tail British cooking. Influential and excellent.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-stjohn')">View photo, menu & recommendation</button>
       </div>
       <div class="choice" data-theme="london" data-key="dining-london" data-value="Rules" onclick="selectChoice(this)">
         <h3>Rules</h3>
         <p>London’s oldest restaurant (1798). Classic game, pies, historic setting.</p>
+        <button class="details-btn" onclick="event.stopPropagation(); openModal('modal-rules')">View photo, menu & recommendation</button>
       </div>
     </div>
   </section>
@@ -316,6 +391,117 @@ footer a { color: var(--gold); text-decoration: none; }
     <p>Airbnb near St Andrews: <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank" style="color:var(--navy);border-bottom:1px solid var(--gold);">your reserved stay</a>.</p>
     <button class="btn" onclick="resetJourney()" style="margin-top:1rem;">Start Over</button>
   </section>
+</div>
+
+<!-- Modals -->
+<div class="modal" id="modal-jules">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-jules')">&times;</button>
+    <img src="https://www.restaurants-toureiffel.com/upload/photos/8166/t6.jpg" alt="Le Jules Verne interior with Eiffel views">
+    <h3>Le Jules Verne</h3>
+    <div class="rec"><strong>Why choose it:</strong> Two Michelin stars, private elevator access, and the most iconic dining views in Paris from 125 meters up. A true special-occasion experience with refined cooking by Frédéric Anton.<br><br><strong>Why you might skip it:</strong> Extremely expensive (lunch from ~€190, tasting menus €305–€345), formal dress code, and tables are very hard to book.</div>
+    <p>Menu & prices: <a href="https://www.restaurants-toureiffel.com/en/jules-verne-restaurant/dinner.html" target="_blank">Official dinner menu</a> · <a href="https://www.restaurants-toureiffel.com/en/jules-verne-restaurant/lunch.html" target="_blank">Lunch options</a></p>
+    <button class="btn" onclick="selectFromModal('dining-paris','Le Jules Verne','paris'); closeModal('modal-jules')">Select this restaurant</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-madame">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-madame')">&times;</button>
+    <img src="https://www.familinparis.fr/wp-content/uploads/photos-partenaires/reserver-madame-brasserie-tour-eiffel-@puppets.jpg" alt="Madame Brasserie interior">
+    <h3>Madame Brasserie</h3>
+    <div class="rec"><strong>Why choose it:</strong> Excellent Eiffel Tower views on the 1st floor with more relaxed contemporary French cooking by Thierry Marx. Better value than Jules Verne while still feeling special.<br><br><strong>Why you might skip it:</strong> Still touristy and can feel busy; views are strong but not quite as elevated as Jules Verne.</div>
+    <p>Menu & prices: <a href="https://www.restaurants-toureiffel.com/en/madame-brasserie/at-my-table.html" target="_blank">Official menus & prices</a> (lunch from ~€70, dinner menus higher with drinks packages)</p>
+    <button class="btn" onclick="selectFromModal('dining-paris','Madame Brasserie','paris'); closeModal('modal-madame')">Select this restaurant</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-cafe">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-cafe')">&times;</button>
+    <img src="https://www.cafedelhomme.com/home/hero.jpg" alt="Café de l'Homme terrace with Eiffel Tower">
+    <h3>Café de l'Homme</h3>
+    <div class="rec"><strong>Why choose it:</strong> Beautiful terrace with classic Eiffel Tower views from Trocadéro. Lively atmosphere and solid modern French cooking without needing Tower tickets.<br><br><strong>Why you might skip it:</strong> Views are from outside the Tower rather than inside; can be windy on the terrace.</div>
+    <p>Menu & prices: <a href="https://www.cafedelhomme.com/en/la-carte" target="_blank">Official carte</a> (mains typically €40–70+)</p>
+    <button class="btn" onclick="selectFromModal('dining-paris','Café de l\'Homme','paris'); closeModal('modal-cafe')">Select this restaurant</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-alcove">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-alcove')">&times;</button>
+    <img src="https://cdn.iris-etourism.io/media/calvados_attractivite/RESNOR014V50SKE8/639063140259cc22-800x520.webp" alt="L'Alcôve dining room">
+    <h3>L'Alcôve (Bayeux)</h3>
+    <div class="rec"><strong>Why choose it:</strong> Excellent modern French cooking with seasonal Norman ingredients, cozy atmosphere near the cathedral, and strong value (Bib Gourmand). Menus around €19–44.<br><br><strong>Why you might skip it:</strong> Small and popular, so booking ahead is essential. Menu changes frequently.</div>
+    <p>Menu & info: <a href="https://www.explore-calvados.com/en/restaurant/lalcove/" target="_blank">Official details & rates</a> · Local reviews note strong seasonal dishes.</p>
+    <button class="btn" onclick="selectFromModal('dining-normandy','L\'Alcôve','normandy'); closeModal('modal-alcove')">Select this restaurant</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-rapiere">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-rapiere')">&times;</button>
+    <img src="https://cdn.iris-etourism.io/media/calvados_attractivite/RESNOR014FS0009D/6f08da572f50f7bf-800x520.webp" alt="La Rapière exterior in Bayeux alley">
+    <h3>La Rapière (Bayeux)</h3>
+    <div class="rec"><strong>Why choose it:</strong> Charming historic setting in a medieval alley with contemporary twists on traditional French/Norman cooking. Fixed menus €42–55.<br><br><strong>Why you might skip it:</strong> Slightly more formal; menu leans traditional which may not suit everyone.</div>
+    <p>Menu & prices: <a href="https://www.larapiere.net/fr/carte-menus/" target="_blank">Official menus</a> (Artagnan €42, Athos/Porthos/Aramis €55)</p>
+    <button class="btn" onclick="selectFromModal('dining-normandy','La Rapière','normandy'); closeModal('modal-rapiere')">Select this restaurant</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-witchery">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-witchery')">&times;</button>
+    <img src="https://menuuk.com/wp-content/uploads/2025/08/The-Witchery-by-the-Castle-Menu.webp" alt="The Witchery dining room">
+    <h3>The Witchery by the Castle</h3>
+    <div class="rec"><strong>Why choose it:</strong> Dramatic gothic atmosphere right by Edinburgh Castle. Memorable Scottish produce-focused fine dining in a historic setting.<br><br><strong>Why you might skip it:</strong> Can be pricey and theatrical; some find the style over-the-top. Book ahead.</div>
+    <p>Menu & prices: <a href="https://www.thewitchery.com/menus/a-la-carte/" target="_blank">À la carte menu</a> · Set lunch options available.</p>
+    <button class="btn" onclick="selectFromModal('dining-scotland','The Witchery','scotland'); closeModal('modal-witchery')">Select this restaurant</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-dishoom">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-dishoom')">&times;</button>
+    <img src="https://media-cdn.tripadvisor.com/media/photo-m/1280/22/b9/0c/f6/dishoom-edinburgh.jpg" alt="Dishoom Edinburgh interior">
+    <h3>Dishoom Edinburgh</h3>
+    <div class="rec"><strong>Why choose it:</strong> Fun, lively Bombay café vibe with excellent sharing plates (black daal, chicken ruby, naans). Great for groups and more relaxed after a travel day.<br><br><strong>Why you might skip it:</strong> Very popular so expect waits or reservations; not fine dining.</div>
+    <p>Menu & prices: <a href="https://www.dishoom.com/edinburgh" target="_blank">Official site & menu</a> (most plates £10–20)</p>
+    <button class="btn" onclick="selectFromModal('dining-scotland','Dishoom','scotland'); closeModal('modal-dishoom')">Select this restaurant</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-standrews">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-standrews')">&times;</button>
+    <img src="https://images.squarespace-cdn.com/content/v1/5675d7b05a5668f86eba496c/c14db7f8-819a-46d1-9390-69d3fee17d49/IMG_9857+resize.JPG" alt="St Andrews / Old Course area">
+    <h3>St Andrews Local</h3>
+    <div class="rec"><strong>Why choose it:</strong> Settle directly into the town near the Old Course after your Airbnb check-in. Many solid local pubs and restaurants within walking distance for a casual first night.<br><br><strong>Why you might skip it:</strong> Fewer standout “destination” restaurants compared with Edinburgh; quality varies. Popular spots fill up during The Open.</div>
+    <p>Tips: Check OpenTable or local sites for places like The Seafood Ristorante or classic pubs near the course. Book ahead during tournament week.</p>
+    <button class="btn" onclick="selectFromModal('dining-scotland','St Andrews local','scotland'); closeModal('modal-standrews')">Select this option</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-stjohn">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-stjohn')">&times;</button>
+    <img src="https://media.timeout.com/images/102782747/image.jpg" alt="St. John bone marrow dish">
+    <h3>St. John</h3>
+    <div class="rec"><strong>Why choose it:</strong> Legendary nose-to-tail British cooking pioneered by Fergus Henderson. Iconic dishes like roast bone marrow & parsley salad in a no-frills, white-walled former smokehouse.<br><br><strong>Why you might skip it:</strong> Offal-heavy menu isn’t for everyone; minimalist setting may feel austere to some.</div>
+    <p>Menu & prices: <a href="https://stjohnrestaurant.com/" target="_blank">Official site</a> (daily changing menus; mains often £25–35)</p>
+    <button class="btn" onclick="selectFromModal('dining-london','St. John','london'); closeModal('modal-stjohn')">Select this restaurant</button>
+  </div>
+</div>
+
+<div class="modal" id="modal-rules">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-rules')">&times;</button>
+    <img src="https://rules.co.uk/wp-content/uploads/2024/05/Rules-Restaurant-Side-Tables.jpg" alt="Rules restaurant interior">
+    <h3>Rules</h3>
+    <div class="rec"><strong>Why choose it:</strong> London’s oldest restaurant (est. 1798) with a rich historic interior of paintings, antlers, and red banquettes. Classic British game, pies, and puddings.<br><br><strong>Why you might skip it:</strong> Traditional (sometimes old-fashioned) cooking; touristy location in Covent Garden.</div>
+    <p>Menu & prices: <a href="https://rules.co.uk/our-menus/" target="_blank">Official menus</a> (mains roughly £27–55; steak & kidney pie/pudding classics)</p>
+    <button class="btn" onclick="selectFromModal('dining-london','Rules','london'); closeModal('modal-rules')">Select this restaurant</button>
+  </div>
 </div>
 
 <footer>
@@ -365,6 +551,19 @@ function selectChoice(el) {
   updatePath();
 }
 
+function selectFromModal(key, value, theme) {
+  const el = document.querySelector(`[data-key="${key}"][data-value="${value}"]`);
+  if (el) selectChoice(el);
+}
+
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
 function restore() {
   Object.entries(prefs).forEach(([k,v]) => {
     if (k.endsWith('_theme')) return;
@@ -381,6 +580,13 @@ function resetJourney() {
 }
 
 window.onload = restore;
+
+// Close modal on backdrop click
+document.querySelectorAll('.modal').forEach(m => {
+  m.addEventListener('click', e => {
+    if (e.target === m) m.classList.remove('open');
+  });
+});
 </script>
 </body>
 </html>
