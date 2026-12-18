@@ -1,782 +1,386 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>France → Scotland (The Open) → London | July 12–22, 2027</title>
-  <style>
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap');
-  :root {
-    --navy: #0a1628;
-    --navy-light: #132238;
-    --gold: #c9a227;
-    --gold-soft: #e8d5a3;
-    --ivory: #faf8f5;
-    --cream: #f4f0e8;
-    --text: #1a1a1a;
-    --muted: #5c5c5c;
-    --white: #ffffff;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
-    line-height: 1.7;
-    color: var(--text);
-    background: var(--ivory);
-    font-weight: 300;
-  }
-  header {
-    background: linear-gradient(160deg, var(--navy) 0%, #0f2340 50%, #1a3a5c 100%);
-    color: var(--white);
-    padding: 5rem 2rem 4rem;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(201,162,39,0.15)"/></svg>') repeat;
-    opacity: 0.4;
-  }
-  header h1 {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: clamp(2.4rem, 6vw, 4rem);
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    margin-bottom: 0.5rem;
-    position: relative;
-  }
-  header p {
-    font-size: 1.15rem;
-    opacity: 0.9;
-    margin: 0.4rem 0;
-    letter-spacing: 0.02em;
-    position: relative;
-  }
-  header .gold-line {
-    width: 80px;
-    height: 2px;
-    background: var(--gold);
-    margin: 1.5rem auto;
-  }
-  .container { max-width: 1000px; margin: 0 auto; padding: 3rem 1.5rem; }
-  .overview, .tips, .notes {
-    background: var(--white);
-    border-radius: 4px;
-    padding: 2.5rem 2.2rem;
-    margin-bottom: 2.5rem;
-    box-shadow: 0 4px 30px rgba(10,22,40,0.06);
-    border: 1px solid rgba(201,162,39,0.15);
-  }
-  h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.1rem;
-    color: var(--navy);
-    font-weight: 500;
-    margin-bottom: 1.2rem;
-    letter-spacing: 0.02em;
-  }
-  h2::after {
-    content: '';
-    display: block;
-    width: 50px;
-    height: 2px;
-    background: var(--gold);
-    margin-top: 0.6rem;
-  }
-  h3 {
-    font-family: 'Cormorant Garamond', serif;
-    color: var(--navy);
-    font-size: 1.4rem;
-    margin: 1.5rem 0 0.6rem;
-    font-weight: 500;
-  }
-  .day {
-    background: var(--white);
-    border-radius: 4px;
-    padding: 2rem 2rem 1.8rem;
-    margin-bottom: 1.8rem;
-    box-shadow: 0 2px 20px rgba(10,22,40,0.05);
-    border-left: 4px solid var(--gold);
-  }
-  .day-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 0.8rem; }
-  .day-date {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.45rem;
-    font-weight: 600;
-    color: var(--navy);
-  }
-  .day-location {
-    background: var(--navy);
-    color: var(--gold-soft);
-    padding: 0.3rem 1rem;
-    border-radius: 2px;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-weight: 500;
-  }
-  ul { margin: 0.8rem 0 1rem 1.2rem; }
-  li { margin-bottom: 0.5rem; }
-  a { color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gold); transition: 0.2s; }
-  a:hover { color: var(--gold); border-bottom-color: transparent; }
-  .btn {
-    display: inline-block;
-    background: transparent;
-    color: var(--navy) !important;
-    padding: 0.5rem 1.1rem;
-    border: 1px solid var(--gold);
-    border-radius: 2px;
-    font-size: 0.85rem;
-    margin: 0.3rem 0.4rem 0.3rem 0;
-    text-decoration: none;
-    cursor: pointer;
-    letter-spacing: 0.03em;
-    transition: all 0.2s;
-    font-weight: 400;
-  }
-  .btn:hover {
-    background: var(--navy);
-    color: var(--gold-soft) !important;
-    border-color: var(--navy);
-  }
-  .highlight {
-    background: linear-gradient(135deg, #fffdf8, #faf6ee);
-    border-left: 3px solid var(--gold);
-    padding: 1.2rem 1.4rem;
-    margin: 1.2rem 0;
-    border-radius: 0 4px 4px 0;
-  }
-  .poll {
-    background: var(--cream);
-    padding: 1.3rem 1.4rem;
-    border-radius: 4px;
-    margin: 1.2rem 0;
-    border: 1px solid rgba(201,162,39,0.2);
-  }
-  .poll label { display: block; margin: 0.5rem 0; cursor: pointer; }
-  .modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    left: 0; top: 0;
-    width: 100%; height: 100%;
-    background: rgba(10,22,40,0.75);
-    justify-content: center;
-    align-items: center;
-    backdrop-filter: blur(4px);
-  }
-  .modal.open { display: flex !important; }
-  .modal-content {
-    background: var(--white);
-    padding: 2rem 1.8rem;
-    border-radius: 4px;
-    max-width: 560px;
-    width: 92%;
-    max-height: 85vh;
-    overflow-y: auto;
-    position: relative;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-    border-top: 3px solid var(--gold);
-  }
-  .close {
-    position: absolute;
-    right: 1.2rem;
-    top: 0.8rem;
-    font-size: 1.6rem;
-    cursor: pointer;
-    color: var(--muted);
-    line-height: 1;
-  }
-  .close:hover { color: var(--navy); }
-  .modal-content img {
-    width: 100%;
-    height: auto;
-    border-radius: 2px;
-    margin: 0.8rem 0;
-  }
-  .rec {
-    background: #fffdf8;
-    padding: 1rem 1.1rem;
-    border-radius: 2px;
-    margin-bottom: 1.2rem;
-    border-left: 3px solid var(--gold);
-    font-size: 0.95rem;
-  }
-  footer {
-    background: var(--navy);
-    color: var(--gold-soft);
-    text-align: center;
-    padding: 3rem 1.5rem;
-    margin-top: 3rem;
-    font-size: 0.9rem;
-  }
-  footer a { color: var(--gold); border-bottom-color: var(--gold); }
-  footer a:hover { color: var(--white); }
-  .donate-btn {
-    display: inline-block;
-    margin-top: 1rem;
-    background: var(--gold);
-    color: var(--navy) !important;
-    padding: 0.7rem 1.6rem;
-    border: none;
-    border-radius: 2px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-decoration: none;
-  }
-  .donate-btn:hover { background: var(--gold-soft); }
-  @media (max-width: 600px) {
-    header { padding: 3.5rem 1.2rem 2.5rem; }
-    .container { padding: 2rem 1rem; }
-    .day, .overview, .tips, .notes { padding: 1.5rem 1.2rem; }
-    .day-header { flex-direction: column; gap: 0.4rem; }
-  }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Adventure · France → Scotland → London · July 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --gold: #c9a227;
+  --gold-soft: #e8d5a3;
+  --ivory: #faf8f5;
+  --cream: #f4f0e8;
+  --text: #1a1a1a;
+  --muted: #5c5c5c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  background: #0a1628;
+  min-height: 100vh;
+  font-weight: 300;
+  line-height: 1.65;
+}
+#bg-layers {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  filter: brightness(0.55) saturate(1.1);
+}
+.bg-layer.active { opacity: 0.35; }
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10,22,40,0.55) 0%, rgba(10,22,40,0.75) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+header {
+  text-align: center;
+  padding: 3.5rem 1.5rem 2rem;
+  color: white;
+  position: relative;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.gold-line { width: 70px; height: 2px; background: var(--gold); margin: 1rem auto; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 1.2rem 4rem; }
+.stage {
+  background: rgba(250,248,245,0.92);
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
+  padding: 2rem 1.8rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+  border-top: 3px solid var(--gold);
+}
+.stage h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.9rem;
+  color: var(--navy);
+  margin-bottom: 0.6rem;
+}
+.stage h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 0.4rem;
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.choice {
+  background: white;
+  border: 1px solid rgba(201,162,39,0.4);
+  border-radius: 4px;
+  padding: 1.2rem 1rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-align: center;
+}
+.choice:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.choice.selected {
+  background: var(--navy);
+  color: white;
+  border-color: var(--gold);
+}
+.choice h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; margin-bottom: 0.3rem; }
+.choice p { font-size: 0.85rem; opacity: 0.85; }
+.journey-bar {
+  background: rgba(10,22,40,0.85);
+  color: var(--gold-soft);
+  padding: 0.8rem 1.2rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+.journey-bar .tag {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.15rem 0.6rem;
+  border-radius: 2px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.btn {
+  display: inline-block;
+  background: transparent;
+  color: var(--navy);
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  font-size: 0.82rem;
+  margin: 0.25rem 0.3rem 0.25rem 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.btn:hover, .btn.selected { background: var(--navy); color: var(--gold-soft); border-color: var(--navy); }
+.summary-box {
+  background: linear-gradient(135deg, #fffdf8, #faf6ee);
+  border-left: 3px solid var(--gold);
+  padding: 1rem 1.2rem;
+  margin: 1rem 0;
+  border-radius: 0 4px 4px 0;
+}
+footer {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: var(--gold-soft);
+  font-size: 0.85rem;
+}
+footer a { color: var(--gold); text-decoration: none; }
+.donate-btn {
+  display: inline-block;
+  margin-top: 0.8rem;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 0.6rem 1.4rem;
+  border-radius: 2px;
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .stage { padding: 1.4rem 1rem; }
+  .choice-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
-  <header>
-    <h1>France → Scotland → London</h1>
-    <p>Paris · Normandy · The Open at St Andrews · London</p>
-    <p><strong>July 12 – 22, 2027</strong></p>
-    <p>Arrive Paris CDG morning Monday · Depart London Heathrow Thursday</p>
-    <div class="gold-line"></div>
-  </header>
+<div id="bg-layers">
+  <div class="bg-layer" id="bg-paris" style="background-image:url('https://kissinparis.com/wp-content/uploads/2026/03/Cafe-de-lHomme-Paris-Restaurant-Eiffel-View.webp')"></div>
+  <div class="bg-layer" id="bg-normandy" style="background-image:url('https://migaku-cms-assets.migaku.com/normandy_itinerary_d_day_beaches_mont_saint_michel_camembert_04b27a0adb/normandy_itinerary_d_day_beaches_mont_saint_michel_camembert_04b27a0adb.jpg')"></div>
+  <div class="bg-layer" id="bg-scotland" style="background-image:url('https://images.squarespace-cdn.com/content/v1/5675d7b05a5668f86eba496c/c14db7f8-819a-46d1-9390-69d3fee17d49/IMG_9857+resize.JPG')"></div>
+  <div class="bg-layer" id="bg-london" style="background-image:url('https://images.trvl-media.com/place/2114/38b331d9-9e03-4cb6-ad37-890fe48a11aa.jpg')"></div>
+</div>
+<div id="overlay"></div>
 
-  <div class="container">
-    <section class="overview">
-      <h2>Trip Overview</h2>
-      <p>A balanced 11-day itinerary starting in Paris, exploring Normandy by rental car, attending <strong>The 155th Open</strong> at St Andrews, then finishing with classic London experiences (including the Harry Potter Studio Tour).</p>
-      <div class="highlight">
-        <strong>Weekend Stay (Scotland):</strong> 
-        <a class="btn" href="https://www.airbnb.com/rooms/1418878594262188488?adults=1&s=67&unique_share_id=26fc3c1c-3088-43bc-b98f-cd0ae8d186c8" target="_blank">Airbnb near St Andrews</a>
-        — check-in around Friday 16 July, depart Monday morning 19 July.
+<header>
+  <h1>Choose Your Journey</h1>
+  <p>France · Normandy · The Open at St Andrews · London</p>
+  <p style="font-size:1.05rem; opacity:0.9;">July 12–22, 2027 · Confirmation FC27Y0</p>
+  <div class="gold-line"></div>
+</header>
+
+<div class="container">
+  <div class="journey-bar" id="journey-bar">
+    <strong>Your Path:</strong> <span id="path-tags">Begin your adventure below</span>
+  </div>
+
+  <section class="stage" id="stage-paris">
+    <h2>Paris Arrival — July 12</h2>
+    <p>You land at CDG in the morning. After the Louvre and the Eiffel Tower, where will you dine as the city lights up?</p>
+    <div class="choice-grid">
+      <div class="choice" data-theme="paris" data-key="dining-paris" data-value="Le Jules Verne" onclick="selectChoice(this)">
+        <h3>Le Jules Verne</h3>
+        <p>Michelin-starred fine dining inside the Eiffel Tower. Once-in-a-lifetime views. Formal and special.</p>
       </div>
-      <p><strong>Key logistics:</strong> Prefer automatic transmission rental car in France. Book all major timed-entry tickets well in advance (especially The Open, Louvre, Eiffel Tower, and Harry Potter Studio Tour).</p>
-      <p><strong>Voting note:</strong> On all polls below, you can vote as many times as you like and for multiple options. Votes are stored locally in your browser for discussion.</p>
-    </section>
-
-    <section class="overview">
-      <h2>Flights (United Airlines)</h2>
-      <div class="highlight">
-        <strong>Confirmation number:</strong> FC27Y0<br>
-        <strong>Passenger last name:</strong> Drake<br>
-        <a class="btn" href="https://www.united.com/en/us/manageres/mytrips" target="_blank">Manage reservation on United.com</a>
-        (enter confirmation + last name to view full itinerary, seats, baggage, etc.)
+      <div class="choice" data-theme="paris" data-key="dining-paris" data-value="Madame Brasserie" onclick="selectChoice(this)">
+        <h3>Madame Brasserie</h3>
+        <p>Relaxed contemporary French on the 1st floor of the Tower. Strong views, more approachable.</p>
       </div>
-      <ul>
-        <li><strong>Outbound:</strong> Dallas/Fort Worth (DFW) → Paris Charles de Gaulle (CDG) on United. Departs evening of Sunday, 11 July 2027; arrives morning of Monday, 12 July 2027. Exact flight number and times available via the confirmation link above.</li>
-        <li><strong>Return:</strong> London Heathrow (LHR) → Dallas/Fort Worth (DFW) on United. Departs Thursday, 22 July 2027. Allow ample time for transfer from central London to the airport.</li>
-      </ul>
-      <p>All flight details, baggage info, seat assignments, and any schedule changes can be viewed or managed directly on United’s site using the confirmation number and last name.</p>
-    </section>
-
-    <section>
-      <h2>Day-by-Day Itinerary</h2>
-
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Monday, 12 July 2027</span>
-          <span class="day-location">Paris</span>
-        </div>
-        <p><strong>Arrive Paris CDG morning</strong> via United (confirmation FC27Y0; depart DFW evening of 11 July). See Flights section above for details and manage link.</p>
-        <ul>
-          <li>Transfer to central Paris hotel / apartment.</li>
-          <li>Afternoon: <a href="https://www.louvre.fr/en/" target="_blank">Musée du Louvre</a> — book timed entry via <a href="https://ticket.louvre.fr/en" target="_blank">ticket.louvre.fr</a>. Focus on highlights (Mona Lisa, Winged Victory, Venus de Milo, etc.).</li>
-          <li>Evening: <a href="https://www.toureiffel.paris/en" target="_blank">Eiffel Tower</a> — summit or 2nd floor at sunset / after dark. Book official tickets in advance.</li>
-        </ul>
-        <h3>Dining Options (near Eiffel)</h3>
-        <button class="btn" onclick="openModal('modal-jules')">Le Jules Verne</button>
-        <button class="btn" onclick="openModal('modal-madame')">Madame Brasserie</button>
-        <button class="btn" onclick="openModal('modal-cafehomme')">Café de l'Homme</button>
-        <div class="poll">
-          <p><strong>Poll: Which restaurant should we reserve for July 12 evening?</strong></p>
-          <label><input type="checkbox" value="Le Jules Verne"> Le Jules Verne</label>
-          <label><input type="checkbox" value="Madame Brasserie"> Madame Brasserie</label>
-          <label><input type="checkbox" value="Café de l'Homme"> Café de l'Homme</label>
-          <button class="btn" onclick="vote('poll-paris-day1')">Vote (multiple allowed)</button>
-          <div id="poll-paris-day1-results"></div>
-        </div>
-        <h3>Hotel Options near Eiffel Tower</h3>
-        <button class="btn" onclick="openModal('modal-pullman')">Pullman Paris Tour Eiffel</button>
-        <button class="btn" onclick="openModal('modal-shangri')">Shangri-La Paris</button>
-        <button class="btn" onclick="openModal('modal-mercure')">Mercure Paris Centre Tour Eiffel</button>
-        <div class="poll">
-          <p><strong>Poll: Preferred Paris hotel for night of July 12?</strong></p>
-          <label><input type="checkbox" value="Pullman"> Pullman Paris Tour Eiffel</label>
-          <label><input type="checkbox" value="Shangri-La"> Shangri-La Paris</label>
-          <label><input type="checkbox" value="Mercure"> Mercure Paris Centre Tour Eiffel</label>
-          <button class="btn" onclick="vote('poll-paris-hotel')">Vote</button>
-          <div id="poll-paris-hotel-results"></div>
-        </div>
-        <p>Overnight: Paris.</p>
+      <div class="choice" data-theme="paris" data-key="dining-paris" data-value="Café de l'Homme" onclick="selectChoice(this)">
+        <h3>Café de l'Homme</h3>
+        <p>Classic terrace views of the Tower from Trocadéro. Lively and elegant.</p>
       </div>
-
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Tuesday, 13 July 2027</span>
-          <span class="day-location">Paris → Normandy</span>
-        </div>
-        <ul>
-          <li>Morning: Optional additional Paris time or head out.</li>
-          <li>Pick up rental car (automatic recommended) — CDG or city location.</li>
-          <li>Drive west via <a href="https://claudemonetgiverny.fr/" target="_blank">Claude Monet’s House & Gardens, Giverny</a> (highly recommended stop; book timed tickets).</li>
-          <li>Continue to Normandy. Base around Bayeux or Caen for easy access to D-Day sites.</li>
-        </ul>
-        <h3>Dining Options (Normandy / Bayeux area)</h3>
-        <button class="btn" onclick="openModal('modal-alcove')">L'Alcôve (Bayeux)</button>
-        <button class="btn" onclick="openModal('modal-rapiere')">La Rapière (Bayeux)</button>
-        <div class="poll">
-          <p><strong>Poll: Dinner preference for July 13 in Normandy?</strong></p>
-          <label><input type="checkbox" value="L'Alcôve"> L'Alcôve</label>
-          <label><input type="checkbox" value="La Rapière"> La Rapière</label>
-          <label><input type="checkbox" value="Local bistro"> Local bistro / flexible</label>
-          <button class="btn" onclick="vote('poll-normandy-day2')">Vote</button>
-          <div id="poll-normandy-day2-results"></div>
-        </div>
-        <h3>Accommodation Options (Bayeux / Caen area)</h3>
-        <p>Popular options include hotels near the cathedral in Bayeux or modern stays in Caen. Research via Booking.com or official sites.</p>
-        <div class="poll">
-          <p><strong>Poll: Preferred base for Normandy nights (13-15)?</strong></p>
-          <label><input type="checkbox" value="Bayeux hotel"> Bayeux (near cathedral)</label>
-          <label><input type="checkbox" value="Caen hotel"> Caen</label>
-          <label><input type="checkbox" value="Airbnb"> Airbnb / rental</label>
-          <button class="btn" onclick="vote('poll-normandy-hotel')">Vote</button>
-          <div id="poll-normandy-hotel-results"></div>
-        </div>
-        <p>Overnight: Normandy.</p>
+    </div>
+    <h3 style="margin-top:1.2rem;">Paris Hotel</h3>
+    <div class="choice-grid">
+      <div class="choice" data-theme="paris" data-key="hotel-paris" data-value="Pullman" onclick="selectChoice(this)">
+        <h3>Pullman Paris Tour Eiffel</h3>
+        <p>Closest large hotel to the Tower. Modern, many rooms with views.</p>
       </div>
-
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Wednesday, 14 July 2027</span>
-          <span class="day-location">Normandy Beaches</span>
-        </div>
-        <ul>
-          <li>D-Day landing beaches and memorials.</li>
-          <li>Priority stops: <a href="https://www.abmc.gov/normandy" target="_blank">Normandy American Cemetery</a> (Colleville-sur-Mer), Omaha Beach, Pointe du Hoc, Utah Beach / Sainte-Mère-Église.</li>
-          <li>Note: Bayeux Tapestry is on loan to the British Museum until 11 July 2027 and the new Bayeux museum opens later in 2027 — unavailable during this trip.</li>
-        </ul>
-        <div class="poll">
-          <p><strong>Poll: Dinner near beaches or return to base?</strong></p>
-          <label><input type="checkbox" value="Local seafood"> Local seafood near beaches</label>
-          <label><input type="checkbox" value="Return to Bayeux"> Return to Bayeux restaurant</label>
-          <button class="btn" onclick="vote('poll-beaches')">Vote</button>
-          <div id="poll-beaches-results"></div>
-        </div>
-        <p>Overnight: Normandy.</p>
+      <div class="choice" data-theme="paris" data-key="hotel-paris" data-value="Shangri-La" onclick="selectChoice(this)">
+        <h3>Shangri-La Paris</h3>
+        <p>Luxury palace hotel with exceptional Eiffel views.</p>
       </div>
-
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Thursday, 15 July 2027</span>
-          <span class="day-location">Mont-Saint-Michel</span>
-        </div>
-        <ul>
-          <li>Full day at <a href="https://www.ot-montsaintmichel.com/en/" target="_blank">Mont-Saint-Michel</a>. Arrive early or later in the day to avoid peak crowds. Park in the official lots and walk or take the shuttle.</li>
-          <li>Explore the abbey and surrounding bay.</li>
-          <li>Return toward Paris / airport area in the evening or stay one more night in Normandy.</li>
-        </ul>
-        <div class="poll">
-          <p><strong>Poll: Dining at Mont-Saint-Michel or elsewhere?</strong></p>
-          <label><input type="checkbox" value="On the island"> Restaurant on the island</label>
-          <label><input type="checkbox" value="Nearby"> Nearby mainland</label>
-          <button class="btn" onclick="vote('poll-msm')">Vote</button>
-          <div id="poll-msm-results"></div>
-        </div>
-        <p>Overnight: Normandy or near CDG.</p>
+      <div class="choice" data-theme="paris" data-key="hotel-paris" data-value="Mercure" onclick="selectChoice(this)">
+        <h3>Mercure Tour Eiffel</h3>
+        <p>Solid 4-star option very close to the Tower. More moderate.</p>
       </div>
+    </div>
+  </section>
 
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Friday, 16 July 2027</span>
-          <span class="day-location">Fly to Edinburgh → St Andrews</span>
-        </div>
-        <ul>
-          <li>Return rental car. Fly Paris CDG → Edinburgh (EDI).</li>
-          <li>Transfer (train + bus, or car hire / transfer) to St Andrews area.</li>
-          <li>Check into Airbnb near St Andrews for the weekend of The Open.</li>
-        </ul>
-        <h3>Dining Options (Edinburgh or St Andrews)</h3>
-        <button class="btn" onclick="openModal('modal-witchery')">The Witchery by the Castle</button>
-        <button class="btn" onclick="openModal('modal-dishoom')">Dishoom Edinburgh</button>
-        <div class="poll">
-          <p><strong>Poll: Dinner on arrival in Scotland?</strong></p>
-          <label><input type="checkbox" value="Edinburgh"> Edinburgh (e.g. Witchery or Dishoom)</label>
-          <label><input type="checkbox" value="St Andrews"> St Andrews local</label>
-          <button class="btn" onclick="vote('poll-scotland-arrive')">Vote</button>
-          <div id="poll-scotland-arrive-results"></div>
-        </div>
-        <p>Overnight: Airbnb (St Andrews area).</p>
+  <section class="stage" id="stage-normandy">
+    <h2>Normandy — July 13–15</h2>
+    <p>Rental car west to Bayeux or Caen. D-Day beaches, Mont-Saint-Michel. Where will you base yourself?</p>
+    <div class="choice-grid">
+      <div class="choice" data-theme="normandy" data-key="base-normandy" data-value="Bayeux" onclick="selectChoice(this)">
+        <h3>Bayeux</h3>
+        <p>Charming town near the cathedral. Easy access to beaches and sites. Great restaurants.</p>
       </div>
-
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Saturday 17 & Sunday 18 July 2027</span>
-          <span class="day-location">The Open — St Andrews</span>
-        </div>
-        <div class="highlight">
-          <strong>The 155th Open Championship</strong> at the Old Course, St Andrews (11–18 July 2027).<br>
-          Official site: <a href="https://www.theopen.com/st-andrews-2027" target="_blank">theopen.com/st-andrews-2027</a>
-        </div>
-        <ul>
-          <li>Attend the weekend rounds (book tickets / hospitality as available).</li>
-          <li>Enjoy St Andrews town, the Old Course, and surrounding area.</li>
-          <li>Stay at the same Airbnb both nights.</li>
-        </ul>
-        <div class="poll">
-          <p><strong>Poll: Dining preference during The Open weekend?</strong></p>
-          <label><input type="checkbox" value="St Andrews restaurants"> St Andrews restaurants</label>
-          <label><input type="checkbox" value="Pub / casual"> Pub / casual near course</label>
-          <label><input type="checkbox" value="Cook at Airbnb"> Cook at Airbnb</label>
-          <button class="btn" onclick="vote('poll-open')">Vote</button>
-          <div id="poll-open-results"></div>
-        </div>
-        <p>Overnight: Airbnb.</p>
+      <div class="choice" data-theme="normandy" data-key="base-normandy" data-value="Caen" onclick="selectChoice(this)">
+        <h3>Caen</h3>
+        <p>Larger city base. Modern hotels, good transport connections.</p>
       </div>
-
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Monday, 19 July 2027</span>
-          <span class="day-location">Fly to London</span>
-        </div>
-        <ul>
-          <li>Morning: Depart Airbnb → Edinburgh Airport.</li>
-          <li>Fly EDI → London (LHR or LCY).</li>
-          <li>Afternoon/evening: Settle into London hotel. Optional light sightseeing or Thames walk.</li>
-        </ul>
-        <p>Overnight: London.</p>
+      <div class="choice" data-theme="normandy" data-key="base-normandy" data-value="Airbnb" onclick="selectChoice(this)">
+        <h3>Airbnb / Rental</h3>
+        <p>More space and local feel. Flexible for the group.</p>
       </div>
-
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Tuesday, 20 July 2027</span>
-          <span class="day-location">London Highlights</span>
-        </div>
-        <ul>
-          <li><a href="https://www.hrp.org.uk/tower-of-london/" target="_blank">Tower of London</a> (Crown Jewels, Yeoman Warder tour) — book timed tickets.</li>
-          <li><a href="https://www.westminster-abbey.org/" target="_blank">Westminster Abbey</a>.</li>
-          <li>Buckingham Palace exterior / Changing of the Guard (check schedule).</li>
-          <li>Optional: London Eye, Thames river cruise, or Covent Garden / Soho evening.</li>
-        </ul>
-        <h3>Dining Options (London)</h3>
-        <button class="btn" onclick="openModal('modal-stjohn')">St. John</button>
-        <button class="btn" onclick="openModal('modal-rules')">Rules</button>
-        <div class="poll">
-          <p><strong>Poll: Dinner for July 20 in London?</strong></p>
-          <label><input type="checkbox" value="St. John"> St. John (British)</label>
-          <label><input type="checkbox" value="Rules"> Rules (classic)</label>
-          <label><input type="checkbox" value="Other"> Other / flexible</label>
-          <button class="btn" onclick="vote('poll-london-day1')">Vote</button>
-          <div id="poll-london-day1-results"></div>
-        </div>
-        <h3>London Hotel Options</h3>
-        <p>Central locations near major sites recommended (e.g. near Covent Garden, Westminster, or South Bank).</p>
-        <div class="poll">
-          <p><strong>Poll: Preferred London hotel area?</strong></p>
-          <label><input type="checkbox" value="Central / Westminster"> Central / Westminster</label>
-          <label><input type="checkbox" value="Covent Garden"> Covent Garden / Soho</label>
-          <label><input type="checkbox" value="South Bank"> South Bank</label>
-          <button class="btn" onclick="vote('poll-london-hotel')">Vote</button>
-          <div id="poll-london-hotel-results"></div>
-        </div>
-        <p>Overnight: London.</p>
+    </div>
+    <h3 style="margin-top:1rem;">Dinner on arrival night</h3>
+    <div class="choice-grid">
+      <div class="choice" data-theme="normandy" data-key="dining-normandy" data-value="L'Alcôve" onclick="selectChoice(this)">
+        <h3>L'Alcôve (Bayeux)</h3>
+        <p>High-quality modern French / bistronomic. Cozy, well-reviewed.</p>
       </div>
-
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Wednesday, 21 July 2027</span>
-          <span class="day-location">Harry Potter or Day Trip</span>
-        </div>
-        <p><strong>Primary recommendation:</strong> <a href="https://www.wbstudiotour.co.uk/" target="_blank">Warner Bros. Studio Tour London – The Making of Harry Potter</a> (Leavesden). Book months in advance — slots sell out.</p>
-        <p><strong>Alternative / optional day trip:</strong> <a href="https://www.english-heritage.org.uk/visit/places/stonehenge/" target="_blank">Stonehenge</a> + <a href="https://www.romanbaths.co.uk/" target="_blank">Roman Baths in Bath</a> (possible as a long day tour or self-drive).</p>
-        <div class="poll">
-          <p><strong>Poll: Evening dining after Harry Potter / day trip?</strong></p>
-          <label><input type="checkbox" value="Central London"> Central London restaurant</label>
-          <label><input type="checkbox" value="Casual"> Casual near hotel</label>
-          <button class="btn" onclick="vote('poll-london-day2')">Vote</button>
-          <div id="poll-london-day2-results"></div>
-        </div>
-        <p>Overnight: London.</p>
+      <div class="choice" data-theme="normandy" data-key="dining-normandy" data-value="La Rapière" onclick="selectChoice(this)">
+        <h3>La Rapière (Bayeux)</h3>
+        <p>Traditional French / Norman dishes. Classic regional flavors.</p>
       </div>
+    </div>
+  </section>
 
-      <div class="day">
-        <div class="day-header">
-          <span class="day-date">Thursday, 22 July 2027</span>
-          <span class="day-location">Depart LHR</span>
-        </div>
-        <ul>
-          <li>Morning departure from London Heathrow (LHR) back to DFW on United (confirmation FC27Y0). Allow ample time for transfer and security.</li>
-        </ul>
+  <section class="stage" id="stage-scotland">
+    <h2>Scotland & The Open — July 16–18</h2>
+    <p>Fly to Edinburgh, then to the Airbnb near St Andrews for the weekend of The Open. How do you want to spend arrival evening?</p>
+    <div class="choice-grid">
+      <div class="choice" data-theme="scotland" data-key="dining-scotland" data-value="The Witchery" onclick="selectChoice(this)">
+        <h3>The Witchery by the Castle</h3>
+        <p>Iconic gothic fine dining near Edinburgh Castle. Memorable and atmospheric.</p>
       </div>
-    </section>
+      <div class="choice" data-theme="scotland" data-key="dining-scotland" data-value="Dishoom" onclick="selectChoice(this)">
+        <h3>Dishoom Edinburgh</h3>
+        <p>Lively Bombay-style café. Fun for groups, excellent sharing plates.</p>
+      </div>
+      <div class="choice" data-theme="scotland" data-key="dining-scotland" data-value="St Andrews local" onclick="selectChoice(this)">
+        <h3>St Andrews Local</h3>
+        <p>Settle straight into the town near the Old Course. Casual or local restaurant.</p>
+      </div>
+    </div>
+    <div class="summary-box">
+      <strong>The 155th Open</strong> at the Old Course, St Andrews (July 17–18). Weekend stay at your Airbnb.
+    </div>
+  </section>
 
-    <section class="tips">
-      <h2>Booking & Practical Tips</h2>
-      <ul>
-        <li><strong>Tickets to book early:</strong> The Open (ballot/hospitality), Louvre timed entry, Eiffel Tower, Harry Potter Studio Tour, Tower of London, Mont-Saint-Michel parking if driving.</li>
-        <li><strong>Rental car:</strong> Automatic preferred; pick up near CDG or in Paris on the 13th, return on the 16th before flight.</li>
-        <li><strong>Transport between cities:</strong> Flights Paris–Edinburgh and Edinburgh–London are short and frequent. Book once dates are fixed.</li>
-        <li><strong>Weather in July:</strong> Pleasant but pack layers and rain jacket for Scotland and Normandy.</li>
-        <li><strong>Walking:</strong> All destinations involve significant walking — comfortable shoes essential.</li>
-      </ul>
-    </section>
+  <section class="stage" id="stage-london">
+    <h2>London — July 19–22</h2>
+    <p>Fly to London. First-timer highlights (Tower of London, Westminster Abbey) plus Harry Potter Studio Tour. Where will you stay and dine?</p>
+    <div class="choice-grid">
+      <div class="choice" data-theme="london" data-key="area-london" data-value="Central / Westminster" onclick="selectChoice(this)">
+        <h3>Central / Westminster</h3>
+        <p>Walking distance to major sites and the Thames.</p>
+      </div>
+      <div class="choice" data-theme="london" data-key="area-london" data-value="Covent Garden / Soho" onclick="selectChoice(this)">
+        <h3>Covent Garden / Soho</h3>
+        <p>Lively evenings, restaurants, and theater nearby.</p>
+      </div>
+      <div class="choice" data-theme="london" data-key="area-london" data-value="South Bank" onclick="selectChoice(this)">
+        <h3>South Bank</h3>
+        <p>River views, modern hotels, easy access to attractions.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:1rem;">Dinner choice</h3>
+    <div class="choice-grid">
+      <div class="choice" data-theme="london" data-key="dining-london" data-value="St. John" onclick="selectChoice(this)">
+        <h3>St. John</h3>
+        <p>Iconic nose-to-tail British cooking. Influential and excellent.</p>
+      </div>
+      <div class="choice" data-theme="london" data-key="dining-london" data-value="Rules" onclick="selectChoice(this)">
+        <h3>Rules</h3>
+        <p>London’s oldest restaurant (1798). Classic game, pies, historic setting.</p>
+      </div>
+    </div>
+  </section>
 
-    <section class="notes">
-      <h2>Notes</h2>
-      <p>This is a framework itinerary. Adjust pacing based on energy, interests, and exact flight times. All major attractions have official websites linked above — always book through official channels to avoid scams.</p>
-      <p>Airbnb link for the St Andrews weekend stay is included at the top of the overview.</p>
-      <p>Dining and hotel suggestions are popular, highly rated options. Click buttons for more info (popups). Polls allow multiple votes — use them to discuss preferences!</p>
-    </section>
-  </div>
+  <section class="stage" id="stage-summary">
+    <h2>Your Personalized Adventure</h2>
+    <div id="final-summary" class="summary-box">
+      Make your choices above and this summary will update to reflect the path you’ve chosen.
+    </div>
+    <p style="margin-top:1rem;">Flights: United confirmation <strong>FC27Y0</strong> (last name Drake). Manage at <a href="https://www.united.com/en/us/manageres/mytrips" target="_blank" style="color:var(--navy);border-bottom:1px solid var(--gold);">united.com</a>.</p>
+    <p>Airbnb near St Andrews: <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank" style="color:var(--navy);border-bottom:1px solid var(--gold);">your reserved stay</a>.</p>
+    <button class="btn" onclick="resetJourney()" style="margin-top:1rem;">Start Over</button>
+  </section>
+</div>
 
-  <!-- Enhanced Modals with recommendations, images, and menu popups -->
-  <div id="modal-jules" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-jules')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Pick for a once-in-a-lifetime special occasion with Michelin-level food and unmatched views from inside the Eiffel Tower. Skip if budget is tight (menus ~€190 lunch / €305–345 dinner) or if you prefer more relaxed dining — it books out far in advance and is formal.</div>
-      <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/6b/31/72/vue-de-la-salle-quai.jpg?w=900&h=-1&s=1" alt="Le Jules Verne dining room with Eiffel Tower views">
-      <h3>Le Jules Verne</h3>
-      <p>Michelin-starred fine dining on the 2nd floor of the Eiffel Tower (125m). Chef Frédéric Anton. Private elevator access. <a href="https://www.restaurants-toureiffel.com/en/jules-verne-restaurant/" target="_blank">Official site</a></p>
-      <button class="btn" onclick="openModal('modal-jules-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-jules-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-jules-menu')">&times;</span>
-      <h3>Le Jules Verne Menu (approx. 2026)</h3>
-      <p><strong>Lunch (Mon–Fri):</strong> Menu Carte ~€190 (starter + main + dessert). Tasting menus €305 (5 courses) / €345 (7 courses).</p>
-      <p><strong>Dinner:</strong> Tasting menus only — €305 (5) / €345 (7). Cheese supplement ~€35. Drinks extra.</p>
-      <p>Menus change seasonally. Dress code: elegant. Book via official site months ahead.</p>
-      <p><a href="https://www.restaurants-toureiffel.com/en/jules-verne-restaurant/the-menu.html" target="_blank">Official menu page</a></p>
-    </div>
-  </div>
+<footer>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;">France · Scotland · London</p>
+  <p>A private choose-your-own-adventure itinerary for Ben Drake</p>
+  <p style="margin-top:1rem;opacity:0.85;">Support the planning via X Money</p>
+  <a class="donate-btn" href="https://x.com/bendrake99" target="_blank">Support via X Money</a>
+</footer>
 
-  <div id="modal-madame" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-madame')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Great middle-ground choice for dining on the Eiffel Tower with strong views and more approachable prices/atmosphere than Jules Verne. Ideal if you want the tower experience without the full fine-dining formality or cost. Skip if you want the absolute highest Michelin prestige or cheapest meal.</div>
-      <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/24/8a/a0/ca/espace-cosy-en-journee.jpg?w=1200&h=1200&s=1" alt="Madame Brasserie interior with Paris views">
-      <h3>Madame Brasserie</h3>
-      <p>1st floor of the Eiffel Tower. Contemporary French brasserie by chef Thierry Marx. More relaxed than Jules Verne. Includes tower access. <a href="https://www.restaurants-toureiffel.com/en/madame-brasserie/" target="_blank">Official site</a></p>
-      <button class="btn" onclick="openModal('modal-madame-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-madame-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-madame-menu')">&times;</span>
-      <h3>Madame Brasserie Menu (approx.)</h3>
-      <p><strong>Lunch:</strong> Brasserie menu from ~€60–70; Madame menu ~€100+ (with drinks options higher). Includes tower entry.</p>
-      <p><strong>Dinner:</strong> Gustave menu from ~€110–130; Grande Dame ~€185–205 (often with drinks/pairing). Child menus available.</p>
-      <p>Prices vary by window table and inclusions. Book ahead. <a href="https://www.restaurants-toureiffel.com/en/madame-brasserie/" target="_blank">Official site for current menus</a></p>
-    </div>
-  </div>
+<script>
+const prefs = JSON.parse(localStorage.getItem('tripPrefs') || '{}');
 
-  <div id="modal-cafehomme" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-cafehomme')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Excellent for the classic straight-on Eiffel Tower view from Trocadéro terrace without being inside the tower. Lively, good for groups or a more casual elevated dinner. Skip if you specifically want to dine inside the Iron Lady or prefer quieter fine dining.</div>
-      <img src="https://www.cafedelhomme.com/home/hero.jpg" alt="Café de l'Homme terrace with Eiffel Tower at night">
-      <h3>Café de l'Homme</h3>
-      <p>Palais de Chaillot at Trocadéro. Direct panoramic views of the Eiffel Tower. Refined French dining. <a href="https://www.cafedelhomme.com/" target="_blank">cafedelhomme.com</a></p>
-      <button class="btn" onclick="openModal('modal-cafehomme-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-cafehomme-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-cafehomme-menu')">&times;</span>
-      <h3>Café de l'Homme Menu highlights</h3>
-      <p>Starters from ~€22 (e.g. mushrooms), mains €45–65+, sharing dishes higher (côte de bœuf ~€250). Caviar and premium items available. Average ~€80–100+ pp.</p>
-      <p>Terrace tables with best views book up. <a href="https://www.cafedelhomme.com/en/la-carte" target="_blank">Official menu</a></p>
-    </div>
-  </div>
-
-  <div id="modal-pullman" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-pullman')">&times;</span>
-      <h3>Pullman Paris Tour Eiffel</h3>
-      <p>Closest large hotel to the tower (few minutes walk). Modern, many rooms with views. 18 Avenue de Suffren. Book via Accor or Booking.com.</p>
-    </div>
-  </div>
-  <div id="modal-shangri" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-shangri')">&times;</span>
-      <h3>Shangri-La Paris</h3>
-      <p>Luxury palace hotel with exceptional Eiffel views from many rooms. 10 Avenue d'Iéna. High-end experience. <a href="https://www.shangri-la.com/paris/" target="_blank">Official site</a>.</p>
-    </div>
-  </div>
-  <div id="modal-mercure" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-mercure')">&times;</span>
-      <h3>Mercure Paris Centre Tour Eiffel</h3>
-      <p>Very close to the tower, solid 4-star option with restaurant. More moderate price point.</p>
-    </div>
-  </div>
-
-  <div id="modal-alcove" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-alcove')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Strong pick for high-quality modern French / bistronomic cooking in Bayeux at a reasonable price (often Bib Gourmand level). Cozy and well-reviewed by visitors. Skip only if you want pure traditional Norman classics or a very formal experience.</div>
-      <img src="https://cdn.iris-etourism.io/media/calvados_attractivite/RESNOR014V50SKE8/639063140259cc22-800x520.webp" alt="L'Alcôve restaurant interior in Bayeux">
-      <h3>L'Alcôve, Bayeux</h3>
-      <p>Contemporary French near the cathedral. Seasonal menu, local products. Highly rated. <a href="https://www.lalcove-bayeux.fr/en/" target="_blank">lalcove-bayeux.fr</a></p>
-      <button class="btn" onclick="openModal('modal-alcove-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-alcove-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-alcove-menu')">&times;</span>
-      <h3>L'Alcôve Menu (approx.)</h3>
-      <p>Menus typically €20–50 range. Short seasonal carte focusing on local Norman produce. Check site for current offerings as they change weekly.</p>
-      <p><a href="https://www.lalcove-bayeux.fr/en/" target="_blank">Official website</a> for latest menu and booking.</p>
-    </div>
-  </div>
-
-  <div id="modal-rapiere" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-rapiere')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Solid choice for traditional French / Norman dishes in a well-reviewed Bayeux spot. Good for classic regional flavors. May be slightly more formal or higher priced than L'Alcôve — pick based on whether you want classic vs modern.</div>
-      <h3>La Rapière, Bayeux</h3>
-      <p>Popular French restaurant known for Norman cuisine. Check recent reviews for booking. Address around Rue Saint-Jean.</p>
-      <button class="btn" onclick="openModal('modal-rapiere-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-rapiere-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-rapiere-menu')">&times;</span>
-      <h3>La Rapière Menu notes</h3>
-      <p>Typically mid-to-upper range for Bayeux (€40–80). Classic French plates. Confirm current prices and menu on site or via reservation platforms.</p>
-    </div>
-  </div>
-
-  <div id="modal-witchery" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-witchery')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Perfect for a memorable, atmospheric special dinner in historic gothic surroundings near Edinburgh Castle. Great for first-time visitors wanting a theatrical Scottish/British experience. Skip if you prefer lighter/modern or more casual (and book early — popular).</div>
-      <h3>The Witchery by the Castle</h3>
-      <p>Iconic fine dining in a 16th-century building. Dramatic setting. <a href="https://www.thewitchery.com/" target="_blank">thewitchery.com</a></p>
-      <button class="btn" onclick="openModal('modal-witchery-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-witchery-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-witchery-menu')">&times;</span>
-      <h3>The Witchery Menu (approx.)</h3>
-      <p>Set lunch often 2 courses ~£40 / 3 ~£50. À la carte higher. Scottish produce focus. Check official site for current menus and specials.</p>
-      <p><a href="https://www.thewitchery.com/menus/" target="_blank">Menus page</a></p>
-    </div>
-  </div>
-
-  <div id="modal-dishoom" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-dishoom')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Excellent lively, high-quality Indian (Bombay café style) — fun for groups, reliable, and less formal. Great if the group wants something different from traditional British/Scottish. Skip only if you strongly prefer local Scottish cuisine on arrival night.</div>
-      <h3>Dishoom Edinburgh</h3>
-      <p>Popular Bombay-inspired café. Multiple UK locations, lively atmosphere, excellent for sharing. <a href="https://www.dishoom.com/" target="_blank">dishoom.com</a></p>
-      <button class="btn" onclick="openModal('modal-dishoom-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-dishoom-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-dishoom-menu')">&times;</span>
-      <h3>Dishoom Menu notes</h3>
-      <p>Sharing plates, grilled meats, breads, etc. Typical spend £20–40 pp. Menu available on official site. No strict reservations at all locations — check.</p>
-      <p><a href="https://www.dishoom.com/edinburgh/" target="_blank">Edinburgh location</a></p>
-    </div>
-  </div>
-
-  <div id="modal-stjohn" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-stjohn')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Iconic for authentic nose-to-tail British cooking — highly influential and excellent if you want proper traditional English food done well. Pick for foodies. Skip if anyone in the group is squeamish about offal or prefers lighter/international options.</div>
-      <h3>St. John</h3>
-      <p>Fergus Henderson’s legendary nose-to-tail restaurant. Simple, excellent British. <a href="https://www.stjohnrestaurant.com/" target="_blank">stjohnrestaurant.com</a></p>
-      <button class="btn" onclick="openModal('modal-stjohn-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-stjohn-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-stjohn-menu')">&times;</span>
-      <h3>St. John Menu highlights</h3>
-      <p>Starters ~£8–16 (bone marrow classic), mains ~£20–35. Changes daily. Famous for bone marrow, offal, and simple perfect preparations. <a href="https://stjohnrestaurant.com/" target="_blank">Official site / menus</a></p>
-    </div>
-  </div>
-
-  <div id="modal-rules" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-rules')">&times;</span>
-      <div class="rec"><strong>Recommendation:</strong> Perfect historic experience — London’s oldest restaurant (1798) with classic game, pies, and traditional British dishes in a beautiful old setting. Great for first-timers wanting classic London. Skip if you want modern/lighter food or a quieter contemporary place.</div>
-      <img src="https://rules.co.uk/wp-content/uploads/2024/05/Rules-Restaurant-Side-Tables.jpg" alt="Rules restaurant interior">
-      <h3>Rules</h3>
-      <p>Established 1798. Specializes in British game, oysters, pies and puddings. Covent Garden area. <a href="https://rules.co.uk/" target="_blank">rules.co.uk</a></p>
-      <button class="btn" onclick="openModal('modal-rules-menu')">View Menu & Prices</button>
-    </div>
-  </div>
-  <div id="modal-rules-menu" class="modal">
-    <div class="modal-content">
-      <span class="close" onclick="closeModal('modal-rules-menu')">&times;</span>
-      <h3>Rules Menu (approx.)</h3>
-      <p>Starters from ~£6 (oysters) to £17. Mains £26–55 (steak & kidney pie ~£27, game higher). Classic British. 12.5% service often added.</p>
-      <p><a href="https://rules.co.uk/our-menus/" target="_blank">Official menus</a></p>
-    </div>
-  </div>
-
-  <footer>
-    <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: 0.5rem;">France · Scotland · London</p>
-    <p>A private itinerary for Ben Drake · July 12–22, 2027</p>
-    <p style="margin-top: 1.5rem; opacity: 0.85;">If this itinerary was helpful, you can support the planning with a contribution via X Money.</p>
-    <a class="donate-btn" href="https://x.com/bendrake99" target="_blank" rel="noopener">Support via X Money</a>
-    <p style="margin-top: 1.2rem; font-size: 0.8rem; opacity: 0.7;">Votes stored locally in your browser · Confirmation FC27Y0</p>
-  </footer>
-
-  <script>
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
+function updateBackground() {
+  const themes = { paris:0, normandy:0, scotland:0, london:0 };
+  Object.keys(prefs).forEach(k => {
+    if (k.endsWith('_theme')) {
+      const t = prefs[k];
+      if (themes.hasOwnProperty(t)) themes[t]++;
     }
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) {
-        el.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-    }
-    window.onclick = function(event) {
-      if (event.target.classList.contains('modal')) {
-        event.target.classList.remove('open');
-        document.body.style.overflow = '';
-      }
-    }
-    function vote(pollId) {
-      const poll = event.target.closest('.poll');
-      const checks = poll.querySelectorAll('input[type="checkbox"]:checked');
-      if (checks.length === 0) { alert('Please select at least one option.'); return; }
-      let votes = JSON.parse(localStorage.getItem(pollId) || '{}');
-      checks.forEach(c => {
-        votes[c.value] = (votes[c.value] || 0) + 1;
-      });
-      localStorage.setItem(pollId, JSON.stringify(votes));
-      showResults(pollId);
-      alert('Vote recorded! You can vote again if you like.');
-    }
-    function showResults(pollId) {
-      const resultsDiv = document.getElementById(pollId + '-results');
-      const votes = JSON.parse(localStorage.getItem(pollId) || '{}');
-      let html = '<p><strong>Current votes (local to this browser):</strong></p><ul>';
-      for (let [opt, count] of Object.entries(votes)) {
-        html += `<li>${opt}: ${count}</li>`;
-      }
-      html += '</ul>';
-      resultsDiv.innerHTML = html;
-    }
-    window.onload = function() {
-      ['poll-paris-day1', 'poll-paris-hotel', 'poll-normandy-day2', 'poll-normandy-hotel', 'poll-beaches', 'poll-msm', 'poll-scotland-arrive', 'poll-open', 'poll-london-day1', 'poll-london-hotel', 'poll-london-day2', 'poll-transport'].forEach(showResults);
-    }
-  </script>
+  });
+  const total = Object.values(themes).reduce((a,b)=>a+b,0) || 1;
+  ['paris','normandy','scotland','london'].forEach(t => {
+    const el = document.getElementById('bg-' + t);
+    const weight = themes[t] / Math.max(total, 1);
+    el.style.opacity = Math.min(0.55, 0.15 + weight * 0.4).toFixed(2);
+    if (themes[t] > 0) el.classList.add('active'); else el.classList.remove('active');
+  });
+}
+
+function updatePath() {
+  const tags = Object.entries(prefs).filter(([k,v]) => !k.endsWith('_theme')).map(([k,v]) => `<span class="tag">${v}</span>`).join(' ');
+  document.getElementById('path-tags').innerHTML = tags || 'Begin your adventure below';
+  const summary = Object.entries(prefs).filter(([k]) => !k.endsWith('_theme')).map(([k,v]) => `<strong>${k.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}:</strong> ${v}`).join('<br>');
+  document.getElementById('final-summary').innerHTML = summary || 'Make your choices above and this summary will update to reflect the path you’ve chosen.';
+}
+
+function selectChoice(el) {
+  const key = el.dataset.key;
+  const value = el.dataset.value;
+  const theme = el.dataset.theme;
+  document.querySelectorAll(`[data-key="${key}"]`).forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  prefs[key] = value;
+  prefs[key + '_theme'] = theme;
+  localStorage.setItem('tripPrefs', JSON.stringify(prefs));
+  updateBackground();
+  updatePath();
+}
+
+function restore() {
+  Object.entries(prefs).forEach(([k,v]) => {
+    if (k.endsWith('_theme')) return;
+    const el = document.querySelector(`[data-key="${k}"][data-value="${v}"]`);
+    if (el) el.classList.add('selected');
+  });
+  updateBackground();
+  updatePath();
+}
+
+function resetJourney() {
+  localStorage.removeItem('tripPrefs');
+  location.reload();
+}
+
+window.onload = restore;
+</script>
 </body>
 </html>
