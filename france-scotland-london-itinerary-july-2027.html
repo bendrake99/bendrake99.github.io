@@ -94,6 +94,8 @@
       position: relative;
     }
     .close { position: absolute; right: 1rem; top: 0.5rem; font-size: 1.5rem; cursor: pointer; }
+    .modal-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0; }
+    .rec { background: #fffaf0; padding: 0.8rem; border-radius: 6px; margin-bottom: 1rem; border-left: 4px solid var(--gold); }
     footer {
       text-align: center;
       padding: 2rem 1rem;
@@ -401,10 +403,200 @@
     </section>
   </div>
 
-  <!-- Modals and script remain the same as previous version for dining/hotels/polls/transport -->
+  <!-- Enhanced Modals with recommendations, images, and menu popups -->
+  <div id="modal-jules" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-jules')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Pick for a once-in-a-lifetime special occasion with Michelin-level food and unmatched views from inside the Eiffel Tower. Skip if budget is tight (menus ~€190 lunch / €305–345 dinner) or if you prefer more relaxed dining — it books out far in advance and is formal.</div>
+      <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/6b/31/72/vue-de-la-salle-quai.jpg?w=900&h=-1&s=1" alt="Le Jules Verne dining room with Eiffel Tower views">
+      <h3>Le Jules Verne</h3>
+      <p>Michelin-starred fine dining on the 2nd floor of the Eiffel Tower (125m). Chef Frédéric Anton. Private elevator access. <a href="https://www.restaurants-toureiffel.com/en/jules-verne-restaurant/" target="_blank">Official site</a></p>
+      <button class="btn" onclick="openModal('modal-jules-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-jules-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-jules-menu')">&times;</span>
+      <h3>Le Jules Verne Menu (approx. 2026)</h3>
+      <p><strong>Lunch (Mon–Fri):</strong> Menu Carte ~€190 (starter + main + dessert). Tasting menus €305 (5 courses) / €345 (7 courses).</p>
+      <p><strong>Dinner:</strong> Tasting menus only — €305 (5) / €345 (7). Cheese supplement ~€35. Drinks extra.</p>
+      <p>Menus change seasonally. Dress code: elegant. Book via official site months ahead.</p>
+      <p><a href="https://www.restaurants-toureiffel.com/en/jules-verne-restaurant/the-menu.html" target="_blank">Official menu page</a></p>
+    </div>
+  </div>
+
+  <div id="modal-madame" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-madame')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Great middle-ground choice for dining on the Eiffel Tower with strong views and more approachable prices/atmosphere than Jules Verne. Ideal if you want the tower experience without the full fine-dining formality or cost. Skip if you want the absolute highest Michelin prestige or cheapest meal.</div>
+      <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/24/8a/a0/ca/espace-cosy-en-journee.jpg?w=1200&h=1200&s=1" alt="Madame Brasserie interior with Paris views">
+      <h3>Madame Brasserie</h3>
+      <p>1st floor of the Eiffel Tower. Contemporary French brasserie by chef Thierry Marx. More relaxed than Jules Verne. Includes tower access. <a href="https://www.restaurants-toureiffel.com/en/madame-brasserie/" target="_blank">Official site</a></p>
+      <button class="btn" onclick="openModal('modal-madame-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-madame-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-madame-menu')">&times;</span>
+      <h3>Madame Brasserie Menu (approx.)</h3>
+      <p><strong>Lunch:</strong> Brasserie menu from ~€60–70; Madame menu ~€100+ (with drinks options higher). Includes tower entry.</p>
+      <p><strong>Dinner:</strong> Gustave menu from ~€110–130; Grande Dame ~€185–205 (often with drinks/pairing). Child menus available.</p>
+      <p>Prices vary by window table and inclusions. Book ahead. <a href="https://www.restaurants-toureiffel.com/en/madame-brasserie/" target="_blank">Official site for current menus</a></p>
+    </div>
+  </div>
+
+  <div id="modal-cafehomme" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-cafehomme')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Excellent for the classic straight-on Eiffel Tower view from Trocadéro terrace without being inside the tower. Lively, good for groups or a more casual elevated dinner. Skip if you specifically want to dine inside the Iron Lady or prefer quieter fine dining.</div>
+      <img src="https://www.cafedelhomme.com/home/hero.jpg" alt="Café de l'Homme terrace with Eiffel Tower at night">
+      <h3>Café de l'Homme</h3>
+      <p>Palais de Chaillot at Trocadéro. Direct panoramic views of the Eiffel Tower. Refined French dining. <a href="https://www.cafedelhomme.com/" target="_blank">cafedelhomme.com</a></p>
+      <button class="btn" onclick="openModal('modal-cafehomme-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-cafehomme-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-cafehomme-menu')">&times;</span>
+      <h3>Café de l'Homme Menu highlights</h3>
+      <p>Starters from ~€22 (e.g. mushrooms), mains €45–65+, sharing dishes higher (côte de bœuf ~€250). Caviar and premium items available. Average ~€80–100+ pp.</p>
+      <p>Terrace tables with best views book up. <a href="https://www.cafedelhomme.com/en/la-carte" target="_blank">Official menu</a></p>
+    </div>
+  </div>
+
+  <div id="modal-pullman" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-pullman')">&times;</span>
+      <h3>Pullman Paris Tour Eiffel</h3>
+      <p>Closest large hotel to the tower (few minutes walk). Modern, many rooms with views. 18 Avenue de Suffren. Book via Accor or Booking.com.</p>
+    </div>
+  </div>
+  <div id="modal-shangri" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-shangri')">&times;</span>
+      <h3>Shangri-La Paris</h3>
+      <p>Luxury palace hotel with exceptional Eiffel views from many rooms. 10 Avenue d'Iéna. High-end experience. <a href="https://www.shangri-la.com/paris/" target="_blank">Official site</a>.</p>
+    </div>
+  </div>
+  <div id="modal-mercure" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-mercure')">&times;</span>
+      <h3>Mercure Paris Centre Tour Eiffel</h3>
+      <p>Very close to the tower, solid 4-star option with restaurant. More moderate price point.</p>
+    </div>
+  </div>
+
+  <div id="modal-alcove" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-alcove')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Strong pick for high-quality modern French / bistronomic cooking in Bayeux at a reasonable price (often Bib Gourmand level). Cozy and well-reviewed by visitors. Skip only if you want pure traditional Norman classics or a very formal experience.</div>
+      <img src="https://cdn.iris-etourism.io/media/calvados_attractivite/RESNOR014V50SKE8/639063140259cc22-800x520.webp" alt="L'Alcôve restaurant interior in Bayeux">
+      <h3>L'Alcôve, Bayeux</h3>
+      <p>Contemporary French near the cathedral. Seasonal menu, local products. Highly rated. <a href="https://www.lalcove-bayeux.fr/en/" target="_blank">lalcove-bayeux.fr</a></p>
+      <button class="btn" onclick="openModal('modal-alcove-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-alcove-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-alcove-menu')">&times;</span>
+      <h3>L'Alcôve Menu (approx.)</h3>
+      <p>Menus typically €20–50 range. Short seasonal carte focusing on local Norman produce. Check site for current offerings as they change weekly.</p>
+      <p><a href="https://www.lalcove-bayeux.fr/en/" target="_blank">Official website</a> for latest menu and booking.</p>
+    </div>
+  </div>
+
+  <div id="modal-rapiere" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-rapiere')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Solid choice for traditional French / Norman dishes in a well-reviewed Bayeux spot. Good for classic regional flavors. May be slightly more formal or higher priced than L'Alcôve — pick based on whether you want classic vs modern.</div>
+      <h3>La Rapière, Bayeux</h3>
+      <p>Popular French restaurant known for Norman cuisine. Check recent reviews for booking. Address around Rue Saint-Jean.</p>
+      <button class="btn" onclick="openModal('modal-rapiere-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-rapiere-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-rapiere-menu')">&times;</span>
+      <h3>La Rapière Menu notes</h3>
+      <p>Typically mid-to-upper range for Bayeux (€40–80). Classic French plates. Confirm current prices and menu on site or via reservation platforms.</p>
+    </div>
+  </div>
+
+  <div id="modal-witchery" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-witchery')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Perfect for a memorable, atmospheric special dinner in historic gothic surroundings near Edinburgh Castle. Great for first-time visitors wanting a theatrical Scottish/British experience. Skip if you prefer lighter/modern or more casual (and book early — popular).</div>
+      <h3>The Witchery by the Castle</h3>
+      <p>Iconic fine dining in a 16th-century building. Dramatic setting. <a href="https://www.thewitchery.com/" target="_blank">thewitchery.com</a></p>
+      <button class="btn" onclick="openModal('modal-witchery-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-witchery-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-witchery-menu')">&times;</span>
+      <h3>The Witchery Menu (approx.)</h3>
+      <p>Set lunch often 2 courses ~£40 / 3 ~£50. À la carte higher. Scottish produce focus. Check official site for current menus and specials.</p>
+      <p><a href="https://www.thewitchery.com/menus/" target="_blank">Menus page</a></p>
+    </div>
+  </div>
+
+  <div id="modal-dishoom" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-dishoom')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Excellent lively, high-quality Indian (Bombay café style) — fun for groups, reliable, and less formal. Great if the group wants something different from traditional British/Scottish. Skip only if you strongly prefer local Scottish cuisine on arrival night.</div>
+      <h3>Dishoom Edinburgh</h3>
+      <p>Popular Bombay-inspired café. Multiple UK locations, lively atmosphere, excellent for sharing. <a href="https://www.dishoom.com/" target="_blank">dishoom.com</a></p>
+      <button class="btn" onclick="openModal('modal-dishoom-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-dishoom-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-dishoom-menu')">&times;</span>
+      <h3>Dishoom Menu notes</h3>
+      <p>Sharing plates, grilled meats, breads, etc. Typical spend £20–40 pp. Menu available on official site. No strict reservations at all locations — check.</p>
+      <p><a href="https://www.dishoom.com/edinburgh/" target="_blank">Edinburgh location</a></p>
+    </div>
+  </div>
+
+  <div id="modal-stjohn" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-stjohn')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Iconic for authentic nose-to-tail British cooking — highly influential and excellent if you want proper traditional English food done well. Pick for foodies. Skip if anyone in the group is squeamish about offal or prefers lighter/international options.</div>
+      <h3>St. John</h3>
+      <p>Fergus Henderson’s legendary nose-to-tail restaurant. Simple, excellent British. <a href="https://www.stjohnrestaurant.com/" target="_blank">stjohnrestaurant.com</a></p>
+      <button class="btn" onclick="openModal('modal-stjohn-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-stjohn-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-stjohn-menu')">&times;</span>
+      <h3>St. John Menu highlights</h3>
+      <p>Starters ~£8–16 (bone marrow classic), mains ~£20–35. Changes daily. Famous for bone marrow, offal, and simple perfect preparations. <a href="https://stjohnrestaurant.com/" target="_blank">Official site / menus</a></p>
+    </div>
+  </div>
+
+  <div id="modal-rules" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-rules')">&times;</span>
+      <div class="rec"><strong>Recommendation:</strong> Perfect historic experience — London’s oldest restaurant (1798) with classic game, pies, and traditional British dishes in a beautiful old setting. Great for first-timers wanting classic London. Skip if you want modern/lighter food or a quieter contemporary place.</div>
+      <img src="https://rules.co.uk/wp-content/uploads/2024/05/Rules-Restaurant-Side-Tables.jpg" alt="Rules restaurant interior">
+      <h3>Rules</h3>
+      <p>Established 1798. Specializes in British game, oysters, pies and puddings. Covent Garden area. <a href="https://rules.co.uk/" target="_blank">rules.co.uk</a></p>
+      <button class="btn" onclick="openModal('modal-rules-menu')">View Menu & Prices</button>
+    </div>
+  </div>
+  <div id="modal-rules-menu" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-rules-menu')">&times;</span>
+      <h3>Rules Menu (approx.)</h3>
+      <p>Starters from ~£6 (oysters) to £17. Mains £26–55 (steak & kidney pie ~£27, game higher). Classic British. 12.5% service often added.</p>
+      <p><a href="https://rules.co.uk/our-menus/" target="_blank">Official menus</a></p>
+    </div>
+  </div>
+
   <footer>
     <p>Itinerary prepared for Ben Drake · July 2027 · France · Scotland (The Open) · London</p>
-    <p>Flight confirmation FC27Y0 added. Dining, hotels, and transport options with interactive polls. Votes stored locally in browser.</p>
+    <p>Dining popups enhanced with recommendations, photos, and menu links. Flight confirmation FC27Y0 included. Votes stored locally in browser.</p>
   </footer>
 
   <script>
