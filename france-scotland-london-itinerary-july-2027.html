@@ -33,7 +33,7 @@
     header h1 { margin: 0 0 0.5rem; font-size: 2.2rem; font-weight: 700; }
     header p { margin: 0.3rem 0; font-size: 1.1rem; opacity: 0.95; }
     .container { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
-    .overview, .tips, .notes {
+    .overview, .tips, .notes, .transport {
       background: var(--card);
       border-radius: 12px;
       padding: 1.5rem;
@@ -66,9 +66,34 @@
       font-size: 0.9rem;
       margin: 0.2rem 0.3rem 0.2rem 0;
       text-decoration: none;
+      cursor: pointer;
+      border: none;
     }
     .btn:hover { background: var(--primary); text-decoration: none; }
     .highlight { background: #fffaf0; border-left: 4px solid var(--gold); padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 0 6px 6px 0; }
+    .poll { background: #f0f4f8; padding: 1rem; border-radius: 8px; margin: 1rem 0; }
+    .poll label { display: block; margin: 0.4rem 0; cursor: pointer; }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .close { position: absolute; right: 1rem; top: 0.5rem; font-size: 1.5rem; cursor: pointer; }
     footer {
       text-align: center;
       padding: 2rem 1rem;
@@ -99,6 +124,7 @@
         — check-in around Friday 16 July, depart Monday morning 19 July.
       </div>
       <p><strong>Key logistics:</strong> Prefer automatic transmission rental car in France. Book all major timed-entry tickets well in advance (especially The Open, Louvre, Eiffel Tower, and Harry Potter Studio Tour).</p>
+      <p><strong>Voting note:</strong> On all polls below, you can vote as many times as you like and for multiple options. Votes are stored locally in your browser for discussion.</p>
     </section>
 
     <section>
@@ -115,6 +141,30 @@
           <li>Afternoon: <a href="https://www.louvre.fr/en/" target="_blank">Musée du Louvre</a> — book timed entry via <a href="https://ticket.louvre.fr/en" target="_blank">ticket.louvre.fr</a>. Focus on highlights (Mona Lisa, Winged Victory, Venus de Milo, etc.).</li>
           <li>Evening: <a href="https://www.toureiffel.paris/en" target="_blank">Eiffel Tower</a> — summit or 2nd floor at sunset / after dark. Book official tickets in advance.</li>
         </ul>
+        <h3>Dining Options (near Eiffel)</h3>
+        <button class="btn" onclick="openModal('modal-jules')">Le Jules Verne</button>
+        <button class="btn" onclick="openModal('modal-madame')">Madame Brasserie</button>
+        <button class="btn" onclick="openModal('modal-cafehomme')">Café de l'Homme</button>
+        <div class="poll">
+          <p><strong>Poll: Which restaurant should we reserve for July 12 evening?</strong></p>
+          <label><input type="checkbox" value="Le Jules Verne"> Le Jules Verne</label>
+          <label><input type="checkbox" value="Madame Brasserie"> Madame Brasserie</label>
+          <label><input type="checkbox" value="Café de l'Homme"> Café de l'Homme</label>
+          <button class="btn" onclick="vote('poll-paris-day1')">Vote (multiple allowed)</button>
+          <div id="poll-paris-day1-results"></div>
+        </div>
+        <h3>Hotel Options near Eiffel Tower</h3>
+        <button class="btn" onclick="openModal('modal-pullman')">Pullman Paris Tour Eiffel</button>
+        <button class="btn" onclick="openModal('modal-shangri')">Shangri-La Paris</button>
+        <button class="btn" onclick="openModal('modal-mercure')">Mercure Paris Centre Tour Eiffel</button>
+        <div class="poll">
+          <p><strong>Poll: Preferred Paris hotel for night of July 12?</strong></p>
+          <label><input type="checkbox" value="Pullman"> Pullman Paris Tour Eiffel</label>
+          <label><input type="checkbox" value="Shangri-La"> Shangri-La Paris</label>
+          <label><input type="checkbox" value="Mercure"> Mercure Paris Centre Tour Eiffel</label>
+          <button class="btn" onclick="vote('poll-paris-hotel')">Vote</button>
+          <div id="poll-paris-hotel-results"></div>
+        </div>
         <p>Overnight: Paris.</p>
       </div>
 
@@ -129,6 +179,27 @@
           <li>Drive west via <a href="https://claudemonetgiverny.fr/" target="_blank">Claude Monet’s House & Gardens, Giverny</a> (highly recommended stop; book timed tickets).</li>
           <li>Continue to Normandy. Base around Bayeux or Caen for easy access to D-Day sites.</li>
         </ul>
+        <h3>Dining Options (Normandy / Bayeux area)</h3>
+        <button class="btn" onclick="openModal('modal-alcove')">L'Alcôve (Bayeux)</button>
+        <button class="btn" onclick="openModal('modal-rapiere')">La Rapière (Bayeux)</button>
+        <div class="poll">
+          <p><strong>Poll: Dinner preference for July 13 in Normandy?</strong></p>
+          <label><input type="checkbox" value="L'Alcôve"> L'Alcôve</label>
+          <label><input type="checkbox" value="La Rapière"> La Rapière</label>
+          <label><input type="checkbox" value="Local bistro"> Local bistro / flexible</label>
+          <button class="btn" onclick="vote('poll-normandy-day2')">Vote</button>
+          <div id="poll-normandy-day2-results"></div>
+        </div>
+        <h3>Accommodation Options (Bayeux / Caen area)</h3>
+        <p>Popular options include hotels near the cathedral in Bayeux or modern stays in Caen. Research via Booking.com or official sites.</p>
+        <div class="poll">
+          <p><strong>Poll: Preferred base for Normandy nights (13-15)?</strong></p>
+          <label><input type="checkbox" value="Bayeux hotel"> Bayeux (near cathedral)</label>
+          <label><input type="checkbox" value="Caen hotel"> Caen</label>
+          <label><input type="checkbox" value="Airbnb"> Airbnb / rental</label>
+          <button class="btn" onclick="vote('poll-normandy-hotel')">Vote</button>
+          <div id="poll-normandy-hotel-results"></div>
+        </div>
         <p>Overnight: Normandy.</p>
       </div>
 
@@ -142,6 +213,13 @@
           <li>Priority stops: <a href="https://www.abmc.gov/normandy" target="_blank">Normandy American Cemetery</a> (Colleville-sur-Mer), Omaha Beach, Pointe du Hoc, Utah Beach / Sainte-Mère-Église.</li>
           <li>Note: Bayeux Tapestry is on loan to the British Museum until 11 July 2027 and the new Bayeux museum opens later in 2027 — unavailable during this trip.</li>
         </ul>
+        <div class="poll">
+          <p><strong>Poll: Dinner near beaches or return to base?</strong></p>
+          <label><input type="checkbox" value="Local seafood"> Local seafood near beaches</label>
+          <label><input type="checkbox" value="Return to Bayeux"> Return to Bayeux restaurant</label>
+          <button class="btn" onclick="vote('poll-beaches')">Vote</button>
+          <div id="poll-beaches-results"></div>
+        </div>
         <p>Overnight: Normandy.</p>
       </div>
 
@@ -155,6 +233,13 @@
           <li>Explore the abbey and surrounding bay.</li>
           <li>Return toward Paris / airport area in the evening or stay one more night in Normandy.</li>
         </ul>
+        <div class="poll">
+          <p><strong>Poll: Dining at Mont-Saint-Michel or elsewhere?</strong></p>
+          <label><input type="checkbox" value="On the island"> Restaurant on the island</label>
+          <label><input type="checkbox" value="Nearby"> Nearby mainland</label>
+          <button class="btn" onclick="vote('poll-msm')">Vote</button>
+          <div id="poll-msm-results"></div>
+        </div>
         <p>Overnight: Normandy or near CDG.</p>
       </div>
 
@@ -168,6 +253,16 @@
           <li>Transfer (train + bus, or car hire / transfer) to St Andrews area.</li>
           <li>Check into Airbnb near St Andrews for the weekend of The Open.</li>
         </ul>
+        <h3>Dining Options (Edinburgh or St Andrews)</h3>
+        <button class="btn" onclick="openModal('modal-witchery')">The Witchery by the Castle</button>
+        <button class="btn" onclick="openModal('modal-dishoom')">Dishoom Edinburgh</button>
+        <div class="poll">
+          <p><strong>Poll: Dinner on arrival in Scotland?</strong></p>
+          <label><input type="checkbox" value="Edinburgh"> Edinburgh (e.g. Witchery or Dishoom)</label>
+          <label><input type="checkbox" value="St Andrews"> St Andrews local</label>
+          <button class="btn" onclick="vote('poll-scotland-arrive')">Vote</button>
+          <div id="poll-scotland-arrive-results"></div>
+        </div>
         <p>Overnight: Airbnb (St Andrews area).</p>
       </div>
 
@@ -185,6 +280,14 @@
           <li>Enjoy St Andrews town, the Old Course, and surrounding area.</li>
           <li>Stay at the same Airbnb both nights.</li>
         </ul>
+        <div class="poll">
+          <p><strong>Poll: Dining preference during The Open weekend?</strong></p>
+          <label><input type="checkbox" value="St Andrews restaurants"> St Andrews restaurants</label>
+          <label><input type="checkbox" value="Pub / casual"> Pub / casual near course</label>
+          <label><input type="checkbox" value="Cook at Airbnb"> Cook at Airbnb</label>
+          <button class="btn" onclick="vote('poll-open')">Vote</button>
+          <div id="poll-open-results"></div>
+        </div>
         <p>Overnight: Airbnb.</p>
       </div>
 
@@ -212,6 +315,27 @@
           <li>Buckingham Palace exterior / Changing of the Guard (check schedule).</li>
           <li>Optional: London Eye, Thames river cruise, or Covent Garden / Soho evening.</li>
         </ul>
+        <h3>Dining Options (London)</h3>
+        <button class="btn" onclick="openModal('modal-stjohn')">St. John</button>
+        <button class="btn" onclick="openModal('modal-rules')">Rules</button>
+        <div class="poll">
+          <p><strong>Poll: Dinner for July 20 in London?</strong></p>
+          <label><input type="checkbox" value="St. John"> St. John (British)</label>
+          <label><input type="checkbox" value="Rules"> Rules (classic)</label>
+          <label><input type="checkbox" value="Other"> Other / flexible</label>
+          <button class="btn" onclick="vote('poll-london-day1')">Vote</button>
+          <div id="poll-london-day1-results"></div>
+        </div>
+        <h3>London Hotel Options</h3>
+        <p>Central locations near major sites recommended (e.g. near Covent Garden, Westminster, or South Bank).</p>
+        <div class="poll">
+          <p><strong>Poll: Preferred London hotel area?</strong></p>
+          <label><input type="checkbox" value="Central / Westminster"> Central / Westminster</label>
+          <label><input type="checkbox" value="Covent Garden"> Covent Garden / Soho</label>
+          <label><input type="checkbox" value="South Bank"> South Bank</label>
+          <button class="btn" onclick="vote('poll-london-hotel')">Vote</button>
+          <div id="poll-london-hotel-results"></div>
+        </div>
         <p>Overnight: London.</p>
       </div>
 
@@ -222,6 +346,13 @@
         </div>
         <p><strong>Primary recommendation:</strong> <a href="https://www.wbstudiotour.co.uk/" target="_blank">Warner Bros. Studio Tour London – The Making of Harry Potter</a> (Leavesden). Book months in advance — slots sell out.</p>
         <p><strong>Alternative / optional day trip:</strong> <a href="https://www.english-heritage.org.uk/visit/places/stonehenge/" target="_blank">Stonehenge</a> + <a href="https://www.romanbaths.co.uk/" target="_blank">Roman Baths in Bath</a> (possible as a long day tour or self-drive).</p>
+        <div class="poll">
+          <p><strong>Poll: Evening dining after Harry Potter / day trip?</strong></p>
+          <label><input type="checkbox" value="Central London"> Central London restaurant</label>
+          <label><input type="checkbox" value="Casual"> Casual near hotel</label>
+          <button class="btn" onclick="vote('poll-london-day2')">Vote</button>
+          <div id="poll-london-day2-results"></div>
+        </div>
         <p>Overnight: London.</p>
       </div>
 
@@ -234,6 +365,26 @@
           <li>Morning departure from London Heathrow (LHR) back to DFW.</li>
           <li>Allow ample time for security and transfer from central London.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="transport">
+      <h2>Getting from Paris to Edinburgh (Friday 16 July 2027)</h2>
+      <p>Options researched for timing, costs, and availability. Book early for July travel. Prices approximate and fluctuate; check current availability.</p>
+      <h3>Flight (Recommended)</h3>
+      <p>Nonstop from CDG to EDI with easyJet or Air France. Flight time ~1h45–1h55. Door-to-door ~5 hours including airport time. Costs typically €65–€200+ one-way depending on booking time (cheaper if booked months ahead). Multiple daily flights. High availability if booked early.</p>
+      <p>Links: <a href="https://www.easyjet.com/" target="_blank">easyJet</a>, <a href="https://www.airfrance.com/" target="_blank">Air France</a>, or comparison sites like Google Flights / Kayak.</p>
+      <h3>Train</h3>
+      <p>Eurostar Paris Gare du Nord to London St Pancras (~2h20–2h30), then transfer to King's Cross for LNER/Lumo to Edinburgh Waverley (~4h10–4h40). Total ~7–8 hours. Costs €200–€500+ depending on class and advance booking. Scenic and comfortable, but longer than flying. Check Eurostar and LNER sites; advance tickets recommended.</p>
+      <h3>Car (via Channel Tunnel or Ferry)</h3>
+      <p>Drive from Paris to Calais, Eurotunnel or ferry to UK, then drive north. Total ~11–12+ hours driving plus crossings. High fuel, tolls, and vehicle costs. Impractical for this itinerary with rental car return and flight plans. Not recommended unless extending the trip.</p>
+      <div class="poll">
+        <p><strong>Poll: Preferred way from Paris to Edinburgh?</strong></p>
+        <label><input type="checkbox" value="Flight"> Flight (fastest)</label>
+        <label><input type="checkbox" value="Train"> Train (scenic)</label>
+        <label><input type="checkbox" value="Car"> Car (not practical)</label>
+        <button class="btn" onclick="vote('poll-transport')">Vote (multiple allowed)</button>
+        <div id="poll-transport-results"></div>
       </div>
     </section>
 
@@ -252,12 +403,140 @@
       <h2>Notes</h2>
       <p>This is a framework itinerary. Adjust pacing based on energy, interests, and exact flight times. All major attractions have official websites linked above — always book through official channels to avoid scams.</p>
       <p>Airbnb link for the St Andrews weekend stay is included at the top of the overview.</p>
+      <p>Dining and hotel suggestions are popular, highly rated options. Click buttons for more info (popups). Polls allow multiple votes — use them to discuss preferences!</p>
     </section>
+  </div>
+
+  <!-- Modals -->
+  <div id="modal-jules" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-jules')">&times;</span>
+      <h3>Le Jules Verne</h3>
+      <p>Michelin-starred fine dining on the 2nd floor of the Eiffel Tower. Spectacular views. Book months in advance. Website: <a href="https://www.lejulesverne-paris.com/" target="_blank">lejulesverne-paris.com</a></p>
+      <p>Highly rated for special occasions. Menus from ~€200+.</p>
+    </div>
+  </div>
+  <div id="modal-madame" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-madame')">&times;</span>
+      <h3>Madame Brasserie</h3>
+      <p>On the 1st floor of the Eiffel Tower. More relaxed contemporary French by chef Thierry Marx. Great views. <a href="https://www.toureiffel.paris/en" target="_blank">Official site</a>.</p>
+    </div>
+  </div>
+  <div id="modal-cafehomme" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-cafehomme')">&times;</span>
+      <h3>Café de l'Homme</h3>
+      <p>At Trocadéro with direct Eiffel Tower views. Excellent for dinner with the tower as backdrop. <a href="https://www.cafedelhomme.com/" target="_blank">cafedelhomme.com</a></p>
+    </div>
+  </div>
+  <div id="modal-pullman" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-pullman')">&times;</span>
+      <h3>Pullman Paris Tour Eiffel</h3>
+      <p>Closest large hotel to the tower (few minutes walk). Modern, many rooms with views. 18 Avenue de Suffren. Book via Accor or Booking.com.</p>
+    </div>
+  </div>
+  <div id="modal-shangri" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-shangri')">&times;</span>
+      <h3>Shangri-La Paris</h3>
+      <p>Luxury palace hotel with exceptional Eiffel views from many rooms. 10 Avenue d'Iéna. High-end experience. <a href="https://www.shangri-la.com/paris/" target="_blank">Official site</a>.</p>
+    </div>
+  </div>
+  <div id="modal-mercure" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-mercure')">&times;</span>
+      <h3>Mercure Paris Centre Tour Eiffel</h3>
+      <p>Very close to the tower, solid 4-star option with restaurant. More moderate price point.</p>
+    </div>
+  </div>
+  <div id="modal-alcove" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-alcove')">&times;</span>
+      <h3>L'Alcôve, Bayeux</h3>
+      <p>Highly rated traditional French restaurant in Bayeux. Popular with visitors. Check local reviews for booking.</p>
+    </div>
+  </div>
+  <div id="modal-rapiere" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-rapiere')">&times;</span>
+      <h3>La Rapière, Bayeux</h3>
+      <p>Well-reviewed French dining in Bayeux, good for Norman cuisine.</p>
+    </div>
+  </div>
+  <div id="modal-witchery" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-witchery')">&times;</span>
+      <h3>The Witchery by the Castle</h3>
+      <p>Iconic gothic fine dining near Edinburgh Castle. Special occasion spot. <a href="https://www.thewitchery.com/" target="_blank">thewitchery.com</a></p>
+    </div>
+  </div>
+  <div id="modal-dishoom" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-dishoom')">&times;</span>
+      <h3>Dishoom Edinburgh</h3>
+      <p>Popular Bombay-style café. Lively, great for groups. Multiple locations. <a href="https://www.dishoom.com/" target="_blank">dishoom.com</a></p>
+    </div>
+  </div>
+  <div id="modal-stjohn" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-stjohn')">&times;</span>
+      <h3>St. John</h3>
+      <p>Influential nose-to-tail British restaurant. Classic for first-timers wanting proper English food. <a href="https://www.stjohnrestaurant.com/" target="_blank">stjohnrestaurant.com</a></p>
+    </div>
+  </div>
+  <div id="modal-rules" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-rules')">&times;</span>
+      <h3>Rules</h3>
+      <p>London's oldest restaurant (est. 1798). Classic British game and traditional dishes. <a href="https://www.rules.co.uk/" target="_blank">rules.co.uk</a></p>
+    </div>
   </div>
 
   <footer>
     <p>Itinerary prepared for Ben Drake · July 2027 · France · Scotland (The Open) · London</p>
-    <p>Upload this HTML file to a GitHub repository (and optionally enable GitHub Pages) for easy sharing and viewing.</p>
+    <p>Dining, hotels, and transport options added with interactive polls and info popups. Votes stored locally in browser.</p>
   </footer>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+      }
+    }
+    function vote(pollId) {
+      const poll = event.target.closest('.poll');
+      const checks = poll.querySelectorAll('input[type="checkbox"]:checked');
+      if (checks.length === 0) { alert('Please select at least one option.'); return; }
+      let votes = JSON.parse(localStorage.getItem(pollId) || '{}');
+      checks.forEach(c => {
+        votes[c.value] = (votes[c.value] || 0) + 1;
+      });
+      localStorage.setItem(pollId, JSON.stringify(votes));
+      showResults(pollId);
+      alert('Vote recorded! You can vote again if you like.');
+    }
+    function showResults(pollId) {
+      const resultsDiv = document.getElementById(pollId + '-results');
+      const votes = JSON.parse(localStorage.getItem(pollId) || '{}');
+      let html = '<p><strong>Current votes (local to this browser):</strong></p><ul>';
+      for (let [opt, count] of Object.entries(votes)) {
+        html += `<li>${opt}: ${count}</li>`;
+      }
+      html += '</ul>';
+      resultsDiv.innerHTML = html;
+    }
+    // Load results on page load
+    window.onload = function() {
+      ['poll-paris-day1', 'poll-paris-hotel', 'poll-normandy-day2', 'poll-normandy-hotel', 'poll-beaches', 'poll-msm', 'poll-scotland-arrive', 'poll-open', 'poll-london-day1', 'poll-london-hotel', 'poll-london-day2', 'poll-transport'].forEach(showResults);
+    }
+  </script>
 </body>
 </html>
