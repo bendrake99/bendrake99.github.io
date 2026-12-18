@@ -79,19 +79,24 @@
       z-index: 1000;
       left: 0; top: 0;
       width: 100%; height: 100%;
-      background: rgba(0,0,0,0.5);
+      background: rgba(0,0,0,0.55);
       justify-content: center;
       align-items: center;
+    }
+    .modal.open {
+      display: flex !important;
     }
     .modal-content {
       background: white;
       padding: 1.5rem;
       border-radius: 12px;
-      max-width: 500px;
-      width: 90%;
-      max-height: 80vh;
+      max-width: 520px;
+      width: 92%;
+      max-height: 85vh;
       overflow-y: auto;
       position: relative;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      margin: auto;
     }
     .close { position: absolute; right: 1rem; top: 0.5rem; font-size: 1.5rem; cursor: pointer; }
     .modal-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 0.5rem 0; }
@@ -601,14 +606,23 @@
 
   <script>
     function openModal(id) {
-      document.getElementById(id).style.display = 'flex';
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
     }
     function closeModal(id) {
-      document.getElementById(id).style.display = 'none';
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('open');
+        document.body.style.overflow = '';
+      }
     }
     window.onclick = function(event) {
       if (event.target.classList.contains('modal')) {
-        event.target.style.display = 'none';
+        event.target.classList.remove('open');
+        document.body.style.overflow = '';
       }
     }
     function vote(pollId) {
