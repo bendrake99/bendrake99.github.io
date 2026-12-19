@@ -279,6 +279,24 @@ footer a { color: var(--gold); text-decoration: none; }
           <span class="vote-count">0 votes</span>
         </div>
       </div>
+      <div class="poll-option" data-option="Madame Brasserie">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-madame')">Madame Brasserie</a></strong> — Contemporary brasserie on the Tower’s 1st floor
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Madame Brasserie',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
+      <div class="poll-option" data-option="Les Ombres">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-ombres')">Les Ombres</a></strong> — Rooftop with excellent Tower views at Quai Branly
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Les Ombres',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
       <div class="poll-option" data-option="Les Cocottes Tour Eiffel">
         <div>
           <strong><a class="title-link" onclick="openModal('modal-cocottes')">Les Cocottes Tour Eiffel</a></strong> — Casual bistronomic French, close to the Tower
@@ -451,6 +469,24 @@ footer a { color: var(--gold); text-decoration: none; }
     <h3>Le Jules Verne</h3>
     <div class="rec"><strong>Why choose it:</strong> Two Michelin stars, private elevator, and the most iconic dining views in Paris from 125 m up. Refined cooking by Frédéric Anton.<br><br><strong>Why you might skip it:</strong> Extremely expensive (lunch from ~€190, tasting €305–€345), formal, and very hard to book.</div>
     <p>Menu & prices: <a href="https://www.restaurants-toureiffel.com/en/jules-verne-restaurant/dinner.html" target="_blank">Official dinner</a> · <a href="https://www.restaurants-toureiffel.com/en/jules-verne-restaurant/lunch.html" target="_blank">Lunch</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-madame">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-madame')">&times;</button>
+    <img src="https://www.restaurants-toureiffel.com/upload/photos/8165/t6.jpg" alt="Madame Brasserie">
+    <h3>Madame Brasserie</h3>
+    <div class="rec"><strong>Why choose it:</strong> On the 1st floor of the Eiffel Tower (57 m up) with panoramic views. Contemporary French brasserie cuisine by chef Thierry Marx — more relaxed and accessible than Jules Verne while still delivering the Tower experience. Reservation includes elevator access to the 1st floor.<br><br><strong>Why you might skip it:</strong> Still tourist-oriented and can be pricey for a brasserie; views are excellent but not as exclusive as the 2nd-floor Jules Verne.</div>
+    <p>Menu & prices: <a href="https://www.restaurants-toureiffel.com/en/madame-brasserie.html" target="_blank">Official site</a> (lunch ~€70–€90, dinner higher; 3-course options available).</p>
+  </div>
+</div>
+<div class="modal" id="modal-ombres">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-ombres')">&times;</button>
+    <img src="https://www.quaibranly.fr/sites/default/files/2026-08/SALLE__1.jpg" alt="Les Ombres rooftop">
+    <h3>Les Ombres</h3>
+    <div class="rec"><strong>Why choose it:</strong> Rooftop restaurant of the Musée du Quai Branly with one of the best direct views of the Eiffel Tower in Paris. Elegant contemporary French / brasserie cooking, glass-walled room and terrace. Great for groups or a special night without the full Tower formalities.<br><br><strong>Why you might skip it:</strong> Not inside the Tower; can be popular so book ahead, especially for evening tables with the light show.</div>
+    <p>Menu & prices: <a href="https://www.lesombres-restaurant.com/" target="_blank">Official site</a> (mains typically €30–€55; lunch formulas available).</p>
   </div>
 </div>
 <div class="modal" id="modal-cocottes">
