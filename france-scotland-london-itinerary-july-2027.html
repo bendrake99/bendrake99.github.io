@@ -259,6 +259,18 @@ footer a { color: var(--gold); text-decoration: none; }
         </div>
         <div><button class="vote-btn" onclick="vote('paris-hotel','Mercure Tour Eiffel',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
+      <div class="poll-option" data-option="Novotel Paris Centre Tour Eiffel">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-novotel')">Novotel Paris Centre Tour Eiffel</a></strong> — 4-star with rooftop pool, Seine views
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-hotel','Novotel Paris Centre Tour Eiffel',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Hôtel La Comtesse">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-comtesse')">Hôtel La Comtesse</a></strong> — Boutique 4-star with excellent Tower views
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-hotel','Hôtel La Comtesse',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
     </div>
 
     <h2>Monday, 12 July 2027 — Paris</h2>
@@ -596,6 +608,24 @@ footer a { color: var(--gold); text-decoration: none; }
     <h3>Mercure Paris Centre Tour Eiffel</h3>
     <div class="rec"><strong>Location & vibe:</strong> Solid 4-star on rue Jean Rey, ~200 m from the Tower. Comfortable rooms (some with views), garden, fitness, bistro. Reliable Accor quality.<br><br><strong>Approx. July 2027 price:</strong> €250–€450 per night. More affordable than Pullman/Shangri-La while still very close.<br><br><strong>Why choose:</strong> Best balance of location and price for a comfortable stay near the Tower.</div>
     <p>Official site: <a href="https://all.accor.com/hotel/2175/index.en.shtml" target="_blank">Accor – Mercure Paris Centre Tour Eiffel</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-novotel">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-novotel')">&times;</button>
+    <img src="https://m.ahstatic.com/is/image/accorhotels/aja_p_6786-80:4by3?$1024_768$" alt="Novotel Paris Centre Tour Eiffel rooftop pool">
+    <h3>Novotel Paris Centre Tour Eiffel</h3>
+    <div class="rec"><strong>Location & vibe:</strong> Large modern 4-star on the Seine (61 Quai de Grenelle, 15th). Rooftop pool with retractable roof, fitness, Japanese restaurant (Benkay), family-friendly. Short walk or metro to the Eiffel Tower and Champ de Mars.<br><br><strong>Approx. July 2027 price:</strong> €280–€380 per night for standard/superior rooms (higher floors and suites more). Solid mid-range value in peak season.<br><br><strong>Why choose:</strong> Best amenities (pool + gym) in this price range while staying very close to the Tower; reliable Accor quality and larger rooms than boutique options.</div>
+    <p>Official site: <a href="https://www.novotel-paris-toureiffel.com/" target="_blank">novotel-paris-toureiffel.com</a> · Accor booking</p>
+  </div>
+</div>
+<div class="modal" id="modal-comtesse">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-comtesse')">&times;</button>
+    <img src="https://media-cdn.tripadvisor.com/media/photo-s/0d/83/3c/75/hotel-la-comtesse.jpg" alt="Hôtel La Comtesse room with direct Eiffel Tower view">
+    <h3>Hôtel La Comtesse</h3>
+    <div class="rec"><strong>Location & vibe:</strong> Charming boutique 4-star in the 7th (29 Avenue de Tourville). Literary-salon inspired décor, many rooms with direct or side Eiffel Tower views, café, hammam & fitness. Quiet, elegant residential area near Invalides and Champ de Mars.<br><br><strong>Approx. July 2027 price:</strong> €250–€420 per night (side-view rooms lower end; frontal-view or balcony rooms toward the higher end). Excellent reviews for views and service.<br><br><strong>Why choose:</strong> Best chance of waking up to the Tower in the mid-range price band; intimate boutique feel with high guest ratings (typically 4.6–4.7).</div>
+    <p>Official site: <a href="https://comtesse-hotel.com/" target="_blank">comtesse-hotel.com</a></p>
   </div>
 </div>
 <div class="modal" id="modal-bayeux">
