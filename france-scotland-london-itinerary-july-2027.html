@@ -433,7 +433,7 @@ footer a { color: var(--gold); text-decoration: none; }
 
   <section class="section">
     <h2>Current Poll Results</h2>
-    <div id="results-summary" class="summary-box">Vote on the options above. Results appear here and are saved in this browser.</div>
+    <div id="results-summary" class="summary-box">Vote on the options above. Shared totals update for everyone.</div>
     <button class="btn" onclick="resetVotes()">Reset all votes</button>
   </section>
 </div>
@@ -634,24 +634,48 @@ document.querySelectorAll('.modal').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
 });
 
-function vote(pollId, option, btn) {
-  let votes = JSON.parse(localStorage.getItem('tripVotes') || '{}');
-  let myVotes = JSON.parse(localStorage.getItem('myVotes') || '{}');
-  if (!votes[pollId]) votes[pollId] = {};
-  if (!myVotes[pollId]) myVotes[pollId] = [];
-  if (myVotes[pollId].includes(option)) return; // already voted this option
-  myVotes[pollId].push(option);
-  votes[pollId][option] = (votes[pollId][option] || 0) + 1;
-  localStorage.setItem('tripVotes', JSON.stringify(votes));
-  localStorage.setItem('myVotes', JSON.stringify(myVotes));
-  btn.classList.add('voted');
-  btn.textContent = 'Voted';
-  updateDisplays();
+const VOTE_KEY = 'bendrake99-itinerary-votes-2027-france-scotland-london';
+const KEYVAL_BASE = 'https://api.keyval.org';
+
+async function fetchVotes() {
+  try {
+    const res = await fetch(`${KEYVAL_BASE}/get/${VOTE_KEY}`);
+    const data = await res.json();
+    if (data && data.val) {
+      return JSON.parse(data.val);
+    }
+  } catch (e) {}
+  return {};
 }
 
-function updateDisplays() {
-  const votes = JSON.parse(localStorage.getItem('tripVotes') || '{}');
-  const myVotes = JSON.parse(localStorage.getItem('myVotes') || '{}');
+async function saveVotes(votes) {
+  const val = encodeURIComponent(JSON.stringify(votes));
+  await fetch(`${KEYVAL_BASE}/set/${VOTE_KEY}/${val}`);
+}
+
+async function vote(pollId, option, btn) {
+  let myVotes = JSON.parse(localStorage.getItem('myVotes') || '{}');
+  if (!myVotes[pollId]) myVotes[pollId] = [];
+  if (myVotes[pollId].includes(option)) return;
+
+  const votes = await fetchVotes();
+  if (!votes[pollId]) votes[pollId] = {};
+  votes[pollId][option] = (votes[pollId][option] || 0) + 1;
+
+  await saveVotes(votes);
+
+  myVotes[pollId].push(option);
+  localStorage.setItem('myVotes', JSON.stringify(myVotes));
+
+  btn.classList.add('voted');
+  btn.textContent = 'Voted';
+  updateDisplays(votes, myVotes);
+}
+
+async function updateDisplays(votes, myVotes) {
+  if (!votes) votes = await fetchVotes();
+  if (!myVotes) myVotes = JSON.parse(localStorage.getItem('myVotes') || '{}');
+
   document.querySelectorAll('.poll').forEach(poll => {
     const pollId = poll.dataset.poll;
     poll.querySelectorAll('.poll-option').forEach(opt => {
@@ -665,7 +689,7 @@ function updateDisplays() {
       }
     });
   });
-  // Summary
+
   let summary = '';
   Object.keys(votes).forEach(p => {
     const entries = Object.entries(votes[p]).sort((a,b) => b[1]-a[1]);
@@ -673,18 +697,19 @@ function updateDisplays() {
       summary += `<strong>${p.replace(/-/g,' ')}:</strong> ` + entries.map(([k,v]) => `${k} (${v})`).join(', ') + '<br>';
     }
   });
-  document.getElementById('results-summary').innerHTML = summary || 'Vote on the options above. Results appear here and are saved in this browser.';
+  document.getElementById('results-summary').innerHTML = summary || 'Vote on the options above. Shared totals update for everyone.';
 }
 
 function resetVotes() {
-  if (confirm('Reset all votes in this browser?')) {
-    localStorage.removeItem('tripVotes');
-    localStorage.removeItem('myVotes');
-    location.reload();
+  if (confirm('Clear all shared votes? This affects everyone.')) {
+    saveVotes({}).then(() => {
+      localStorage.removeItem('myVotes');
+      location.reload();
+    });
   }
 }
 
-window.onload = updateDisplays;
+window.onload = () => updateDisplays();
 </script>
 </body>
 </html>
