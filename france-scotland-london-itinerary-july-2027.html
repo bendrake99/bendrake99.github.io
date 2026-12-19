@@ -497,6 +497,17 @@ footer a { color: var(--gold); text-decoration: none; }
   font-size: 0.9rem;
 }
 .rental-policies li { margin-bottom: 0.4rem; }
+.rental-badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--gold);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
 @media (max-width: 600px) {
   .section { padding: 1.4rem 1rem; }
   .poll-option { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
@@ -726,7 +737,57 @@ footer a { color: var(--gold); text-decoration: none; }
 
   <section class="section" id="scotland">
     <h2>Friday–Sunday, 16–18 July — Edinburgh & The Open</h2>
-    <p>Morning flight from Paris area (or after returning the car) to Edinburgh. Transfer to Airbnb near St Andrews for the weekend of The 155th Open (championship rounds through the 18th).</p>
+    <p>Morning flight from Paris area (or after returning the car) to Edinburgh. Pick up the reserved National Car Rental 7-seater SUV at Edinburgh Airport (EDI) and drive to the Airbnb near St Andrews for the weekend of The 155th Open (championship rounds through the 18th).</p>
+    <h3>Reserved rental car</h3>
+    <article class="rental-card">
+      <div class="rental-card-head">
+        <div>
+          <div class="rental-kicker">Scotland / Edinburgh · EDI</div>
+          <div class="rental-name">National Car Rental</div>
+        </div>
+        <div class="rental-status"><strong>Reserved</strong><span>Pay Later at counter</span></div>
+      </div>
+      <div class="rental-grid">
+        <div>
+          <div class="rental-label">Vehicle</div>
+          <p><strong>7-Seater SUV</strong> — Peugeot 5008 or similar</p>
+          <p><span class="rental-badge">Manual transmission</span></p>
+          <p class="rental-note">This reserved car is a <strong>manual</strong>. Confirm a driver in the group is comfortable with a stick shift.</p>
+        </div>
+        <div>
+          <div class="rental-label">Duration &amp; estimated total</div>
+          <p><strong>~$335.80 USD</strong> · 3 days</p>
+          <p class="rental-note">Pay Later at counter. Converted estimate; billed in local currency at the counter, so the exact USD total fluctuates with the exchange rate.</p>
+          <ul class="rental-policies">
+            <li>3 days time &amp; distance (~$70.97/day): ~$212.90</li>
+            <li>Premium Location Fee (22.5%): ~$51.40</li>
+            <li>Road tax / VED (3 days @ $5.18/day): ~$15.54</li>
+            <li>VAT (20%): ~$55.96</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rental-block">
+        <div class="rental-label">Pickup</div>
+        <p><strong>Fri, Jul 16, 2027 at 12:00 PM</strong> — Edinburgh Airport (EDI)</p>
+        <p>175 Jubilee Rd, Edinburgh, Lothian EH12 9FS · +44 131 341 4000</p>
+        <p class="rental-note">Open 7:00 AM – 11:59 PM daily. Counter in the car rental centre just outside the terminal (no shuttle; Emerald Club line available). Airport construction is ongoing — check in online ahead of time if offered.</p>
+      </div>
+      <div class="rental-block">
+        <div class="rental-label">Return</div>
+        <p><strong>Mon, Jul 19, 2027 at 12:00 PM</strong> — same location (EDI)</p>
+        <p class="rental-note">Park in a National-designated spot in the airport rental car park and leave keys in the drop box on the wall of the car rental centre next to the main doors. Return the car before the Monday train or flight to London.</p>
+      </div>
+      <div class="rental-block">
+        <div class="rental-label">Mileage &amp; key policies</div>
+        <ul class="rental-policies">
+          <li><strong>Unlimited mileage</strong></li>
+          <li><strong>Damage Waiver and Excess Protection included.</strong> Standard Damage Waiver excess is ~$2,878 per incident (reduced by Excess Protection to ~$128–$320 depending on vehicle tier). Keys, wheels/rims/tires, and glass are not covered unless Roadside Assistance Protection is added.</li>
+          <li><strong>Minimum driver age 25.</strong> Credit or debit card required at counter for the security deposit hold. Additional driver ~$24.44/day at airport locations.</li>
+          <li><strong>UK mainland only</strong> (no off-mainland travel without written permission; no off-road).</li>
+          <li>Optional GPS or child seats ~$13.48/day each.</li>
+        </ul>
+      </div>
+    </article>
     <h3>Paris → Edinburgh Nonstop Flight Options (Fri, July 16, 2027)</h3>
     <p class="price-note">Live Friday, 16 July 2027 nonstop fares for 1 adult, economy, in USD. Low-cost and Basic fares exclude checked bags; check each airline’s carry-on rules before booking. Rates can change.</p>
     <div class="travel-table-wrap">
