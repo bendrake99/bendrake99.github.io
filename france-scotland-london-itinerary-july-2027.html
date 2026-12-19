@@ -97,6 +97,28 @@ li { margin-bottom: 0.3rem; }
 }
 .vote-btn:hover, .vote-btn.voted { background: var(--navy); color: var(--gold-soft); }
 .vote-count { font-size: 0.8rem; color: var(--muted); min-width: 60px; text-align: right; }
+.poll-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+.comment-btn {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(201,162,39,0.4);
+  padding: 0.25rem 0.45rem;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  transition: 0.2s;
+}
+.comment-btn:hover, .comment-btn.has-comments {
+  color: var(--navy);
+  border-color: var(--gold);
+}
+.comment-btn.has-comments { background: #fff8e7; }
 .details-btn {
   font-size: 0.75rem;
   color: var(--gold);
@@ -318,9 +340,98 @@ footer a { color: var(--gold); text-decoration: none; }
   color: var(--navy);
   z-index: 1;
 }
+.comment-kicker {
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.25rem;
+  padding-right: 2rem;
+}
+.comment-list {
+  margin: 0.9rem 0 1rem;
+  max-height: 42vh;
+  overflow-y: auto;
+}
+.comment-empty {
+  font-size: 0.88rem;
+  color: var(--muted);
+  padding: 0.4rem 0 0.2rem;
+}
+.comment-item {
+  background: #fff;
+  border: 1px solid rgba(201,162,39,0.28);
+  border-radius: 4px;
+  padding: 0.7rem 0.8rem;
+  margin-bottom: 0.55rem;
+}
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+.comment-author {
+  font-weight: 500;
+  color: var(--navy);
+  font-size: 0.88rem;
+}
+.comment-time {
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.comment-text {
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.comment-delete {
+  margin-top: 0.4rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+.comment-delete:hover { color: #a33; }
+.comment-form label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--navy);
+  margin: 0.55rem 0 0.25rem;
+}
+.comment-form input,
+.comment-form textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid rgba(201,162,39,0.4);
+  border-radius: 2px;
+  padding: 0.45rem 0.55rem;
+}
+.comment-form textarea { min-height: 5.2rem; resize: vertical; }
+.comment-form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+.comment-count-hint { font-size: 0.75rem; color: var(--muted); }
+.comment-status { font-size: 0.8rem; margin-top: 0.45rem; min-height: 1.1rem; }
+.comment-status.error { color: #a33; }
+.comment-status.ok { color: #2d6a3e; }
 @media (max-width: 600px) {
   .section { padding: 1.4rem 1rem; }
   .poll-option { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .poll-actions { width: 100%; }
+  .comment-form-row { flex-direction: column; align-items: stretch; }
   .modal-content.modal-wide { padding: 1.2rem 1rem 1.3rem; }
   .stay-card-head { flex-direction: column; gap: 0.25rem; }
   .stay-price { text-align: left; white-space: normal; }
@@ -1637,6 +1748,26 @@ footer a { color: var(--gold); text-decoration: none; }
   </div>
 </div>
 
+<div class="modal" id="comment-modal" role="dialog" aria-modal="true" aria-labelledby="comment-item-title">
+  <div class="modal-content">
+    <button class="close-btn" type="button" onclick="closeCommentModal()">&times;</button>
+    <p class="comment-kicker" id="comment-poll-context"></p>
+    <h3 id="comment-item-title"></h3>
+    <div class="comment-list" id="comment-list"></div>
+    <form class="comment-form" id="comment-form">
+      <label for="comment-name">Your name</label>
+      <input id="comment-name" name="name" maxlength="40" autocomplete="name" placeholder="Anonymous">
+      <label for="comment-text">Comment</label>
+      <textarea id="comment-text" name="comment" maxlength="500" placeholder="Share a thought about this option"></textarea>
+      <div class="comment-form-row">
+        <span class="comment-count-hint" id="comment-count-hint">0 / 500</span>
+        <button class="btn" type="submit" id="comment-post-btn">Post</button>
+      </div>
+      <div class="comment-status" id="comment-status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
 <script>
 function openModal(id) {
   document.getElementById(id).classList.add('open');
@@ -1750,7 +1881,620 @@ function resetVotes() {
   }
 }
 
-window.onload = () => updateDisplays();
+const COMMENT_KEY = VOTE_KEY + '-comments';
+const COMMENT_MAX = 500;
+const NAME_MAX = 40;
+const KV_VALUE_MAX = 100;
+const COMMENT_REFRESH_MS = 30000;
+const EMPTY_PAGE = '-';
+
+let commentState = {};
+let activeCommentItem = null;
+let commentRefreshTimer = null;
+let commentsRefreshing = false;
+
+function commentItemKey(pollId, option) {
+  return pollId + '::' + option;
+}
+
+function itemHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+
+function itemDirKey(itemKey) {
+  return 'bd99fs27c-' + itemHash(itemKey);
+}
+
+function commentMetaKey(id) {
+  return 'bd99fs27m-' + id;
+}
+
+function commentChunkKey(id, n) {
+  return 'bd99fs27t-' + id + '-' + n;
+}
+
+function pageKey(base, page) {
+  return page === 0 ? base : base + '-p' + (page + 1);
+}
+
+function readLocalComments() {
+  try {
+    return JSON.parse(localStorage.getItem('tripComments') || '{}');
+  } catch (e) {
+    return {};
+  }
+}
+
+function writeLocalComments(comments) {
+  localStorage.setItem('tripComments', JSON.stringify(comments));
+}
+
+function getMyCommentIds() {
+  try {
+    return JSON.parse(localStorage.getItem('myCommentIds') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function rememberMyCommentId(id) {
+  const ids = getMyCommentIds();
+  if (!ids.includes(id)) {
+    ids.push(id);
+    localStorage.setItem('myCommentIds', JSON.stringify(ids));
+  }
+}
+
+function forgetMyCommentId(id) {
+  localStorage.setItem('myCommentIds', JSON.stringify(getMyCommentIds().filter(x => x !== id)));
+}
+
+function getPendingOps() {
+  try {
+    return JSON.parse(localStorage.getItem('tripCommentPending') || '[]');
+  } catch (e) {
+    return [];
+  }
+}
+
+function setPendingOps(ops) {
+  localStorage.setItem('tripCommentPending', JSON.stringify(ops));
+}
+
+function newCommentId() {
+  const alphabet = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let id = '';
+  const bytes = new Uint8Array(8);
+  if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+  for (let i = 0; i < 8; i++) {
+    const n = bytes[i] || Math.floor(Math.random() * 256);
+    id += alphabet[n % alphabet.length];
+  }
+  return id;
+}
+
+function chunkText(text, size) {
+  size = size || KV_VALUE_MAX;
+  const chunks = [];
+  let i = 0;
+  while (i < text.length) {
+    let end = Math.min(text.length, i + size);
+    if (end < text.length) {
+      const code = text.charCodeAt(end - 1);
+      if (code >= 0xD800 && code <= 0xDBFF) end -= 1;
+    }
+    if (end <= i) end = Math.min(text.length, i + size);
+    chunks.push(text.slice(i, end));
+    i = end;
+  }
+  return chunks.length ? chunks : [''];
+}
+
+async function kvGet(key) {
+  const res = await fetch(KEYVAL_BASE + '/get/' + encodeURIComponent(key));
+  if (!res.ok) throw new Error('get failed');
+  const data = await res.json();
+  if (!data || data.status !== 'SUCCESS' || data.val == null || data.val === '') return '';
+  return String(data.val);
+}
+
+async function kvSet(key, val) {
+  val = String(val);
+  if (key.length < 10 || key.length > 100) throw new Error('bad key length');
+  if (val.length > KV_VALUE_MAX) throw new Error('value too long');
+  const res = await fetch(KEYVAL_BASE + '/set', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key: key, val: val })
+  });
+  if (!res.ok) throw new Error('set failed');
+  const data = await res.json();
+  if (!data || data.status !== 'SUCCESS') throw new Error((data && data.status) || 'set failed');
+}
+
+async function mapPool(items, limit, fn) {
+  const out = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const idx = next++;
+      out[idx] = await fn(items[idx], idx);
+    }
+  }
+  const n = Math.max(1, Math.min(limit, items.length || 1));
+  await Promise.all(Array.from({ length: items.length ? n : 0 }, worker));
+  return out;
+}
+
+async function readPagedList(base) {
+  const tokens = [];
+  for (let page = 0; page < 40; page++) {
+    const val = await kvGet(pageKey(base, page));
+    if (!val || val === EMPTY_PAGE) break;
+    val.split(',').map(s => s.trim()).filter(Boolean).forEach(t => tokens.push(t));
+  }
+  return tokens;
+}
+
+function packPages(tokens) {
+  const pages = [];
+  let cur = '';
+  tokens.forEach(t => {
+    const next = cur ? cur + ',' + t : t;
+    if (next.length > KV_VALUE_MAX) {
+      if (!cur) throw new Error('token too long');
+      pages.push(cur);
+      cur = t;
+    } else {
+      cur = next;
+    }
+  });
+  if (cur) pages.push(cur);
+  if (!pages.length) pages.push(EMPTY_PAGE);
+  return pages;
+}
+
+async function writePagedList(base, tokens) {
+  const pages = packPages(tokens);
+  let oldCount = 0;
+  for (let page = 0; page < 40; page++) {
+    const val = await kvGet(pageKey(base, page));
+    if (!val) break;
+    oldCount++;
+    if (val === EMPTY_PAGE) break;
+  }
+  for (let i = 0; i < pages.length; i++) {
+    await kvSet(pageKey(base, i), pages[i]);
+  }
+  const clearUntil = Math.max(oldCount, pages.length + 1);
+  for (let i = pages.length; i < clearUntil; i++) {
+    await kvSet(pageKey(base, i), EMPTY_PAGE);
+  }
+}
+
+async function mergeWriteList(base, mutator) {
+  let last = [];
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const current = await readPagedList(base);
+    const next = mutator(current.slice());
+    await writePagedList(base, next);
+    last = await readPagedList(base);
+    const expected = mutator(current.slice());
+    const ok = expected.every(t => last.includes(t)) && next.every(t => last.includes(t) || !expected.includes(t));
+    if (JSON.stringify(last) === JSON.stringify(next) || ok) return last;
+    await new Promise(r => setTimeout(r, 120 * (attempt + 1)));
+  }
+  return last;
+}
+
+function knownItemKeys() {
+  const keys = [];
+  document.querySelectorAll('[data-poll]').forEach(poll => {
+    const pollId = poll.dataset.poll;
+    poll.querySelectorAll('.poll-option').forEach(opt => {
+      if (pollId && opt.dataset.option) keys.push(commentItemKey(pollId, opt.dataset.option));
+    });
+  });
+  return keys;
+}
+
+function hashToItemKeyMap() {
+  const map = {};
+  knownItemKeys().forEach(k => { map[itemHash(k)] = k; });
+  return map;
+}
+
+async function readCommentRecord(id) {
+  const metaRaw = await kvGet(commentMetaKey(id));
+  if (!metaRaw || metaRaw === 'DEL') return null;
+  let meta;
+  try { meta = JSON.parse(metaRaw); } catch (e) { return null; }
+  if (!meta || meta.d) return null;
+  const n = Math.max(1, parseInt(meta.n, 10) || 1);
+  const parts = [];
+  for (let i = 0; i < n; i++) parts.push(await kvGet(commentChunkKey(id, i)));
+  return {
+    id: id,
+    author: String(meta.a || 'Anonymous').slice(0, NAME_MAX),
+    text: parts.join(''),
+    ts: Number(meta.t) || 0
+  };
+}
+
+async function writeCommentRecord(comment) {
+  const chunks = chunkText(comment.text);
+  let author = comment.author || 'Anonymous';
+  let meta = JSON.stringify({ t: comment.ts, n: chunks.length, a: author });
+  while (meta.length > KV_VALUE_MAX && author.length > 1) {
+    author = author.slice(0, -1);
+    meta = JSON.stringify({ t: comment.ts, n: chunks.length, a: author });
+  }
+  if (meta.length > KV_VALUE_MAX) throw new Error('metadata too long');
+  await kvSet(commentMetaKey(comment.id), meta);
+  for (let i = 0; i < chunks.length; i++) {
+    await kvSet(commentChunkKey(comment.id, i), chunks[i]);
+  }
+}
+
+async function fetchSharedComments() {
+  const hashes = await readPagedList(COMMENT_KEY);
+  const hashMap = hashToItemKeyMap();
+  const comments = {};
+  await mapPool(hashes, 6, async hash => {
+    const itemKey = hashMap[hash];
+    if (!itemKey) return;
+    const ids = await readPagedList(itemDirKey(itemKey));
+    const records = [];
+    for (const id of ids) {
+      const rec = await readCommentRecord(id);
+      if (rec && rec.text.trim()) records.push(rec);
+    }
+    records.sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id));
+    comments[itemKey] = records;
+  });
+  return comments;
+}
+
+function mergeCommentMaps(base, extra) {
+  const out = {};
+  const keys = new Set([...Object.keys(base || {}), ...Object.keys(extra || {})]);
+  keys.forEach(k => {
+    const seen = new Set();
+    const list = [];
+    [...(base[k] || []), ...(extra[k] || [])].forEach(c => {
+      if (!c || !c.id || seen.has(c.id)) return;
+      seen.add(c.id);
+      list.push(c);
+    });
+    list.sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id));
+    if (list.length) out[k] = list;
+  });
+  return out;
+}
+
+function applyPendingLocally(comments) {
+  const next = JSON.parse(JSON.stringify(comments || {}));
+  getPendingOps().forEach(op => {
+    if (!op || !op.itemKey) return;
+    if (op.type === 'add' && op.comment) {
+      const list = next[op.itemKey] || [];
+      if (!list.some(c => c.id === op.comment.id)) list.push(op.comment);
+      list.sort((a, b) => a.ts - b.ts || a.id.localeCompare(b.id));
+      next[op.itemKey] = list;
+    } else if (op.type === 'delete' && op.id) {
+      next[op.itemKey] = (next[op.itemKey] || []).filter(c => c.id !== op.id);
+      if (!next[op.itemKey].length) delete next[op.itemKey];
+    }
+  });
+  return next;
+}
+
+async function persistAddComment(itemKey, comment) {
+  await writeCommentRecord(comment);
+  const ids = await mergeWriteList(itemDirKey(itemKey), list => list.includes(comment.id) ? list : list.concat([comment.id]));
+  if (!ids.includes(comment.id)) throw new Error('comment id missing after merge');
+  const hash = itemHash(itemKey);
+  const hashes = await mergeWriteList(COMMENT_KEY, list => list.includes(hash) ? list : list.concat([hash]));
+  if (!hashes.includes(hash)) throw new Error('comment index missing after merge');
+}
+
+async function persistDeleteComment(itemKey, id) {
+  await mergeWriteList(itemDirKey(itemKey), list => list.filter(x => x !== id));
+  try { await kvSet(commentMetaKey(id), 'DEL'); } catch (e) { console.warn('Could not mark comment deleted', e); }
+  const remaining = await readPagedList(itemDirKey(itemKey));
+  if (!remaining.length) {
+    const hash = itemHash(itemKey);
+    await mergeWriteList(COMMENT_KEY, list => list.filter(x => x !== hash));
+  }
+}
+
+async function flushPendingOps() {
+  const ops = getPendingOps();
+  if (!ops.length) return true;
+  const leftover = [];
+  for (const op of ops) {
+    try {
+      if (op.type === 'add') await persistAddComment(op.itemKey, op.comment);
+      else if (op.type === 'delete') await persistDeleteComment(op.itemKey, op.id);
+    } catch (e) {
+      leftover.push(op);
+    }
+  }
+  setPendingOps(leftover);
+  return leftover.length === 0;
+}
+
+async function refreshComments() {
+  if (commentsRefreshing) return commentState;
+  commentsRefreshing = true;
+  try {
+    await flushPendingOps();
+    const shared = await fetchSharedComments();
+    commentState = applyPendingLocally(shared);
+    writeLocalComments(commentState);
+  } catch (e) {
+    console.warn('Shared comments unavailable, using local:', e);
+    commentState = applyPendingLocally(mergeCommentMaps(readLocalComments(), commentState));
+  } finally {
+    commentsRefreshing = false;
+    updateCommentBadges();
+    if (activeCommentItem) renderCommentList();
+  }
+  return commentState;
+}
+
+function updateCommentBadges() {
+  document.querySelectorAll('.comment-btn').forEach(btn => {
+    const key = btn.dataset.itemKey;
+    const count = (commentState[key] || []).length;
+    btn.textContent = count ? ('💬 ' + count) : '💬';
+    btn.classList.toggle('has-comments', count > 0);
+    btn.setAttribute('aria-label', count ? (count + ' comments') : 'Add a comment');
+  });
+}
+
+function pollContextFor(pollEl) {
+  let node = pollEl.previousElementSibling;
+  while (node) {
+    if (node.matches && node.matches('h2, h3')) return node.textContent.trim();
+    node = node.previousElementSibling;
+  }
+  const section = pollEl.closest('.section');
+  const heading = section && section.querySelector('h2');
+  return heading ? heading.textContent.trim() : (pollEl.dataset.poll || 'Poll');
+}
+
+function optionTitleFor(optEl) {
+  const strong = optEl.querySelector('strong');
+  if (strong && strong.textContent.trim()) return strong.textContent.trim();
+  return optEl.dataset.option || 'Option';
+}
+
+function formatCommentTime(ts) {
+  if (!ts) return '';
+  const diff = Date.now() - ts;
+  if (diff < 45000) return 'just now';
+  if (diff < 3600000) return Math.floor(diff / 60000) + ' min ago';
+  if (diff < 86400000) return Math.floor(diff / 3600000) + ' hr ago';
+  if (diff < 86400000 * 7) return Math.floor(diff / 86400000) + ' day' + (Math.floor(diff / 86400000) === 1 ? '' : 's') + ' ago';
+  try {
+    return new Date(ts).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  } catch (e) {
+    return new Date(ts).toLocaleString();
+  }
+}
+
+function setCommentStatus(message, kind) {
+  const el = document.getElementById('comment-status');
+  el.textContent = message || '';
+  el.className = 'comment-status' + (kind ? ' ' + kind : '');
+}
+
+function renderCommentList() {
+  const listEl = document.getElementById('comment-list');
+  listEl.replaceChildren();
+  if (!activeCommentItem) return;
+  const comments = commentState[activeCommentItem.itemKey] || [];
+  if (!comments.length) {
+    const empty = document.createElement('p');
+    empty.className = 'comment-empty';
+    empty.textContent = 'No comments yet. Be the first to add one.';
+    listEl.appendChild(empty);
+    return;
+  }
+  const mine = new Set(getMyCommentIds());
+  comments.forEach(comment => {
+    const item = document.createElement('article');
+    item.className = 'comment-item';
+
+    const meta = document.createElement('div');
+    meta.className = 'comment-meta';
+    const author = document.createElement('span');
+    author.className = 'comment-author';
+    author.textContent = comment.author || 'Anonymous';
+    const time = document.createElement('time');
+    time.className = 'comment-time';
+    time.dateTime = comment.ts ? new Date(comment.ts).toISOString() : '';
+    time.textContent = formatCommentTime(comment.ts);
+    time.title = comment.ts ? new Date(comment.ts).toLocaleString() : '';
+    meta.appendChild(author);
+    meta.appendChild(time);
+
+    const text = document.createElement('p');
+    text.className = 'comment-text';
+    text.textContent = comment.text || '';
+
+    item.appendChild(meta);
+    item.appendChild(text);
+
+    if (mine.has(comment.id)) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'comment-delete';
+      del.textContent = 'Delete';
+      del.addEventListener('click', () => deleteOwnComment(comment.id));
+      item.appendChild(del);
+    }
+    listEl.appendChild(item);
+  });
+}
+
+async function openCommentPanel(pollId, option, optEl) {
+  const pollEl = optEl.closest('[data-poll]');
+  activeCommentItem = {
+    pollId: pollId,
+    option: option,
+    itemKey: commentItemKey(pollId, option),
+    title: optionTitleFor(optEl),
+    context: pollEl ? pollContextFor(pollEl) : pollId
+  };
+  document.getElementById('comment-poll-context').textContent = activeCommentItem.context;
+  document.getElementById('comment-item-title').textContent = activeCommentItem.title;
+  document.getElementById('comment-name').value = localStorage.getItem('commentAuthorName') || '';
+  document.getElementById('comment-text').value = '';
+  document.getElementById('comment-count-hint').textContent = '0 / ' + COMMENT_MAX;
+  setCommentStatus('');
+  renderCommentList();
+  document.getElementById('comment-modal').classList.add('open');
+  document.getElementById('comment-text').focus();
+  await refreshComments();
+}
+
+function closeCommentModal() {
+  document.getElementById('comment-modal').classList.remove('open');
+  activeCommentItem = null;
+  setCommentStatus('');
+}
+
+async function deleteOwnComment(id) {
+  if (!activeCommentItem) return;
+  if (!getMyCommentIds().includes(id)) return;
+  if (!confirm('Delete this comment?')) return;
+  const itemKey = activeCommentItem.itemKey;
+  const pending = getPendingOps();
+  pending.push({ type: 'delete', itemKey: itemKey, id: id });
+  setPendingOps(pending);
+  commentState[itemKey] = (commentState[itemKey] || []).filter(c => c.id !== id);
+  if (!commentState[itemKey].length) delete commentState[itemKey];
+  writeLocalComments(commentState);
+  forgetMyCommentId(id);
+  updateCommentBadges();
+  renderCommentList();
+  try {
+    await persistDeleteComment(itemKey, id);
+    setPendingOps(getPendingOps().filter(op => !(op.type === 'delete' && op.id === id)));
+    setCommentStatus('Comment deleted.', 'ok');
+    await refreshComments();
+  } catch (e) {
+    setCommentStatus('Deleted on this device. Shared sync failed — will retry.', 'error');
+  }
+}
+
+async function submitComment(event) {
+  event.preventDefault();
+  if (!activeCommentItem) return;
+  const nameInput = document.getElementById('comment-name');
+  const textInput = document.getElementById('comment-text');
+  const postBtn = document.getElementById('comment-post-btn');
+  const author = (nameInput.value || '').trim().slice(0, NAME_MAX) || 'Anonymous';
+  const text = (textInput.value || '').trim();
+  if (!text) {
+    setCommentStatus('Please enter a comment.', 'error');
+    return;
+  }
+  if (text.length > COMMENT_MAX) {
+    setCommentStatus('Comments can be at most ' + COMMENT_MAX + ' characters.', 'error');
+    return;
+  }
+  localStorage.setItem('commentAuthorName', nameInput.value.trim().slice(0, NAME_MAX));
+  const comment = { id: newCommentId(), author: author, text: text, ts: Date.now() };
+  const itemKey = activeCommentItem.itemKey;
+  postBtn.disabled = true;
+  setCommentStatus('Posting…');
+  rememberMyCommentId(comment.id);
+  const list = commentState[itemKey] ? commentState[itemKey].slice() : [];
+  if (!list.some(c => c.id === comment.id)) list.push(comment);
+  commentState[itemKey] = list;
+  writeLocalComments(commentState);
+  updateCommentBadges();
+  renderCommentList();
+  textInput.value = '';
+  document.getElementById('comment-count-hint').textContent = '0 / ' + COMMENT_MAX;
+  const pending = getPendingOps();
+  pending.push({ type: 'add', itemKey: itemKey, comment: comment });
+  setPendingOps(pending);
+  try {
+    await persistAddComment(itemKey, comment);
+    setPendingOps(getPendingOps().filter(op => !(op.type === 'add' && op.comment && op.comment.id === comment.id)));
+    setCommentStatus('Posted.', 'ok');
+    await refreshComments();
+  } catch (e) {
+    console.warn('Comment sync failed:', e);
+    setCommentStatus('Saved on this device. Shared sync failed — will retry.', 'error');
+  } finally {
+    postBtn.disabled = false;
+  }
+}
+
+function initCommentButtons() {
+  document.querySelectorAll('[data-poll]').forEach(poll => {
+    const pollId = poll.dataset.poll;
+    poll.querySelectorAll('.poll-option').forEach(opt => {
+      const option = opt.dataset.option;
+      const voteBtn = opt.querySelector('.vote-btn');
+      if (!pollId || !option || !voteBtn) return;
+      const wrap = voteBtn.parentElement;
+      wrap.classList.add('poll-actions');
+      if (wrap.querySelector('.comment-btn')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'comment-btn';
+      btn.dataset.itemKey = commentItemKey(pollId, option);
+      btn.textContent = '💬';
+      btn.title = 'Comments';
+      btn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        openCommentPanel(pollId, option, opt);
+      });
+      const count = wrap.querySelector('.vote-count');
+      wrap.insertBefore(btn, count || null);
+    });
+  });
+}
+
+function initCommentForm() {
+  const form = document.getElementById('comment-form');
+  const nameInput = document.getElementById('comment-name');
+  const textInput = document.getElementById('comment-text');
+  form.addEventListener('submit', submitComment);
+  nameInput.addEventListener('change', () => {
+    localStorage.setItem('commentAuthorName', nameInput.value.trim().slice(0, NAME_MAX));
+  });
+  textInput.addEventListener('input', () => {
+    document.getElementById('comment-count-hint').textContent = textInput.value.length + ' / ' + COMMENT_MAX;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.getElementById('comment-modal').classList.contains('open')) {
+      closeCommentModal();
+    }
+  });
+}
+
+window.onload = async () => {
+  updateDisplays();
+  commentState = readLocalComments();
+  initCommentButtons();
+  initCommentForm();
+  updateCommentBadges();
+  await refreshComments();
+  commentRefreshTimer = setInterval(refreshComments, COMMENT_REFRESH_MS);
+};
 </script>
 </body>
 </html>
