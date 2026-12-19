@@ -638,41 +638,60 @@ const KEYVAL_BASE = 'https://api.keyval.org';
 async function fetchVotes() {
   try {
     const res = await fetch(`${KEYVAL_BASE}/get/${VOTE_KEY}`);
+    if (!res.ok) throw new Error('get failed');
     const data = await res.json();
     if (data && data.val) {
       return JSON.parse(data.val);
     }
-  } catch (e) {}
-  return {};
+  } catch (e) {
+    console.warn('Shared votes unavailable, using local:', e);
+  }
+  // Fallback to local
+  return JSON.parse(localStorage.getItem('tripVotes') || '{}');
 }
 
 async function saveVotes(votes) {
-  const val = encodeURIComponent(JSON.stringify(votes));
-  await fetch(`${KEYVAL_BASE}/set/${VOTE_KEY}/${val}`);
+  const json = JSON.stringify(votes);
+  localStorage.setItem('tripVotes', json); // always keep local copy
+  try {
+    const val = encodeURIComponent(json);
+    const res = await fetch(`${KEYVAL_BASE}/set/${VOTE_KEY}/${val}`);
+    if (!res.ok) throw new Error('set failed');
+  } catch (e) {
+    console.warn('Could not save shared votes:', e);
+    const el = document.getElementById('results-summary');
+    if (el && !el.dataset.warned) {
+      el.dataset.warned = '1';
+      el.insertAdjacentHTML('beforeend', '<br><small style="color:#a33">Shared sync failed — votes are saved only in this browser for now.</small>');
+    }
+  }
 }
 
 async function vote(pollId, option, btn) {
-  let myVotes = JSON.parse(localStorage.getItem('myVotes') || '{}');
-  if (!myVotes[pollId]) myVotes[pollId] = [];
+  try {
+    let myVotes = JSON.parse(localStorage.getItem('myVotes') || '{}');
+    if (!myVotes[pollId]) myVotes[pollId] = [];
 
-  const alreadyVoted = myVotes[pollId].includes(option);
-  const votes = await fetchVotes();
-  if (!votes[pollId]) votes[pollId] = {};
+    const alreadyVoted = myVotes[pollId].includes(option);
+    const votes = await fetchVotes();
+    if (!votes[pollId]) votes[pollId] = {};
 
-  if (alreadyVoted) {
-    // Remove vote
-    votes[pollId][option] = Math.max(0, (votes[pollId][option] || 0) - 1);
-    if (votes[pollId][option] === 0) delete votes[pollId][option];
-    myVotes[pollId] = myVotes[pollId].filter(o => o !== option);
-  } else {
-    // Add vote
-    votes[pollId][option] = (votes[pollId][option] || 0) + 1;
-    myVotes[pollId].push(option);
+    if (alreadyVoted) {
+      votes[pollId][option] = Math.max(0, (votes[pollId][option] || 0) - 1);
+      if (votes[pollId][option] === 0) delete votes[pollId][option];
+      myVotes[pollId] = myVotes[pollId].filter(o => o !== option);
+    } else {
+      votes[pollId][option] = (votes[pollId][option] || 0) + 1;
+      myVotes[pollId].push(option);
+    }
+
+    await saveVotes(votes);
+    localStorage.setItem('myVotes', JSON.stringify(myVotes));
+    updateDisplays(votes, myVotes);
+  } catch (err) {
+    console.error('Vote error:', err);
+    alert('Could not record the vote. Please try again or hard-refresh the page.');
   }
-
-  await saveVotes(votes);
-  localStorage.setItem('myVotes', JSON.stringify(myVotes));
-  updateDisplays(votes, myVotes);
 }
 
 async function updateDisplays(votes, myVotes) {
