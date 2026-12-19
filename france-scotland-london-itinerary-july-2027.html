@@ -435,28 +435,52 @@ footer a { color: var(--gold); text-decoration: none; }
   background: #fff;
   border: 1px solid rgba(201,162,39,0.28);
   border-radius: 4px;
-  padding: 0.85rem 1rem 0.9rem;
-  margin: 0.75rem 0 1rem;
+  padding: 0.38rem 0.7rem 0.4rem;
+  margin: 0.4rem 0 0.65rem;
 }
 .rental-card-head {
-  padding-bottom: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.65rem;
+  padding-bottom: 0.18rem;
   border-bottom: 1px solid rgba(201,162,39,0.2);
 }
 .rental-status {
   color: var(--navy);
   font-weight: 500;
-  line-height: 1.3;
+  font-size: 0.84rem;
+  line-height: 1.25;
 }
-.rental-block { margin-top: 0.65rem; }
-.rental-label {
-  font-size: 0.75rem;
-  color: var(--gold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.rental-vehicle {
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.25;
+}
+.rental-times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+  margin-top: 0.22rem;
+  font-size: 0.78rem;
+  line-height: 1.28;
+  color: var(--text);
+}
+.rental-leg strong {
   font-weight: 500;
-  margin-bottom: 0.15rem;
+  color: var(--navy);
 }
-.rental-card p { font-size: 0.92rem; margin: 0.1rem 0; }
+.rental-sep { color: var(--gold); }
+@media (max-width: 700px) {
+  .rental-card { padding: 0.34rem 0.55rem 0.36rem; }
+  .rental-times {
+    flex-direction: column;
+    gap: 0.06rem;
+    font-size: 0.74rem;
+  }
+  .rental-sep { display: none; }
+}
 @media (max-width: 600px) {
   .section { padding: 1.4rem 1rem; }
   .poll-option { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
@@ -615,18 +639,12 @@ footer a { color: var(--gold); text-decoration: none; }
     <article class="rental-card">
       <div class="rental-card-head">
         <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
+        <div class="rental-vehicle">Premium SUV Automatic (Volvo XC60 or similar)</div>
       </div>
-      <div class="rental-block">
-        <div class="rental-label">Vehicle</div>
-        <p>Premium SUV Automatic (Volvo XC60 or similar)</p>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Pickup</div>
-        <p>Tue, Jul 13 · 10:00 AM — Paris District 17 – Ternes (38 Av. des Ternes)</p>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Drop-off</div>
-        <p>Fri, Jul 16 · 12:00 PM — Paris CDG Airport</p>
+      <div class="rental-times">
+        <div class="rental-leg"><strong>Pickup:</strong> Tue Jul 13, 10:00 AM · Paris D17 – Ternes (38 Av. des Ternes)</div>
+        <span class="rental-sep" aria-hidden="true">|</span>
+        <div class="rental-leg"><strong>Drop-off:</strong> Fri Jul 16, 12:00 PM · Paris CDG Airport</div>
       </div>
     </article>
     <h3>Preferred base</h3>
@@ -665,18 +683,12 @@ footer a { color: var(--gold); text-decoration: none; }
     <article class="rental-card">
       <div class="rental-card-head">
         <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
+        <div class="rental-vehicle">7-Seater SUV Manual (Peugeot 5008 or similar)</div>
       </div>
-      <div class="rental-block">
-        <div class="rental-label">Vehicle</div>
-        <p>7-Seater SUV Manual (Peugeot 5008 or similar)</p>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Pickup</div>
-        <p>Fri, Jul 16 · 12:00 PM — Edinburgh Airport (EDI)</p>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Drop-off</div>
-        <p>Mon, Jul 19 · 12:00 PM — Edinburgh Airport (EDI)</p>
+      <div class="rental-times">
+        <div class="rental-leg"><strong>Pickup:</strong> Fri Jul 16, 12:00 PM · Edinburgh Airport (EDI)</div>
+        <span class="rental-sep" aria-hidden="true">|</span>
+        <div class="rental-leg"><strong>Drop-off:</strong> Mon Jul 19, 12:00 PM · Edinburgh Airport (EDI)</div>
       </div>
     </article>
     <h3>Paris → Edinburgh Nonstop Flight Options (Fri, July 16, 2027)</h3>
