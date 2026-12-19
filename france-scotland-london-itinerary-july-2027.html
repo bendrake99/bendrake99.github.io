@@ -280,6 +280,22 @@ footer a { color: var(--gold); text-decoration: none; }
       <li>Afternoon: Musée du Louvre — book timed entry. Focus on highlights (Mona Lisa, Winged Victory, Venus de Milo).</li>
       <li>Evening: Eiffel Tower (book timed ascent if desired) and dinner with views.</li>
     </ul>
+    <h3>Eiffel Tower ascent</h3>
+    <p style="font-size:0.95rem; color:#666;">Should we try to book a time to go up in the Eiffel Tower?</p>
+    <div class="poll" data-poll="eiffel-tower">
+      <div class="poll-option" data-option="Yes, book a time">
+        <div>
+          <strong>Yes, book a time</strong> — Try to reserve a timed ascent of the Tower
+        </div>
+        <div><button class="vote-btn" onclick="vote('eiffel-tower','Yes, book a time',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="No, skip the ascent">
+        <div>
+          <strong>No, skip the ascent</strong> — Enjoy the Tower from the ground and keep the evening flexible
+        </div>
+        <div><button class="vote-btn" onclick="vote('eiffel-tower','No, skip the ascent',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
     <h3>Dinner options (vote for one or more)</h3>
     <div class="poll" data-poll="paris-dining">
       <div class="poll-option" data-option="Le Jules Verne">
