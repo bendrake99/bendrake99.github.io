@@ -213,7 +213,7 @@ footer a { color: var(--gold); text-decoration: none; }
 <div class="container">
   <section class="section">
     <h2>Trip Overview</h2>
-    <p>A balanced 11-day itinerary: arrive Paris CDG morning Monday 12 July (United flight from DFW the previous day), explore Paris, drive a rental car through Normandy, fly to Edinburgh for The Open weekend at St Andrews, then finish in London before departing LHR Thursday 22 July.</p>
+    <p>A balanced 11-day itinerary: arrive Paris CDG morning Monday 12 July (United flight from DFW the previous day). Book the Paris hotel for the night of 11 July so the room is ready for immediate early check-in on arrival. Then explore Paris, drive a rental car through Normandy, fly to Edinburgh for The Open weekend at St Andrews, then finish in London before departing LHR Thursday 22 July.</p>
     <div class="summary-box">
       <strong>United flights</strong><br>
       <strong>Outbound 11 July:</strong> UA358 DFW 12:10 → IAD 15:55 · UA915 IAD 18:05 → CDG 07:45 (12 July)<br>
@@ -224,9 +224,40 @@ footer a { color: var(--gold); text-decoration: none; }
   </section>
 
   <section class="section" id="paris">
+    <h2>Paris hotel (book night of 11 July for early check-in)</h2>
+    <div class="summary-box">
+      <strong>Early check-in plan:</strong> Book your chosen Paris hotel starting the night of <strong>11 July</strong>. This guarantees the room is ready when you arrive mid-morning on 12 July after the red-eye, so you can check in immediately, shower, and leave luggage.<br><br>
+      <strong>Important reminder:</strong> After booking, email the hotel (and keep a copy) explaining that you are arriving the morning of 12 July after an overnight flight and that the 11 July night is only to secure early access. Confirm they will not treat the reservation as a no-show. Get written confirmation.
+    </div>
+    <h3>Paris hotel preference</h3>
+    <div class="poll" data-poll="paris-hotel">
+      <div class="poll-option" data-option="Pullman Paris Tour Eiffel">
+        <div>
+          <strong>Pullman Paris Tour Eiffel</strong> — Closest large hotel, many Tower views
+          <button class="details-btn" onclick="openModal('modal-pullman')">Photo, price & link</button>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-hotel','Pullman Paris Tour Eiffel',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Shangri-La Paris">
+        <div>
+          <strong>Shangri-La Paris</strong> — Luxury palace with exceptional views
+          <button class="details-btn" onclick="openModal('modal-shangri')">Photo, price & link</button>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-hotel','Shangri-La Paris',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Mercure Tour Eiffel">
+        <div>
+          <strong>Mercure Tour Eiffel</strong> — Solid 4-star close to the Tower
+          <button class="details-btn" onclick="openModal('modal-mercure')">Photo, price & link</button>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-hotel','Mercure Tour Eiffel',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+
     <h2>Monday, 12 July 2027 — Paris</h2>
-    <p><strong>Arrive Paris CDG ~07:45</strong> (UA915 from IAD). Transfer to central Paris hotel.</p>
+    <p><strong>Arrive Paris CDG ~07:45</strong> (UA915 from IAD). Transfer to your Paris hotel for immediate early check-in (room booked from 11 July).</p>
     <ul>
+      <li>Morning: Check in, shower, drop luggage, and rest if needed.</li>
       <li>Afternoon: Musée du Louvre — book timed entry. Focus on highlights (Mona Lisa, Winged Victory, Venus de Milo).</li>
       <li>Evening: Eiffel Tower (book timed ascent if desired) and dinner with views.</li>
     </ul>
@@ -261,30 +292,6 @@ footer a { color: var(--gold); text-decoration: none; }
           <button class="vote-btn" onclick="vote('paris-dining','Café de l'Homme',this)">Vote</button>
           <span class="vote-count">0 votes</span>
         </div>
-      </div>
-    </div>
-    <h3>Paris hotel preference</h3>
-    <div class="poll" data-poll="paris-hotel">
-      <div class="poll-option" data-option="Pullman Paris Tour Eiffel">
-        <div>
-          <strong>Pullman Paris Tour Eiffel</strong> — Closest large hotel, many Tower views
-          <button class="details-btn" onclick="openModal('modal-pullman')">Photo, price & link</button>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-hotel','Pullman Paris Tour Eiffel',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Shangri-La Paris">
-        <div>
-          <strong>Shangri-La Paris</strong> — Luxury palace with exceptional views
-          <button class="details-btn" onclick="openModal('modal-shangri')">Photo, price & link</button>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-hotel','Shangri-La Paris',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Mercure Tour Eiffel">
-        <div>
-          <strong>Mercure Tour Eiffel</strong> — Solid 4-star close to the Tower
-          <button class="details-btn" onclick="openModal('modal-mercure')">Photo, price & link</button>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-hotel','Mercure Tour Eiffel',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
   </section>
