@@ -144,16 +144,6 @@ footer {
   font-size: 0.85rem;
 }
 footer a { color: var(--gold); text-decoration: none; }
-.donate-btn {
-  display: inline-block;
-  margin-top: 0.8rem;
-  background: var(--gold);
-  color: var(--navy);
-  padding: 0.6rem 1.4rem;
-  border-radius: 2px;
-  font-weight: 500;
-  text-decoration: none;
-}
 .modal {
   display: none;
   position: fixed;
@@ -263,6 +253,56 @@ footer a { color: var(--gold); text-decoration: none; }
   color: var(--muted);
   margin-top: 0.15rem;
 }
+.travel-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0.8rem 0 0.55rem;
+  border: 1px solid rgba(201,162,39,0.28);
+  border-radius: 4px;
+  background: #fffdf8;
+}
+.travel-table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+.travel-table th,
+.travel-table td {
+  border-bottom: 1px solid rgba(201,162,39,0.2);
+  border-right: 1px solid rgba(201,162,39,0.16);
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+}
+.travel-table th:last-child,
+.travel-table td:last-child { border-right: none; }
+.travel-table tbody tr:last-child td { border-bottom: none; }
+.travel-table th {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.98rem;
+  color: var(--navy);
+  background: var(--cream);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.travel-table td:first-child,
+.travel-table th:first-child {
+  font-weight: 500;
+  color: var(--navy);
+  min-width: 10.2rem;
+}
+.travel-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin: 0.35rem 0 1rem;
+}
+.travel-list {
+  margin: 0.35rem 0 0.9rem 1.15rem;
+  font-size: 0.88rem;
+}
+.travel-list li { margin-bottom: 0.35rem; }
 .close-btn {
   position: absolute;
   top: 0.8rem;
@@ -284,6 +324,8 @@ footer a { color: var(--gold); text-decoration: none; }
   .modal-content.modal-wide { padding: 1.2rem 1rem 1.3rem; }
   .stay-card-head { flex-direction: column; gap: 0.25rem; }
   .stay-price { text-align: left; white-space: normal; }
+  .travel-table { font-size: 0.76rem; }
+  .travel-table th, .travel-table td { padding: 0.5rem 0.55rem; }
 }
 </style>
 </head>
@@ -548,38 +590,204 @@ footer a { color: var(--gold); text-decoration: none; }
       <div class="poll-option" data-option="Central / Westminster">
         <div>
           <strong>Central / Westminster</strong> — Walking distance to major sites
-          <button class="details-btn" onclick="openModal('modal-westminster')">Area notes, prices & links</button>
+          <div class="poll-preview">Classic first-timer base near the Abbey, Buckingham Palace, and Parliament.</div>
+          <button class="details-btn" onclick="openModal('modal-westminster')">Compare 6 hotels &amp; prices</button>
         </div>
         <div><button class="vote-btn" onclick="vote('london-area','Central / Westminster',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Covent Garden / Soho">
         <div>
           <strong>Covent Garden / Soho</strong> — Lively evenings and restaurants
-          <button class="details-btn" onclick="openModal('modal-covent')">Area notes, prices & links</button>
+          <div class="poll-preview">Theatre, dining, and West End energy, with most sights a short Tube or walk away.</div>
+          <button class="details-btn" onclick="openModal('modal-covent')">Compare 6 hotels &amp; prices</button>
         </div>
         <div><button class="vote-btn" onclick="vote('london-area','Covent Garden / Soho',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="South Bank">
         <div>
           <strong>South Bank</strong> — River views, modern hotels
-          <button class="details-btn" onclick="openModal('modal-southbank')">Area notes, prices & links</button>
+          <div class="poll-preview">Thames walks, Borough Market, and Tate Modern, with a mix of live and typical July rates.</div>
+          <button class="details-btn" onclick="openModal('modal-southbank')">Compare 6 hotels &amp; prices</button>
         </div>
         <div><button class="vote-btn" onclick="vote('london-area','South Bank',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
-    </div>
-    <h3>London dinner preference</h3>
-    <div class="poll" data-poll="london-dining">
-      <div class="poll-option" data-option="St. John">
+      <div class="poll-option" data-option="South Kensington / Knightsbridge">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-stjohn')">St. John</a></strong> — Iconic nose-to-tail British cooking
+          <strong>South Kensington / Knightsbridge</strong> — Museums, Hyde Park, and Piccadilly line to Heathrow
+          <div class="poll-preview">Elegant streets beside the museums, with a direct Piccadilly line ride to Heathrow T2.</div>
+          <button class="details-btn" onclick="openModal('modal-southken')">Compare 6 hotels &amp; prices</button>
         </div>
-        <div><button class="vote-btn" onclick="vote('london-dining','St. John',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+        <div><button class="vote-btn" onclick="vote('london-area','South Kensington / Knightsbridge',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
+      <div class="poll-option" data-option="Paddington / Hyde Park">
+        <div>
+          <strong>Paddington / Hyde Park</strong> — Best for the 10:25 AM LHR departure
+          <div class="poll-preview">Hyde Park hotels and a 15-minute Heathrow Express from Paddington station.</div>
+          <button class="details-btn" onclick="openModal('modal-paddington')">Compare 6 hotels &amp; prices</button>
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-area','Paddington / Hyde Park',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+
+    <h3>Travel times from each area</h3>
+    <p style="font-size:0.95rem; color:#666;">One-way Tube and walking times from TfL weekday timetables, door-to-door including station walks, to the key sights and Heathrow Terminal 2. Scroll sideways to see every destination.</p>
+    <div class="travel-table-wrap">
+      <table class="travel-table">
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th>Tower of London</th>
+            <th>Westminster Abbey</th>
+            <th>Buckingham Palace</th>
+            <th>Covent Garden / Soho</th>
+            <th>Harry Potter Studio</th>
+            <th>Heathrow T2</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Central / Westminster<br><span style="font-weight:400;color:var(--muted);">St James’s / Victoria</span></td>
+            <td>~35 min (District/Circle from Victoria)</td>
+            <td>16 min walk</td>
+            <td>6 min walk</td>
+            <td>27 min Tube (38 min walk)</td>
+            <td>~55–65 min (15 min Victoria line to Euston + ~20 min train to Watford Junction + 15 min studio shuttle)</td>
+            <td>~57–65 min (bus 36 to Paddington + Heathrow Express, or District/Piccadilly; taxi easier with luggage)</td>
+          </tr>
+          <tr>
+            <td>Covent Garden / Soho</td>
+            <td>~34 min (District/Circle from Embankment)</td>
+            <td>22 min Tube / 30 min walk</td>
+            <td>29 min bus / 35 min walk</td>
+            <td>— (on-site)</td>
+            <td>~60–65 min (17 min Northern line to Euston + train &amp; shuttle)</td>
+            <td>~60 min (Northern to Tottenham Court Rd + Elizabeth line)</td>
+          </tr>
+          <tr>
+            <td>South Bank<br><span style="font-weight:400;color:var(--muted);">Westminster Bridge Rd / Bankside</span></td>
+            <td>~36–38 min from Westminster Bridge Rd (30 min river walk from Bankside)</td>
+            <td>17 min walk across Westminster Bridge (~29–30 min from Bankside)</td>
+            <td>25 min bus / 36 min walk (~37 min from Bankside)</td>
+            <td>19 min bus / 28 min river walk (~30–36 min from Bankside)</td>
+            <td>~60–75 min (20–28 min to Euston + train &amp; shuttle)</td>
+            <td>~62–66 min (via Paddington Heathrow Express or Elizabeth line)</td>
+          </tr>
+          <tr>
+            <td>South Kensington / Knightsbridge</td>
+            <td>~34–42 min (District/Circle)</td>
+            <td>~19–26 min (District/Circle)</td>
+            <td>~22–24 min (District line or walk via Hyde/Green Park)</td>
+            <td>~23–26 min (Piccadilly line direct)</td>
+            <td>~60–70 min (19–22 min to Euston + train &amp; shuttle)</td>
+            <td>~55–57 min (Piccadilly line direct, 40–45 min on train)</td>
+          </tr>
+          <tr>
+            <td>Paddington / Hyde Park</td>
+            <td>~45 min (Circle line)</td>
+            <td>~29 min (Circle line)</td>
+            <td>~29 min (bus 36)</td>
+            <td>~33 min (Elizabeth line + bus)</td>
+            <td>~65–75 min (23 min to Euston + train &amp; shuttle)</td>
+            <td>~25–30 min (15 min Heathrow Express from Paddington — easiest for the 10:25 AM flight)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="travel-note">For Thursday 22 July’s 10:25 AM United flight from Heathrow Terminal 2, plan to arrive by ~7:30 AM (leave the hotel around 6:15–6:45 AM depending on area).</p>
+
+    <h3>Night 1 — Monday 19 July (Arrival: Classic British / West End)</h3>
+    <div class="poll" data-poll="london-dinner-mon">
       <div class="poll-option" data-option="Rules">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-rules')">Rules</a></strong> — London’s oldest restaurant (1798), classic game & pies
+          <strong><a class="title-link" onclick="openModal('modal-rules')">Rules</a></strong> — London’s oldest restaurant (1798), Covent Garden
         </div>
-        <div><button class="vote-btn" onclick="vote('london-dining','Rules',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-mon','Rules',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Dishoom Covent Garden">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-dishoom-cg')">Dishoom Covent Garden</a></strong> — Bombay-style café, lively and great for sharing
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-mon','Dishoom Covent Garden',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Hawksmoor Seven Dials">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-hawksmoor-sd')">Hawksmoor Seven Dials</a></strong> — Steak &amp; seafood in a former brewery
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-mon','Hawksmoor Seven Dials',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="The Wolseley">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-wolseley')">The Wolseley</a></strong> — Grand European café-restaurant on Piccadilly
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-mon','The Wolseley',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+
+    <h3>Night 2 — Tuesday 20 July (Borough / City / Historic)</h3>
+    <div class="poll" data-poll="london-dinner-tue">
+      <div class="poll-option" data-option="St. John">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-stjohn')">St. John</a></strong> — Nose-to-tail British, Smithfield
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-tue','St. John',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Hawksmoor Borough">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-hawksmoor-borough')">Hawksmoor Borough</a></strong> — Steak &amp; seafood by Borough Market
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-tue','Hawksmoor Borough',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Padella">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-padella')">Padella</a></strong> — Handmade fresh pasta at Borough Market
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-tue','Padella',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Blacklock City">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-blacklock')">Blacklock City</a></strong> — Chophouse with chops &amp; steaks over coals
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-tue','Blacklock City',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Roast">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-roast')">Roast</a></strong> — Classic British produce overlooking Borough Market
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-tue','Roast',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+
+    <h3>Night 3 — Wednesday 21 July (Farewell: Celebratory)</h3>
+    <div class="poll" data-poll="london-dinner-wed">
+      <div class="poll-option" data-option="Clos Maggiore">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-clos')">Clos Maggiore</a></strong> — Romantic modern European in a flower-filled conservatory
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-wed','Clos Maggiore',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Gymkhana">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-gymkhana')">Gymkhana</a></strong> — Two-Michelin-star Indian in Mayfair
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-wed','Gymkhana',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Kerridge’s">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-kerridges')">Kerridge’s</a></strong> — Modern British by Tom Kerridge at Corinthia London
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-wed','Kerridge’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="The Ivy">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-ivy')">The Ivy (Original West Street)</a></strong> — Glamorous British brasserie in theatre-land
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-wed','The Ivy',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Scott’s">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-scotts')">Scott’s</a></strong> — Classic British seafood in Mayfair since 1851
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-wed','Scott’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
   </section>
@@ -594,8 +802,6 @@ footer a { color: var(--gold); text-decoration: none; }
 <footer>
   <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;">France · Scotland · London</p>
   <p>A private itinerary for Ben Drake · July 2027</p>
-  <p style="margin-top:1rem;opacity:0.85;">Support the planning via X Money</p>
-  <a class="donate-btn" href="https://x.com/bendrake99" target="_blank">Support via X Money</a>
 </footer>
 
 <!-- Modals -->
@@ -729,8 +935,9 @@ footer a { color: var(--gold); text-decoration: none; }
     <button class="close-btn" onclick="closeModal('modal-stjohn')">&times;</button>
     <img src="https://media.cntraveller.com/photos/66f3e1bc453a29f74182a054/16:9/w_1280,c_limit/St.JOHN-SEPT24-PR.jpg" alt="St. John">
     <h3>St. John</h3>
-    <div class="rec"><strong>Why choose it:</strong> Legendary nose-to-tail British cooking that changed London dining. Simple, excellent, influential. Signature bone marrow is famous.<br><br><strong>Why you might skip it:</strong> Offal-forward menu may not suit everyone; minimalist space.</div>
-    <p>Menus: <a href="https://stjohnrestaurant.com/" target="_blank">Official site</a> (daily changing menu)</p>
+    <p>Smithfield · 26 St John St · Nose-to-tail British; daily changing menu. Supper mains £24–£36 (roast bone marrow £16.50). Mon–Sat 6–10:30pm.</p>
+    <div class="rec"><strong>Why choose it:</strong> Legendary, influential British cooking.<br><br><strong>Why you might skip it:</strong> Offal-heavy menu and plain room.</div>
+    <p>Menus: <a href="https://stjohnrestaurant.com/" target="_blank" rel="noopener">Official site</a> · <a href="https://stjohnrestaurant.com/restaurants/smithfield/" target="_blank" rel="noopener">Smithfield restaurant</a></p>
   </div>
 </div>
 <div class="modal" id="modal-rules">
@@ -738,8 +945,117 @@ footer a { color: var(--gold); text-decoration: none; }
     <button class="close-btn" onclick="closeModal('modal-rules')">&times;</button>
     <img src="https://rules.co.uk/wp-content/uploads/2024/05/Rules-Restaurant-Side-Tables.jpg" alt="Rules restaurant interior">
     <h3>Rules</h3>
-    <div class="rec"><strong>Why choose it:</strong> London’s oldest restaurant (1798). Historic rooms, classic game, pies, and traditional British cooking in a theatrical setting.<br><br><strong>Why you might skip it:</strong> Can feel formal and tourist-oriented; food is traditional rather than innovative.</div>
-    <p>Menus: <a href="https://rules.co.uk/our-menus/" target="_blank">Official menus</a></p>
+    <p>Covent Garden · London’s oldest restaurant (1798); game, pies &amp; oysters. Mains £26.95–£49.50 (steak &amp; kidney pie £26.95), puddings ~£11.50–£12.</p>
+    <div class="rec"><strong>Why choose it:</strong> Historic rooms and traditional British food near the West End.<br><br><strong>Why you might skip it:</strong> Traditional rather than inventive; can feel touristy.</div>
+    <p>Official: <a href="https://rules.co.uk/" target="_blank" rel="noopener">rules.co.uk</a> · <a href="https://rules.co.uk/our-menus/" target="_blank" rel="noopener">Menus</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-dishoom-cg">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-dishoom-cg')">&times;</button>
+    <h3>Dishoom Covent Garden</h3>
+    <p>Covent Garden · Bombay-style café, lively and great for sharing. Grills £15.50–£19.90, curries ~£18.90–£21, sharing platters ~£26–£29.50 (+ optional 12.5% service).</p>
+    <div class="rec"><strong>Why choose it:</strong> Fun, relaxed, great value, open all day.<br><br><strong>Why you might skip it:</strong> Often has queues; Indian rather than British.</div>
+    <p>Official: <a href="https://www.dishoom.com/covent-garden/" target="_blank" rel="noopener">dishoom.com/covent-garden</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-hawksmoor-sd">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-hawksmoor-sd')">&times;</button>
+    <h3>Hawksmoor Seven Dials</h3>
+    <p>Covent Garden · 11 Langley St · Steak &amp; seafood in a former brewery. Rump £29, sirloin £44, rib-eye £45–£59, sides £6–£8.</p>
+    <div class="rec"><strong>Why choose it:</strong> Top-quality steak in a buzzy room.<br><br><strong>Why you might skip it:</strong> Pricey once sides and drinks add up; meat-heavy.</div>
+    <p>Official: <a href="https://thehawksmoor.com/locations/seven-dials/" target="_blank" rel="noopener">thehawksmoor.com/locations/seven-dials</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-wolseley">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-wolseley')">&times;</button>
+    <h3>The Wolseley</h3>
+    <p>Piccadilly · Grand European café-restaurant in an Art Deco room. Dinner mains mostly £25–£45 (roast chicken £31.50, fillet au poivre £45); set dinner £29.95 (2 courses) / £34.95 (3 courses).</p>
+    <div class="rec"><strong>Why choose it:</strong> Classic, elegant, welcoming after a travel day.<br><br><strong>Why you might skip it:</strong> Busy, hard to book, formal atmosphere.</div>
+    <p>Official: <a href="https://www.thewolseleypiccadilly.com/" target="_blank" rel="noopener">thewolseleypiccadilly.com</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-hawksmoor-borough">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-hawksmoor-borough')">&times;</button>
+    <h3>Hawksmoor Borough</h3>
+    <p>Borough / London Bridge · Steak &amp; seafood in an old hops warehouse by Borough Market. Rump £29, steaks £44–£59. The site states the restaurant is currently not wheelchair accessible.</p>
+    <div class="rec"><strong>Why choose it:</strong> Great steak near Borough Market and the river.<br><br><strong>Why you might skip it:</strong> Pricey and loud later in the evening.</div>
+    <p>Official: <a href="https://thehawksmoor.com/locations/borough/" target="_blank" rel="noopener">thehawksmoor.com/locations/borough</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-padella">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-padella')">&times;</button>
+    <h3>Padella</h3>
+    <p>Borough Market · Handmade fresh pasta, casual. Pasta £9.50–£17 (pappardelle beef shin ragù £16.50).</p>
+    <div class="rec"><strong>Why choose it:</strong> Outstanding value and hugely popular.<br><br><strong>Why you might skip it:</strong> No reservations (expect a queue); very casual.</div>
+    <p>Official: <a href="https://www.padella.co/" target="_blank" rel="noopener">padella.co</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-blacklock">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-blacklock')">&times;</button>
+    <h3>Blacklock City</h3>
+    <p>City of London · Chophouse with chops &amp; steaks over coals. Chops £8 each, steaks £16–£25, “All In” sharing menu £28/person.</p>
+    <div class="rec"><strong>Why choose it:</strong> Relaxed, great value for meat.<br><br><strong>Why you might skip it:</strong> Meat-focused and noisy.</div>
+    <p>Official: <a href="https://theblacklock.com/restaurants/city/" target="_blank" rel="noopener">City restaurant</a> · <a href="https://theblacklock.com/menus/" target="_blank" rel="noopener">Menus</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-roast">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-roast')">&times;</button>
+    <h3>Roast</h3>
+    <p>Borough Market · Classic British produce in the market hall overlooking Borough Market. Mains £24–£46 (roast beef £38, beef Wellington £46), steaks £41–£44.</p>
+    <div class="rec"><strong>Why choose it:</strong> Classic British roasts in a historic market setting.<br><br><strong>Why you might skip it:</strong> Can feel touristy.</div>
+    <p>Official: <a href="https://roast-restaurant.com/" target="_blank" rel="noopener">roast-restaurant.com</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-clos">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-clos')">&times;</button>
+    <h3>Clos Maggiore</h3>
+    <p>Covent Garden · 33 King St · Romantic modern European / French with a famous flower-filled conservatory. À la carte mains £32–£55; tasting menu £89/person.</p>
+    <div class="rec"><strong>Why choose it:</strong> Unforgettable room for a farewell dinner.<br><br><strong>Why you might skip it:</strong> Expensive; books up early.</div>
+    <p>Official: <a href="https://www.closmaggiore.com/" target="_blank" rel="noopener">closmaggiore.com</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-gymkhana">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-gymkhana')">&times;</button>
+    <h3>Gymkhana</h3>
+    <p>Mayfair · Albemarle St · Two-Michelin-star Indian. Indicative prices (third-party menu): lamb chops £26, butter chicken £28, muntjac biryani £38, tasting menu £155.</p>
+    <div class="rec"><strong>Why choose it:</strong> Extraordinary, memorable Indian dining.<br><br><strong>Why you might skip it:</strong> Very hard to book and expensive.</div>
+    <p>Official: <a href="https://gymkhanalondon.com/" target="_blank" rel="noopener">gymkhanalondon.com</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-kerridges">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-kerridges')">&times;</button>
+    <h3>Kerridge’s</h3>
+    <p>Whitehall · Corinthia London · Modern British by Tom Kerridge with tableside touches. Chef’s Larder highlights: pork chop £39.50, rib-eye £62, beef Wellington £65/person (+ 15% service).</p>
+    <div class="rec"><strong>Why choose it:</strong> Polished British cooking in a grand hotel.<br><br><strong>Why you might skip it:</strong> Expensive, hotel-restaurant vibe.</div>
+    <p>Official: <a href="https://www.corinthia.com/en-gb/london/kerridges/" target="_blank" rel="noopener">corinthia.com/london/kerridges</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-ivy">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-ivy')">&times;</button>
+    <h3>The Ivy (Original West Street)</h3>
+    <p>Covent Garden · Glamorous British brasserie and theatre-land institution. Mains £21.95–£49.95 (fish pie £34.25).</p>
+    <div class="rec"><strong>Why choose it:</strong> Buzzy, classic London farewell.<br><br><strong>Why you might skip it:</strong> Celebrity-spotting crowd; solid rather than groundbreaking food.</div>
+    <p>Official: <a href="https://ivycollection.com/restaurants-near-me/the-ivy-london/the-ivy-west-street-covent-garden/" target="_blank" rel="noopener">The Ivy West Street</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-scotts">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-scotts')">&times;</button>
+    <h3>Scott’s</h3>
+    <p>Mayfair · 20 Mount St · Classic British seafood since 1851. Fish mains ~£29–£54 (Dover sole £54; + 14.5% service and £2 cover).</p>
+    <div class="rec"><strong>Why choose it:</strong> Elegant, old-school seafood.<br><br><strong>Why you might skip it:</strong> Expensive; Mayfair dress expectations.</div>
+    <p>Official: <a href="https://scotts-mayfair.com/" target="_blank" rel="noopener">scotts-mayfair.com</a></p>
   </div>
 </div>
 
@@ -979,30 +1295,345 @@ footer a { color: var(--gold); text-decoration: none; }
   </div>
 </div>
 <div class="modal" id="modal-westminster">
-  <div class="modal-content">
+  <div class="modal-content modal-wide">
     <button class="close-btn" onclick="closeModal('modal-westminster')">&times;</button>
     <img src="https://content.r9cdn.net/rimg/dimg/a5/b2/d044ffce-city-18891-16db4e11bf0.jpg?width=1200&height=630&crop=true" alt="London landmarks area">
     <h3>Central / Westminster</h3>
-    <div class="rec"><strong>Why this area:</strong> Walking distance to Buckingham Palace, Westminster Abbey, Big Ben, Parliament, and many first-timer sites. Classic London feel.<br><br><strong>Typical July 2027 prices:</strong> Mid-range 4★ £220–£350/night. Luxury 5★ often £400–£700+. Very central but can be quieter in the evenings.<br><br><strong>Tips:</strong> Excellent for sightseeing on foot; book timed tickets for Abbey and Tower of London separately.</div>
+    <div class="rec"><strong>Vibe:</strong> Classic first-timer London around St James’s and Victoria — palaces, abbeys, and wide ceremonial streets.<br><br><strong>Pros:</strong> Walk to Buckingham Palace, Westminster Abbey, Big Ben, and Parliament; strong 4★ and 5★ hotel choice.<br><br><strong>Cons:</strong> Evenings can feel quieter than Soho; Heathrow is a longer hop than Paddington or South Kensington.</div>
+    <h4 class="stay-tier">Travel times</h4>
+    <ul class="travel-list">
+      <li><strong>Tower of London:</strong> ~35 min (District/Circle from Victoria)</li>
+      <li><strong>Westminster Abbey:</strong> 16 min walk</li>
+      <li><strong>Buckingham Palace:</strong> 6 min walk</li>
+      <li><strong>Covent Garden / Soho:</strong> 27 min Tube (38 min walk)</li>
+      <li><strong>Harry Potter Studio:</strong> ~55–65 min (15 min Victoria line to Euston + ~20 min train to Watford Junction + 15 min studio shuttle)</li>
+      <li><strong>Heathrow T2:</strong> ~57–65 min (bus 36 to Paddington + Heathrow Express, or District/Piccadilly; taxi easier with luggage)</li>
+    </ul>
+    <p class="price-note">Live rates below are for <strong>19–22 July 2027</strong> (USD, 3 nights / 2 adults / 1 room). Rates can change.</p>
+
+    <h4 class="stay-tier">Live 19–22 July 2027 rates (USD, 3 nights / 2 adults / 1 room)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Goring</div>
+        <div class="stay-price">from $856.95/night<span>$2,570.84 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.8/5 · 648 reviews · 0.7 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hotel 41</div>
+        <div class="stay-price">from $610.49/night<span>$1,831.48 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.9/5 · 644 reviews · 0.6 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Conrad London St. James</div>
+        <div class="stay-price">from $595.23/night<span>$1,785.70 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.6/5 · 1,008 reviews · 0.3 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Guardsman Hotel and Residences</div>
+        <div class="stay-price">from $476.66/night<span>$1,429.97 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.6/5 · 613 reviews · 0.2 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The July London Victoria</div>
+        <div class="stay-price">from $386.51/night<span>$1,159.53 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.7/5 · 735 reviews · 0.5 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Resident Victoria</div>
+        <div class="stay-price">from $381.61/night<span>$1,144.82 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.7/5 · 1,009 reviews · 0.5 km</div>
+    </article>
+
     <p>Search hotels: <a href="https://www.google.com/travel/hotels/Westminster%20London" target="_blank">Google Hotels – Westminster</a></p>
   </div>
 </div>
 <div class="modal" id="modal-covent">
-  <div class="modal-content">
+  <div class="modal-content modal-wide">
     <button class="close-btn" onclick="closeModal('modal-covent')">&times;</button>
     <img src="https://www.londontravelgeek.co.uk/_astro/covent-garden-piazza-aerial.CeIyV7sh.jpg" alt="Covent Garden piazza">
     <h3>Covent Garden / Soho</h3>
-    <div class="rec"><strong>Why this area:</strong> Lively evenings, excellent restaurants, theatre, shopping, and easy walk to many central sites. Vibrant atmosphere.<br><br><strong>Typical July 2027 prices:</strong> Mid-range £200–£350/night. Popular boutique and 4★ options in this range; luxury higher.<br><br><strong>Tips:</strong> Great for dinner and evening energy. Can be busy; look for quieter side streets if preferred.</div>
+    <div class="rec"><strong>Vibe:</strong> Theatre-land and West End evenings — restaurants, street life, and a dense cluster of hotels around the piazza and Soho.<br><br><strong>Pros:</strong> Best area for dinner and nightlife; Covent Garden / Soho is on-site; easy Tube links across central London.<br><br><strong>Cons:</strong> Busy and noisy; Buckingham Palace and the Abbey take a Tube or a longer walk.</div>
+    <h4 class="stay-tier">Travel times</h4>
+    <ul class="travel-list">
+      <li><strong>Tower of London:</strong> ~34 min (District/Circle from Embankment)</li>
+      <li><strong>Westminster Abbey:</strong> 22 min Tube / 30 min walk</li>
+      <li><strong>Buckingham Palace:</strong> 29 min bus / 35 min walk</li>
+      <li><strong>Covent Garden / Soho:</strong> — (on-site)</li>
+      <li><strong>Harry Potter Studio:</strong> ~60–65 min (17 min Northern line to Euston + train &amp; shuttle)</li>
+      <li><strong>Heathrow T2:</strong> ~60 min (Northern to Tottenham Court Rd + Elizabeth line)</li>
+    </ul>
+    <p class="price-note">Live rates below are for <strong>19–22 July 2027</strong> (USD, 3 nights / 2 adults / 1 room). Rates can change.</p>
+
+    <h4 class="stay-tier">Live 19–22 July 2027 rates (USD, 3 nights / 2 adults / 1 room)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Savoy</div>
+        <div class="stay-price">from $1,090.85/night<span>$3,272.56 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.8/5 · 1,001 reviews · 0.3 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Covent Garden Hotel, Firmdale Hotels</div>
+        <div class="stay-price">from $842.06/night<span>$2,526.18 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.9/5 · 275 reviews · 0.4 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">NoMad London</div>
+        <div class="stay-price">from $679.04/night<span>$2,037.11 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.7/5 · 409 reviews · 0.2 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Resident Covent Garden</div>
+        <div class="stay-price">from $566.86/night<span>$1,700.58 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.7/5 · 1,008 reviews · 0.2 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Henrietta Experimental</div>
+        <div class="stay-price">from $441.44/night<span>$1,324.33 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.7/5 · 783 reviews · 0.1 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Page8, Page Hotels</div>
+        <div class="stay-price">from $393.98/night<span>$1,181.95 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.7/5 · 1,645 reviews · 0.3 km</div>
+    </article>
+
     <p>Search hotels: <a href="https://www.google.com/travel/hotels/Covent%20Garden%20London" target="_blank">Google Hotels – Covent Garden</a></p>
   </div>
 </div>
 <div class="modal" id="modal-southbank">
-  <div class="modal-content">
+  <div class="modal-content modal-wide">
     <button class="close-btn" onclick="closeModal('modal-southbank')">&times;</button>
     <img src="https://welcome2.london/wp-content/uploads/2025/06/average-hotel-price-in-london-1024x683.webp" alt="London skyline from South Bank area">
     <h3>South Bank</h3>
-    <div class="rec"><strong>Why this area:</strong> River views, modern hotels, London Eye, Tate Modern, Borough Market, and easy walks along the Thames. Contemporary vibe with great transport.<br><br><strong>Typical July 2027 prices:</strong> Mid-range 4★ £180–£300/night. Often good value compared with pure West End while still very central.<br><br><strong>Tips:</strong> Excellent for evening walks and river views. Convenient for Harry Potter Studio Tour departures as well.</div>
+    <div class="rec"><strong>Vibe:</strong> Contemporary riverfront around Westminster Bridge Road and Bankside — Thames walks, the London Eye, Tate Modern, and Borough Market.<br><br><strong>Pros:</strong> Evening river walks; often better hotel value than the West End; Bankside is close to Borough Market dining.<br><br><strong>Cons:</strong> Some sights need a bridge crossing; Heathrow is a two-step journey via Paddington or the Elizabeth line.</div>
+    <h4 class="stay-tier">Travel times</h4>
+    <ul class="travel-list">
+      <li><strong>Tower of London:</strong> ~36–38 min from Westminster Bridge Rd (30 min river walk from Bankside)</li>
+      <li><strong>Westminster Abbey:</strong> 17 min walk across Westminster Bridge (~29–30 min from Bankside)</li>
+      <li><strong>Buckingham Palace:</strong> 25 min bus / 36 min walk (~37 min from Bankside)</li>
+      <li><strong>Covent Garden / Soho:</strong> 19 min bus / 28 min river walk (~30–36 min from Bankside)</li>
+      <li><strong>Harry Potter Studio:</strong> ~60–75 min (20–28 min to Euston + train &amp; shuttle)</li>
+      <li><strong>Heathrow T2:</strong> ~62–66 min (via Paddington Heathrow Express or Elizabeth line)</li>
+    </ul>
+    <p class="price-note">Live rates are for <strong>19–22 July 2027</strong> (USD, 3 nights / 2 adults / 1 room). Typical July averages are nightly GBP figures from KAYAK. Rates can change.</p>
+
+    <h4 class="stay-tier">Live 19–22 July 2027 rates (USD, 3 nights / 2 adults / 1 room)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Sea Containers London</div>
+        <div class="stay-price">from $619.64/night<span>$1,858.91 total · live Jul 2027</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.5/5 · 2,738 reviews · 0.6 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Vintry &amp; Mercer Hotel</div>
+        <div class="stay-price">from $455.05/night<span>$1,365.16 total · live Jul 2027</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.8/5 · 1,004 reviews · 1.5 km</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Ruby Lucy Hotel London by IHG</div>
+        <div class="stay-price">from $409.12/night<span>$1,227.37 total · live Jul 2027</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.6/5 · 1,011 reviews · 0.3 km</div>
+    </article>
+
+    <h4 class="stay-tier">Typical July nightly averages (GBP, KAYAK)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Park Plaza County Hall London</div>
+        <div class="stay-price">£350/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">4★ · 8.5/10 · 12,670 reviews · 1 Addington St, SE1 7RY</div>
+      <div class="stay-link">Official site: <a href="https://www.parkplazacountyhall.com/" target="_blank" rel="noopener">parkplazacountyhall.com</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Park Plaza Westminster Bridge London</div>
+        <div class="stay-price">£347/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">4★ · 8.4/10 · 10,426 reviews · 200 Westminster Bridge Rd, SE1 7UT</div>
+      <div class="stay-link">Official site: <a href="https://www.parkplazawestminsterbridge.com/" target="_blank" rel="noopener">parkplazawestminsterbridge.com</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">citizenM London Bankside</div>
+        <div class="stay-price">£206/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">4★ · 8.6/10 · 5,347 reviews · 20 Lavington St, SE1 0NZ</div>
+      <p class="stay-desc">Design-led value near Borough Market &amp; Tate Modern.</p>
+      <div class="stay-link">Official site: <a href="https://www.marriott.com/en-us/hotels/lonbs-citizenm-london-bankside/overview/" target="_blank" rel="noopener">Marriott – citizenM Bankside</a></div>
+    </article>
+
     <p>Search hotels: <a href="https://www.google.com/travel/hotels/South%20Bank%20London" target="_blank">Google Hotels – South Bank</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-southken">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-southken')">&times;</button>
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Natural_History_Museum_HDR.jpg/1280px-Natural_History_Museum_HDR.jpg" alt="Natural History Museum, South Kensington">
+    <h3>South Kensington / Knightsbridge</h3>
+    <div class="rec"><strong>Vibe:</strong> Museum quarter and Knightsbridge townhouses — the V&amp;A, Natural History Museum, Science Museum, Hyde Park, and smarter residential streets.<br><br><strong>Pros:</strong> Direct Piccadilly line to Heathrow T2; walkable museums and park; strong boutique and 5★ hotels.<br><br><strong>Cons:</strong> Farther from the Tower and some City dinners; West End evenings need a Tube ride.</div>
+    <h4 class="stay-tier">Travel times</h4>
+    <ul class="travel-list">
+      <li><strong>Tower of London:</strong> ~34–42 min (District/Circle)</li>
+      <li><strong>Westminster Abbey:</strong> ~19–26 min (District/Circle)</li>
+      <li><strong>Buckingham Palace:</strong> ~22–24 min (District line or walk via Hyde/Green Park)</li>
+      <li><strong>Covent Garden / Soho:</strong> ~23–26 min (Piccadilly line direct)</li>
+      <li><strong>Harry Potter Studio:</strong> ~60–70 min (19–22 min to Euston + train &amp; shuttle)</li>
+      <li><strong>Heathrow T2:</strong> ~55–57 min (Piccadilly line direct, 40–45 min on train)</li>
+    </ul>
+    <p class="price-note">Live rates are for <strong>19–22 July 2027</strong> (USD, 3 nights / 2 adults / 1 room). Typical July averages are nightly GBP figures from KAYAK. Rates can change.</p>
+
+    <h4 class="stay-tier">Live 19–22 July 2027 rates (USD, 3 nights / 2 adults / 1 room)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Wellesley Knightsbridge</div>
+        <div class="stay-price">from $984.64/night<span>$2,953.91 total · live Jul 2027</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.7/5 · 139 reviews</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Knightsbridge Hotel, Firmdale Hotels</div>
+        <div class="stay-price">from $612.41/night<span>$1,837.22 total · live Jul 2027</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.8/5 · 354 reviews</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">2 Chesham Hotel</div>
+        <div class="stay-price">from $447.50/night<span>$1,342.50 total · live Jul 2027</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.8/5 · 51 reviews</div>
+    </article>
+
+    <h4 class="stay-tier">Typical July nightly averages (GBP, KAYAK)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Pelham London – Starhotels Collezione</div>
+        <div class="stay-price">£399/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">5★ · 8.6/10 · 1,507 reviews · 15 Cromwell Place, SW7 2LA</div>
+      <div class="stay-link">Official site: <a href="https://collezione.starhotels.com/en/our-hotels/the-pelham-london/" target="_blank" rel="noopener">Starhotels – The Pelham London</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Ampersand Hotel</div>
+        <div class="stay-price">£333/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">5★ · 9.1/10 · 2,900 reviews · 10 Harrington Rd, SW7 3ER</div>
+      <p class="stay-desc">Steps from the museums.</p>
+      <div class="stay-link">Official site: <a href="https://ampersandhotel.com/" target="_blank" rel="noopener">ampersandhotel.com</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Resident Kensington</div>
+        <div class="stay-price">£167/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">4★ · 8.6/10 · 2,376 reviews · 25 Courtfield Gardens, SW5 0PG</div>
+      <p class="stay-desc">Value pick.</p>
+      <div class="stay-link">Official site: <a href="https://www.residenthotels.com/kensington/" target="_blank" rel="noopener">residenthotels.com/kensington</a></div>
+    </article>
+
+    <p>Search hotels: <a href="https://www.google.com/travel/hotels/South%20Kensington%20London" target="_blank">Google Hotels – South Kensington</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-paddington">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-paddington')">&times;</button>
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/London_-_Hyde_Park_at_Lancaster_Gate.jpg/1280px-London_-_Hyde_Park_at_Lancaster_Gate.jpg" alt="Hyde Park at Lancaster Gate">
+    <h3>Paddington / Hyde Park</h3>
+    <div class="rec"><strong>Vibe:</strong> Station-side Paddington and the Hyde Park / Lancaster Gate hotel strip — practical, leafy, and well connected west toward Heathrow.<br><br><strong>Pros:</strong> Best base for the 10:25 AM LHR departure via the 15-minute Heathrow Express; Hyde Park walks; several large hotels with station links.<br><br><strong>Cons:</strong> Longest Tube times to the Tower of London; Covent Garden and the West End take a bit more travel than the central areas.</div>
+    <h4 class="stay-tier">Travel times</h4>
+    <ul class="travel-list">
+      <li><strong>Tower of London:</strong> ~45 min (Circle line)</li>
+      <li><strong>Westminster Abbey:</strong> ~29 min (Circle line)</li>
+      <li><strong>Buckingham Palace:</strong> ~29 min (bus 36)</li>
+      <li><strong>Covent Garden / Soho:</strong> ~33 min (Elizabeth line + bus)</li>
+      <li><strong>Harry Potter Studio:</strong> ~65–75 min (23 min to Euston + train &amp; shuttle)</li>
+      <li><strong>Heathrow T2:</strong> ~25–30 min (15 min Heathrow Express from Paddington — easiest for the 10:25 AM flight)</li>
+    </ul>
+    <p class="price-note">Typical July averages below are nightly GBP figures from KAYAK. Best for the 10:25 AM LHR departure via the 15-min Heathrow Express. Rates can change.</p>
+
+    <h4 class="stay-tier">Typical July nightly averages (GBP, KAYAK)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Royal Lancaster London</div>
+        <div class="stay-price">£466/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">5★ · 9.2/10 · 3,784 reviews · Lancaster Terrace, W2 2TY</div>
+      <p class="stay-desc">Overlooks Hyde Park.</p>
+      <div class="stay-link">Official site: <a href="https://www.royallancaster.com/" target="_blank" rel="noopener">royallancaster.com</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hilton London Paddington</div>
+        <div class="stay-price">£338/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">4★ · 7.9/10 · 5,042 reviews · 146 Praed St, W2 1EE</div>
+      <p class="stay-desc">Direct station link.</p>
+      <div class="stay-link">Official site: <a href="https://www.hilton.com/en/hotels/lonpdhi-hilton-london-paddington/" target="_blank" rel="noopener">Hilton London Paddington</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Roseate House London</div>
+        <div class="stay-price">£324/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">5★ · 8.7/10 · 2,139 reviews · 3 Westbourne Terrace, W2 3UL</div>
+      <div class="stay-link">Official site: <a href="https://www.roseatehotels.com/london/roseatehouse/" target="_blank" rel="noopener">roseatehotels.com/london/roseatehouse</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hilton London Metropole</div>
+        <div class="stay-price">£323/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">4★ · 7.5/10 · 10,494 reviews · 225 Edgware Rd, W2 1JU</div>
+      <div class="stay-link">Official site: <a href="https://www.hilton.com/en/hotels/lonmethi-hilton-london-metropole/" target="_blank" rel="noopener">Hilton London Metropole</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hotel Indigo London – Paddington</div>
+        <div class="stay-price">£293/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">4★ · 8.1/10 · 1,182 reviews · 16 London St, W2 1HL</div>
+      <div class="stay-link">Official site: <a href="https://www.ihg.com/hotelindigo/hotels/gb/en/london/lonin/hoteldetail" target="_blank" rel="noopener">IHG – Hotel Indigo Paddington</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Pilgrm</div>
+        <div class="stay-price">£181/night<span>typical July avg</span></div>
+      </div>
+      <div class="stay-meta">4★ · 7.9/10 · 3,937 reviews · 25 London St, W2 1HH</div>
+      <p class="stay-desc">Boutique value.</p>
+      <div class="stay-link">Official site: <a href="https://thepilgrm.com/" target="_blank" rel="noopener">thepilgrm.com</a></div>
+    </article>
+
+    <p>Search hotels: <a href="https://www.google.com/travel/hotels/Paddington%20London" target="_blank">Google Hotels – Paddington</a></p>
   </div>
 </div>
 
