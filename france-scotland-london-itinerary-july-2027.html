@@ -106,6 +106,16 @@ li { margin-bottom: 0.3rem; }
   cursor: pointer;
   margin-left: 0.5rem;
 }
+.title-link {
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+}
+.title-link:hover {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
 .btn {
   display: inline-block;
   background: transparent;
@@ -233,22 +243,19 @@ footer a { color: var(--gold); text-decoration: none; }
     <div class="poll" data-poll="paris-hotel">
       <div class="poll-option" data-option="Pullman Paris Tour Eiffel">
         <div>
-          <strong>Pullman Paris Tour Eiffel</strong> — Closest large hotel, many Tower views
-          <button class="details-btn" onclick="openModal('modal-pullman')">Photo, price & link</button>
+          <strong><a class="title-link" onclick="openModal('modal-pullman')">Pullman Paris Tour Eiffel</a></strong> — Closest large hotel, many Tower views
         </div>
         <div><button class="vote-btn" onclick="vote('paris-hotel','Pullman Paris Tour Eiffel',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Shangri-La Paris">
         <div>
-          <strong>Shangri-La Paris</strong> — Luxury palace with exceptional views
-          <button class="details-btn" onclick="openModal('modal-shangri')">Photo, price & link</button>
+          <strong><a class="title-link" onclick="openModal('modal-shangri')">Shangri-La Paris</a></strong> — Luxury palace with exceptional views
         </div>
         <div><button class="vote-btn" onclick="vote('paris-hotel','Shangri-La Paris',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Mercure Tour Eiffel">
         <div>
-          <strong>Mercure Tour Eiffel</strong> — Solid 4-star close to the Tower
-          <button class="details-btn" onclick="openModal('modal-mercure')">Photo, price & link</button>
+          <strong><a class="title-link" onclick="openModal('modal-mercure')">Mercure Tour Eiffel</a></strong> — Solid 4-star close to the Tower
         </div>
         <div><button class="vote-btn" onclick="vote('paris-hotel','Mercure Tour Eiffel',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
@@ -265,8 +272,7 @@ footer a { color: var(--gold); text-decoration: none; }
     <div class="poll" data-poll="paris-dining">
       <div class="poll-option" data-option="Le Jules Verne">
         <div>
-          <strong>Le Jules Verne</strong> — Michelin-starred inside the Tower
-          <button class="details-btn" onclick="openModal('modal-jules')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-jules')">Le Jules Verne</a></strong> — Michelin-starred inside the Tower
         </div>
         <div>
           <button class="vote-btn" onclick="vote('paris-dining','Le Jules Verne',this)">Vote</button>
@@ -275,8 +281,7 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
       <div class="poll-option" data-option="Madame Brasserie">
         <div>
-          <strong>Madame Brasserie</strong> — Relaxed 1st-floor Tower dining
-          <button class="details-btn" onclick="openModal('modal-madame')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-madame')">Madame Brasserie</a></strong> — Relaxed 1st-floor Tower dining
         </div>
         <div>
           <button class="vote-btn" onclick="vote('paris-dining','Madame Brasserie',this)">Vote</button>
@@ -285,8 +290,7 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
       <div class="poll-option" data-option="Café de l'Homme">
         <div>
-          <strong>Café de l'Homme</strong> — Terrace views from Trocadéro
-          <button class="details-btn" onclick="openModal('modal-cafe')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-cafe')">Café de l'Homme</a></strong> — Terrace views from Trocadéro
         </div>
         <div>
           <button class="vote-btn" onclick="vote('paris-dining','Café de l'Homme',this)">Vote</button>
@@ -331,15 +335,13 @@ footer a { color: var(--gold); text-decoration: none; }
     <div class="poll" data-poll="normandy-dining">
       <div class="poll-option" data-option="L'Alcôve">
         <div>
-          <strong>L'Alcôve</strong> — Modern French / bistronomic, Bib Gourmand
-          <button class="details-btn" onclick="openModal('modal-alcove')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-alcove')">L'Alcôve</a></strong> — Modern French / bistronomic, Bib Gourmand
         </div>
         <div><button class="vote-btn" onclick="vote('normandy-dining','L'Alcôve',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="La Rapière">
         <div>
-          <strong>La Rapière</strong> — Traditional Norman with modern touches
-          <button class="details-btn" onclick="openModal('modal-rapiere')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-rapiere')">La Rapière</a></strong> — Traditional Norman with modern touches
         </div>
         <div><button class="vote-btn" onclick="vote('normandy-dining','La Rapière',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
@@ -356,15 +358,13 @@ footer a { color: var(--gold); text-decoration: none; }
     <div class="poll" data-poll="scotland-dining">
       <div class="poll-option" data-option="The Witchery">
         <div>
-          <strong>The Witchery by the Castle</strong> — Gothic fine dining, Edinburgh
-          <button class="details-btn" onclick="openModal('modal-witchery')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-witchery')">The Witchery by the Castle</a></strong> — Gothic fine dining, Edinburgh
         </div>
         <div><button class="vote-btn" onclick="vote('scotland-dining','The Witchery',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Dishoom Edinburgh">
         <div>
-          <strong>Dishoom Edinburgh</strong> — Lively Bombay-style, great for groups
-          <button class="details-btn" onclick="openModal('modal-dishoom')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-dishoom')">Dishoom Edinburgh</a></strong> — Lively Bombay-style, great for groups
         </div>
         <div><button class="vote-btn" onclick="vote('scotland-dining','Dishoom Edinburgh',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
@@ -416,15 +416,13 @@ footer a { color: var(--gold); text-decoration: none; }
     <div class="poll" data-poll="london-dining">
       <div class="poll-option" data-option="St. John">
         <div>
-          <strong>St. John</strong> — Iconic nose-to-tail British cooking
-          <button class="details-btn" onclick="openModal('modal-stjohn')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-stjohn')">St. John</a></strong> — Iconic nose-to-tail British cooking
         </div>
         <div><button class="vote-btn" onclick="vote('london-dining','St. John',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Rules">
         <div>
-          <strong>Rules</strong> — London’s oldest restaurant (1798), classic game & pies
-          <button class="details-btn" onclick="openModal('modal-rules')">Photo, menu & rec</button>
+          <strong><a class="title-link" onclick="openModal('modal-rules')">Rules</a></strong> — London’s oldest restaurant (1798), classic game & pies
         </div>
         <div><button class="vote-btn" onclick="vote('london-dining','Rules',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
