@@ -542,7 +542,7 @@ footer a { color: var(--gold); text-decoration: none; }
       <strong>Return 22 July:</strong> UA17 LHR 10:25 → EWR 13:45 · UA1590 EWR 15:15 → DFW 18:30<br>
       Manage reservations at <a href="https://www.united.com/en/us/manageres/mytrips" target="_blank">united.com/mytrips</a>.
     </div>
-    <p><strong>Scotland weekend stay:</strong> Airbnb near St Andrews — check-in around Friday 16 July, depart Monday morning 19 July. <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank">Your reserved stay</a>.</p>
+    <p><strong>Scotland weekend stay:</strong> Airbnb in Perth (~55 min drive from EDI) — check-in around Friday 16 July, depart Monday morning 19 July. <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank">Your reserved stay</a>.</p>
   </section>
 
   <section class="section" id="paris">
@@ -737,7 +737,7 @@ footer a { color: var(--gold); text-decoration: none; }
 
   <section class="section" id="scotland">
     <h2>Friday–Sunday, 16–18 July — Edinburgh & The Open</h2>
-    <p>Morning flight from Paris area (or after returning the car) to Edinburgh. Pick up the reserved National Car Rental 7-seater SUV at Edinburgh Airport (EDI) and drive to the Airbnb near St Andrews for the weekend of The 155th Open (championship rounds through the 18th).</p>
+    <p>Morning flight from Paris area (or after returning the car) to Edinburgh. Pick up the reserved National Car Rental 7-seater SUV at Edinburgh Airport (EDI) and drive to the Airbnb in Perth (~55 min drive from EDI) for the weekend of The 155th Open (championship rounds through the 18th).</p>
     <h3>Reserved rental car</h3>
     <article class="rental-card">
       <div class="rental-card-head">
@@ -865,12 +865,35 @@ footer a { color: var(--gold); text-decoration: none; }
         </div>
         <div><button class="vote-btn" onclick="vote('scotland-dining','Dishoom Edinburgh',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
-      <div class="poll-option" data-option="St Andrews local">
+      <div class="poll-option" data-option="The North Port">
         <div>
-          <strong>St Andrews local restaurant</strong> — Settle straight into town
-          <button class="details-btn" onclick="openModal('modal-standrews')">Notes & tips</button>
+          <strong><a class="title-link" onclick="openModal('modal-north-port')">The North Port</a></strong> — Modern Scottish in a restored 18th-century building (Perth)
         </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','St Andrews local',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','The North Port',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="63 Tay Street">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-63-tay')">63 Tay Street</a></strong> — Award-winning relaxed fine dining using Perthshire produce (Perth)
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','63 Tay Street',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Deans">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-deans')">Deans</a></strong> — Modern Scottish/British with a cozy retro feel (Perth)
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Deans',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Café Tabou">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-cafe-tabou')">Café Tabou</a></strong> — Long-running French brasserie with moules, seafood, and steaks (Perth)
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Café Tabou',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Paco's">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-pacos')">Paco's</a></strong> — Casual, family-friendly all-rounder (steaks, burgers, pasta, seafood, Mexican) (Perth)
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Paco\'s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
 
@@ -1263,12 +1286,51 @@ footer a { color: var(--gold); text-decoration: none; }
     <p>Menu: <a href="https://www.dishoom.com/edinburgh" target="_blank">Official Dishoom Edinburgh</a></p>
   </div>
 </div>
-<div class="modal" id="modal-standrews">
+<div class="modal" id="modal-north-port">
   <div class="modal-content">
-    <button class="close-btn" onclick="closeModal('modal-standrews')">&times;</button>
-    <h3>St Andrews Local Options</h3>
-    <div class="rec">Settle straight into town near the Old Course. Popular choices often include The Seafood Ristorante (sea views), Forgan’s, or classic pub fare at places like The Dunvegan. Check current reviews and book ahead during Open week — many places fill up.</div>
-    <p>Search “best restaurants St Andrews” closer to the trip for the latest recommendations.</p>
+    <button class="close-btn" onclick="closeModal('modal-north-port')">&times;</button>
+    <img src="https://prod-pics.guide.michelin.com/api/public/content/071c8cfb18524052bd4b26f13b51ee75.jpeg?format=jpeg&amp;w=1000&amp;h=1000" alt="The North Port dining room">
+    <h3>The North Port</h3>
+    <div class="rec"><strong>Why choose it:</strong> Modern Scottish cooking in a restored 18th-century building, Michelin Guide listed. Intimate Perth city-centre room that works well after the drive from EDI. Walk-ins welcome; booking advised.<br><br><strong>Why you might skip it:</strong> Small and popular, so a Friday table is easier with a reservation. Closed Sunday and Monday.</div>
+    <p>8 North Port, Perth · Fri dinner 5:00–10:00 PM · Mains ~$24–$45 USD<br>
+    Official: <a href="https://www.thenorthport.co.uk/" target="_blank">thenorthport.co.uk</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-63-tay">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-63-tay')">&times;</button>
+    <h3>63 Tay Street</h3>
+    <div class="rec"><strong>Why choose it:</strong> Award-winning relaxed fine dining using Perthshire produce. Friday’s 6-course “Just Feed Us Fraser” surprise tasting menu is the signature dinner. Book ahead.<br><br><strong>Why you might skip it:</strong> Tasting-menu format with no children’s menu; last Friday dinner arrivals are early evening, so it suits a planned sit-down more than a late walk-in.</div>
+    <p>63 Tay St, Perth · Fri dinner 5:30–8:30 PM · Friday 6-course “Just Feed Us Fraser” surprise tasting menu ~$89/person USD (book ahead; no children’s menu)<br>
+    Official: <a href="https://www.63taystreet.com/" target="_blank">63taystreet.com</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-deans">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-deans')">&times;</button>
+    <img src="https://images.squarespace-cdn.com/content/v1/6720cbf135705f48481fb183/3fcefe95-291a-44f3-90e5-97dbddec6cab/IMG_5984.jpeg?format=1000w" alt="Deans restaurant interior">
+    <h3>Deans</h3>
+    <div class="rec"><strong>Why choose it:</strong> Modern Scottish/British cooking with a cozy retro feel, a short hop from central Perth. Sample menus change with the season and use local produce.<br><br><strong>Why you might skip it:</strong> Closed Monday–Wednesday; Friday dinner runs to last seating at 9:00 PM, so book if you want a later table after settling in.</div>
+    <p>77–79 Kinnoull St, Perth · Fri dinner 5:30–9:00 PM · Mains ~$26–$54 USD (sample menu)<br>
+    Official: <a href="https://www.deansperth.co.uk/" target="_blank">deansperth.co.uk</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-cafe-tabou">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-cafe-tabou')">&times;</button>
+    <h3>Café Tabou</h3>
+    <div class="rec"><strong>Why choose it:</strong> Long-running French brasserie in Perth’s historic centre, with moules, seafood, and steaks. Open through Friday dinner, so it is easier if arrival timing is uncertain.<br><br><strong>Why you might skip it:</strong> Classic brasserie rather than a tasting-menu special occasion; Friday service is continuous from late morning, so book if you want a specific dinner slot.</div>
+    <p>4 St John's Place, Perth · Fri 10:00 AM–9:00 PM · Mains ~$18–$32 USD (approx.)<br>
+    Official: <a href="https://www.cafetabou.co.uk/" target="_blank">cafetabou.co.uk</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-pacos">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-pacos')">&times;</button>
+    <h3>Paco's</h3>
+    <div class="rec"><strong>Why choose it:</strong> Casual, family-friendly all-rounder with steaks, burgers, pasta, seafood, and Mexican dishes. Easy group option after a travel day, with a junior menu if needed.<br><br><strong>Why you might skip it:</strong> Lively memorabilia-filled room rather than quiet fine dining. Friday last food orders are 9:00 PM; bookings are advisable.</div>
+    <p>3–5 Mill St, Perth · Fri 4:00–9:00 PM · Mains ~$20–$36 USD<br>
+    Official: <a href="https://www.pacos.co.uk/" target="_blank">pacos.co.uk</a></p>
   </div>
 </div>
 <div class="modal" id="modal-clarets">
