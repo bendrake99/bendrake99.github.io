@@ -692,65 +692,53 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
     </article>
     <h3>Paris → Edinburgh Nonstop Flight Options (Fri, July 16, 2027)</h3>
+    <p style="font-size:0.95rem; color:#666;">Choose one or more Friday nonstop flights. Shared comments are available on every option.</p>
     <p class="price-note">Live Friday, 16 July 2027 nonstop fares for 1 adult, economy, in USD. Low-cost and Basic fares exclude checked bags; check each airline’s carry-on rules before booking. Rates can change.</p>
-    <div class="travel-table-wrap">
-      <table class="travel-table fare-table">
-        <thead>
-          <tr>
-            <th>Flight</th>
-            <th>Times</th>
-            <th>Duration</th>
-            <th>Fare (USD)</th>
-            <th>Notes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>easyJet<br><span style="font-weight:400;color:var(--muted);">CDG → EDI</span></td>
-            <td>10:35 → 11:20</td>
-            <td>1h 45m</td>
-            <td class="fare">$100</td>
-            <td>Best value + convenient morning timing from CDG</td>
-          </tr>
-          <tr>
-            <td>easyJet<br><span style="font-weight:400;color:var(--muted);">CDG → EDI</span></td>
-            <td>21:55 → 22:45</td>
-            <td>1h 50m</td>
-            <td class="fare">$132</td>
-            <td>Late evening option</td>
-          </tr>
-          <tr>
-            <td>Ryanair<br><span style="font-weight:400;color:var(--muted);">BVA → EDI</span></td>
-            <td>16:10 → 16:50</td>
-            <td>1h 40m</td>
-            <td class="fare">$103</td>
-            <td>Beauvais airport is ~1h 15m by coach north of central Paris</td>
-          </tr>
-          <tr>
-            <td>Air France<br><span style="font-weight:400;color:var(--muted);">CDG → EDI · Basic</span></td>
-            <td>09:40 → 10:35</td>
-            <td>1h 55m</td>
-            <td class="fare">$449.50</td>
-            <td>Basic fare; checked bag extra</td>
-          </tr>
-          <tr>
-            <td>Air France<br><span style="font-weight:400;color:var(--muted);">CDG → EDI · Basic</span></td>
-            <td>16:25 → 17:15</td>
-            <td>1h 50m</td>
-            <td class="fare">$470.50</td>
-            <td>Basic fare; checked bag extra</td>
-          </tr>
-          <tr>
-            <td>Air France<br><span style="font-weight:400;color:var(--muted);">CDG → EDI · Basic</span></td>
-            <td>20:00 → 20:50</td>
-            <td>1h 50m</td>
-            <td class="fare">$379.50</td>
-            <td>Basic fare; checked bag extra</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="poll" data-poll="paris-to-edi">
+      <div class="poll-option" data-option="easyJet CDG → EDI 10:35">
+        <div>
+          <strong>easyJet CDG → EDI 10:35</strong> — $100 · 10:35 → 11:20 · 1h 45m
+          <div class="poll-preview">Best value + convenient morning timing from CDG</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','easyJet CDG → EDI 10:35',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="easyJet CDG → EDI 21:55">
+        <div>
+          <strong>easyJet CDG → EDI 21:55</strong> — $132 · 21:55 → 22:45 · 1h 50m
+          <div class="poll-preview">Late evening option</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','easyJet CDG → EDI 21:55',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Ryanair BVA → EDI 16:10">
+        <div>
+          <strong>Ryanair BVA → EDI 16:10</strong> — $103 · 16:10 → 16:50 · 1h 40m
+          <div class="poll-preview">Beauvais airport is ~1h 15m by coach north of central Paris</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','Ryanair BVA → EDI 16:10',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Air France CDG → EDI 09:40 Basic">
+        <div>
+          <strong>Air France CDG → EDI 09:40 Basic</strong> — $449.50 · 09:40 → 10:35 · 1h 55m
+          <div class="poll-preview">Basic fare; checked bag extra</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 09:40 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Air France CDG → EDI 16:25 Basic">
+        <div>
+          <strong>Air France CDG → EDI 16:25 Basic</strong> — $470.50 · 16:25 → 17:15 · 1h 50m
+          <div class="poll-preview">Basic fare; checked bag extra</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 16:25 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Air France CDG → EDI 20:00 Basic">
+        <div>
+          <strong>Air France CDG → EDI 20:00 Basic</strong> — $379.50 · 20:00 → 20:50 · 1h 50m
+          <div class="poll-preview">Basic fare; checked bag extra</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 20:00 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
     </div>
-    <p class="travel-note">Scroll sideways on a small screen to see every column. CDG is Paris Charles de Gaulle; BVA is Paris Beauvais; EDI is Edinburgh.</p>
+    <p class="travel-note">CDG is Paris Charles de Gaulle; BVA is Paris Beauvais; EDI is Edinburgh.</p>
     <div class="summary-box">
       <strong>The 155th Open</strong> at the Old Course, St Andrews (11–18 July 2027). Your weekend stay covers the later rounds.
     </div>
