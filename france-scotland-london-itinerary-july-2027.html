@@ -269,7 +269,7 @@ footer a { color: var(--gold); text-decoration: none; }
   font-size: 0.82rem;
   margin-top: 0.3rem;
 }
-.stay-link a, .price-note a, .modal-content p a { color: var(--navy); }
+.stay-link a, .price-note a, .modal-content p a, .stay-name a { color: var(--navy); }
 .poll-preview {
   font-size: 0.78rem;
   color: var(--muted);
@@ -625,6 +625,16 @@ footer a { color: var(--gold); text-decoration: none; }
           <span class="vote-count">0 votes</span>
         </div>
       </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-paris')">Just find something that day - no reservations</a></strong> — Walk-in spots near the Eiffel Tower
+          <div><button class="details-btn" onclick="openModal('modal-walkin-paris')">Walk-in ideas</button></div>
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Just find something that day - no reservations',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -786,6 +796,13 @@ footer a { color: var(--gold); text-decoration: none; }
         </div>
         <div><button class="vote-btn" onclick="vote('scotland-dining','Paco\'s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-scotland')">Just find something that day - no reservations</a></strong> — Walk-in pubs and casual spots in Edinburgh or Perth
+          <div><button class="details-btn" onclick="openModal('modal-walkin-scotland')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
     </div>
 
     <h3>St Andrews Saturday & Sunday lunch</h3>
@@ -809,6 +826,13 @@ footer a { color: var(--gold); text-decoration: none; }
         </div>
         <div><button class="vote-btn" onclick="vote('standrews-lunch','Forgan’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-standrews')">Just find something that day - no reservations</a></strong> — Walk-in fish and chips, burgers, and casual town spots
+          <div><button class="details-btn" onclick="openModal('modal-walkin-standrews')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-lunch','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
     </div>
 
     <h3>St Andrews Saturday & Sunday dinner</h3>
@@ -831,6 +855,13 @@ footer a { color: var(--gold); text-decoration: none; }
           <strong><a class="title-link" onclick="openModal('modal-ondine')">Ondine Oyster & Grill</a></strong> — Contemporary seafood with West Sands views
         </div>
         <div><button class="vote-btn" onclick="vote('standrews-dinner','Ondine',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-standrews')">Just find something that day - no reservations</a></strong> — Walk-in fish and chips, burgers, and casual town spots
+          <div><button class="details-btn" onclick="openModal('modal-walkin-standrews')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-dinner','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
   </section>
@@ -1030,6 +1061,13 @@ footer a { color: var(--gold); text-decoration: none; }
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-mon','The Wolseley',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-london-westend')">Just find something that day - no reservations</a></strong> — Walk-in food halls and Soho counters
+          <div><button class="details-btn" onclick="openModal('modal-walkin-london-westend')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-mon','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
     </div>
 
     <h3>Night 2 — Tuesday 20 July (Borough / City / Historic)</h3>
@@ -1064,6 +1102,13 @@ footer a { color: var(--gold); text-decoration: none; }
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-tue','Roast',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-london-borough')">Just find something that day - no reservations</a></strong> — Walk-in Borough and City spots
+          <div><button class="details-btn" onclick="openModal('modal-walkin-london-borough')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-tue','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
     </div>
 
     <h3>Night 3 — Wednesday 21 July (Farewell: Celebratory)</h3>
@@ -1097,6 +1142,13 @@ footer a { color: var(--gold); text-decoration: none; }
           <strong><a class="title-link" onclick="openModal('modal-scotts')">Scott’s</a></strong> — Classic British seafood in Mayfair since 1851
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-wed','Scott’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-london-westend')">Just find something that day - no reservations</a></strong> — Walk-in food halls and Soho counters
+          <div><button class="details-btn" onclick="openModal('modal-walkin-london-westend')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('london-dinner-wed','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
   </section>
@@ -2095,6 +2147,132 @@ footer a { color: var(--gold); text-decoration: none; }
         </tbody>
       </table>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-walkin-paris">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-walkin-paris')">&times;</button>
+    <h3>Walk-in ideas near the Eiffel Tower</h3>
+    <div class="rec">Skip the reservation and eat nearby. Hours can change, so check the linked pages before you go.</div>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.theinfatuation.com/paris/guides/best-restaurants-near-the-eiffel-tower" target="_blank" rel="noopener">The Infatuation: Best Restaurants Near The Eiffel Tower</a></div>
+      <div class="stay-meta">Curated local guide including walk-in &amp; casual spots.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://parissecret.com/en/new-bouillon-champ-de-mars/" target="_blank" rel="noopener">Bouillon Champ-de-Mars</a></div>
+      <div class="stay-meta">70 bis Av. de Suffren (15th); classic affordable French bistro, continuous service daily noon–midnight (starters from ~$2, mains under ~$11).</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://birdyhamburgers.com/" target="_blank" rel="noopener">Birdy Bosquet</a></div>
+      <div class="stay-meta">49 Av. Bosquet (7th); casual walk-in burger spot near the Tower, open daily 11:30 AM–11:00 PM.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.lecafeducommerce.com/" target="_blank" rel="noopener">Le Café du Commerce</a></div>
+      <div class="stay-meta">51 rue du Commerce (15th); historic multi-level brasserie with continuous service daily 11:30 AM–11:00 PM.</div>
+    </article>
+  </div>
+</div>
+
+<div class="modal" id="modal-walkin-scotland">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-walkin-scotland')">&times;</button>
+    <h3>Walk-in ideas for Edinburgh &amp; Perth</h3>
+    <div class="rec">Arrival evening: eat in Edinburgh or settle into Perth without booking ahead. Hours can change, so check the linked pages before you go.</div>
+    <h4 class="stay-tier">Edinburgh</h4>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.edinburghtourism.org/royal-mile-restaurants/" target="_blank" rel="noopener">Royal Mile Restaurants &amp; Pubs Guide</a></div>
+      <div class="stay-meta">Walk-in pubs like Deacon Brodie's, Royal Mile Tavern, and The Mitre, plus quick spots like Oink.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://everythingedinburgh.com/edinburgh-old-town-pubs/" target="_blank" rel="noopener">Edinburgh Old Town Pubs</a></div>
+      <div class="stay-meta">Classic pubs for casual pints and dinner without booking.</div>
+    </article>
+    <h4 class="stay-tier">Perth (Airbnb town)</h4>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.sharpscot.co.uk/best-restaurants-in-perth-scotland/" target="_blank" rel="noopener">10 Best Restaurants in Perth</a></div>
+      <div class="stay-meta">Overview of Perth favorites including first-come, first-served spots.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.breizhrestaurant.com/" target="_blank" rel="noopener">Breizh</a></div>
+      <div class="stay-meta">28–30 High St, Perth; Breton crêperie with galettes, wood-fired pizza &amp; cider, Fri last orders 9:30 PM.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://cridosrestaurant.co.uk/" target="_blank" rel="noopener">Cridos</a></div>
+      <div class="stay-meta">5/6 St John's Place, Perth; casual grills, burgers &amp; seafood, open daily 12:00–9:30 PM.</div>
+    </article>
+  </div>
+</div>
+
+<div class="modal" id="modal-walkin-standrews">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-walkin-standrews')">&times;</button>
+    <h3>Walk-in ideas in St Andrews</h3>
+    <div class="rec">During The Open, expect queues even at walk-in places. Hours can change, so check the linked pages before you go.</div>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://cromars.uk/" target="_blank" rel="noopener">Cromars Classic Fish &amp; Chips</a></div>
+      <div class="stay-meta">Walk-in sit-down or takeaway (no bookings, first-come first-served; haddock &amp; chips ~$19.50).</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.thetailend.co.uk/" target="_blank" rel="noopener">Tailend Restaurant &amp; Fish Bar</a></div>
+      <div class="stay-meta">130 Market St; seafood restaurant &amp; takeaway open daily from noon (until 9:00 PM Fri/Sat).</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.standrewstraveller.com/blogs/eat-drink/blackhorn-st-andrews-the-church-street-burger-bar-with-fife-beef-and-luvians-shakes" target="_blank" rel="noopener">BlackHorn Burgers</a></div>
+      <div class="stay-meta">10 Church St; casual Fife beef burger bar, Fri–Sun noon–10:00 PM.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://wanderlog.com/list/geoCategory/21047/best-cheap-eats-in-st-andrews" target="_blank" rel="noopener">St Andrews Casual &amp; Cheap Eats Guide</a></div>
+      <div class="stay-meta">Round-up including Whey Pat Tavern and other walk-in spots.</div>
+    </article>
+  </div>
+</div>
+
+<div class="modal" id="modal-walkin-london-westend">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-walkin-london-westend')">&times;</button>
+    <h3>Walk-in ideas for Covent Garden, the West End &amp; Soho</h3>
+    <div class="rec">No-booking spots around Covent Garden and Soho. Queues are common at peak times. Hours can change, so check the linked pages before you go.</div>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.sevendialsmarket.com/" target="_blank" rel="noopener">Seven Dials Market</a></div>
+      <div class="stay-meta">Covent Garden food hall with 21 street-food traders; mainly walk-in only (bookings only for 5+).</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://baolondon.com/restaurant/bao-soho/" target="_blank" rel="noopener">BAO Soho</a></div>
+      <div class="stay-meta">53 Lexington St; walk-ins only Taiwanese buns &amp; small plates.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://kilnsoho.com/" target="_blank" rel="noopener">Kiln Soho</a></div>
+      <div class="stay-meta">58 Brewer St; counter-seating Thai grill, Mon–Sat noon–11:00 PM.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.squaremeal.co.uk/restaurants/best-for/best-walk-in-restaurants-no-bookings-reservations_1513" target="_blank" rel="noopener">SquareMeal: Best Walk-In Restaurants in London</a></div>
+      <div class="stay-meta">Curated no-booking London guide (including Dishoom for groups under 6 after 6 PM).</div>
+    </article>
+  </div>
+</div>
+
+<div class="modal" id="modal-walkin-london-borough">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-walkin-london-borough')">&times;</button>
+    <h3>Walk-in ideas for Borough &amp; the City</h3>
+    <div class="rec">Casual Borough and City options you can try without a reservation. Hours can change, so check the linked pages before you go.</div>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.rambutanlondon.com/" target="_blank" rel="noopener">Rambutan</a></div>
+      <div class="stay-meta">10 Stoney St, Borough Market; Sri Lankan kitchen, walk-ins welcome Mon–Sat noon–10:15 PM.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.thehandbook.com/walk-in-restaurants-london/" target="_blank" rel="noopener">The Handbook: Best Walk-In Restaurants in London</a></div>
+      <div class="stay-meta">Walk-in favorites across Borough and central London.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://www.squaremeal.co.uk/restaurants/best-for/best-walk-in-restaurants-no-bookings-reservations_1513" target="_blank" rel="noopener">SquareMeal: Best Walk-In Restaurants in London</a></div>
+      <div class="stay-meta">Includes Borough standouts like AGORA and Padella.</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-name"><a class="title-link" href="https://boroughmarket.org.uk/traders/" target="_blank" rel="noopener">Borough Market Traders</a></div>
+      <div class="stay-meta">Great for earlier grazing (note: market stalls close at 5:00 PM Mon–Fri, before dinner).</div>
+    </article>
   </div>
 </div>
 
