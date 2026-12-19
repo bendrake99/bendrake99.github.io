@@ -431,6 +431,72 @@ footer a { color: var(--gold); text-decoration: none; }
 .comment-status { font-size: 0.8rem; margin-top: 0.45rem; min-height: 1.1rem; }
 .comment-status.error { color: #a33; }
 .comment-status.ok { color: #2d6a3e; }
+.rental-card {
+  background: #fff;
+  border: 1px solid rgba(201,162,39,0.28);
+  border-radius: 4px;
+  padding: 1rem 1.1rem 1.05rem;
+  margin: 0.9rem 0 1.1rem;
+}
+.rental-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(201,162,39,0.2);
+}
+.rental-kicker {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rental-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  color: var(--navy);
+  line-height: 1.2;
+}
+.rental-status {
+  text-align: right;
+  color: var(--navy);
+  font-weight: 500;
+  line-height: 1.3;
+}
+.rental-status span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.rental-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem 1.2rem;
+  margin-top: 0.85rem;
+}
+.rental-block { margin-top: 0.85rem; }
+.rental-label {
+  font-size: 0.75rem;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+.rental-card p { font-size: 0.92rem; margin: 0.15rem 0; }
+.rental-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.3rem;
+  line-height: 1.5;
+}
+.rental-policies {
+  margin: 0.3rem 0 0 1.1rem;
+  font-size: 0.9rem;
+}
+.rental-policies li { margin-bottom: 0.4rem; }
 @media (max-width: 600px) {
   .section { padding: 1.4rem 1rem; }
   .poll-option { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
@@ -441,6 +507,9 @@ footer a { color: var(--gold); text-decoration: none; }
   .stay-price { text-align: left; white-space: normal; }
   .travel-table { font-size: 0.76rem; }
   .travel-table th, .travel-table td { padding: 0.5rem 0.55rem; }
+  .rental-card-head { flex-direction: column; gap: 0.35rem; }
+  .rental-status { text-align: left; }
+  .rental-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -580,11 +649,52 @@ footer a { color: var(--gold); text-decoration: none; }
 
   <section class="section" id="normandy">
     <h2>Tuesday–Thursday, 13–15 July — Normandy</h2>
-    <p>Pick up automatic rental car and drive west. Base in Bayeux or Caen area for D-Day beaches, American Cemetery, Bayeux Tapestry, and Mont-Saint-Michel.</p>
+    <p>Pick up the reserved National Car Rental automatic SUV on Tuesday 13 July and drive west. Base in Bayeux or Caen area for D-Day beaches, American Cemetery, Bayeux Tapestry, and Mont-Saint-Michel.</p>
     <ul>
       <li>Non-rushed days: one major site or beach area per day, time for countryside and local food.</li>
-      <li>Return car near Paris or CDG area before the Friday flight, or drop and fly from a northern airport if preferred.</li>
+      <li>Return the car Friday 16 July at Paris Charles de Gaulle Airport (CDG) before the flight to Edinburgh.</li>
     </ul>
+    <h3>Reserved rental car</h3>
+    <article class="rental-card">
+      <div class="rental-card-head">
+        <div>
+          <div class="rental-kicker">France / Normandy</div>
+          <div class="rental-name">National Car Rental</div>
+        </div>
+        <div class="rental-status"><strong>Reserved</strong><span>Pay Later at counter</span></div>
+      </div>
+      <div class="rental-grid">
+        <div>
+          <div class="rental-label">Vehicle</div>
+          <p><strong>Premium SUV Automatic</strong> — Volvo XC60 or similar (automatic transmission)</p>
+        </div>
+        <div>
+          <div class="rental-label">Duration &amp; estimated total</div>
+          <p><strong>~$503.12 USD</strong></p>
+          <p class="rental-note">Billed as 4 days for 3 days 2 hours elapsed. Includes base rate, Damage Waiver, location &amp; vehicle licence fees, and 20% VAT. Charged in local currency at the counter, so the exact USD total fluctuates with the exchange rate.</p>
+        </div>
+      </div>
+      <div class="rental-block">
+        <div class="rental-label">Pickup</div>
+        <p><strong>Tue, Jul 13, 2027 at 10:00 AM</strong> — Paris District 17 – Ternes</p>
+        <p>38 Av. des Ternes, 75017 Paris · +33 1 45 72 02 01</p>
+        <p class="rental-note">Counter check-in; car park is downstairs in the Indigo garage. Mon–Fri 8:00 AM–6:00 PM.</p>
+      </div>
+      <div class="rental-block">
+        <div class="rental-label">Return</div>
+        <p><strong>Fri, Jul 16, 2027 at 12:00 PM</strong> — Paris Charles de Gaulle Airport (CDG)</p>
+        <p class="rental-note">No separate one-way drop fee listed. If taking the 10:35 AM easyJet flight to Edinburgh, plan to return the car earlier that morning.</p>
+      </div>
+      <div class="rental-block">
+        <div class="rental-label">Mileage &amp; key policies</div>
+        <ul class="rental-policies">
+          <li><strong>1,400 km (~870 miles) included</strong> ($0.39 per extra km — plenty for Paris ↔ Normandy)</li>
+          <li><strong>Damage Waiver &amp; third-party liability included</strong> (approx. $4,277 excess for Premium vehicles, or ~$374 with optional Excess Protection; keys and tyres excluded)</li>
+          <li><strong>France use only</strong> (cross-border travel requires written permission and a fee)</li>
+          <li><strong>Driver requirement:</strong> Primary driver must have held a licence for 10+ years for Premium vehicles. No additional driver or GPS/child seats added yet (optional extras available at counter).</li>
+        </ul>
+      </div>
+    </article>
     <h3>Preferred base</h3>
     <div class="poll" data-poll="normandy-base">
       <div class="poll-option" data-option="Bayeux">
