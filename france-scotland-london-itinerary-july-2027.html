@@ -654,19 +654,24 @@ async function saveVotes(votes) {
 async function vote(pollId, option, btn) {
   let myVotes = JSON.parse(localStorage.getItem('myVotes') || '{}');
   if (!myVotes[pollId]) myVotes[pollId] = [];
-  if (myVotes[pollId].includes(option)) return;
 
+  const alreadyVoted = myVotes[pollId].includes(option);
   const votes = await fetchVotes();
   if (!votes[pollId]) votes[pollId] = {};
-  votes[pollId][option] = (votes[pollId][option] || 0) + 1;
+
+  if (alreadyVoted) {
+    // Remove vote
+    votes[pollId][option] = Math.max(0, (votes[pollId][option] || 0) - 1);
+    if (votes[pollId][option] === 0) delete votes[pollId][option];
+    myVotes[pollId] = myVotes[pollId].filter(o => o !== option);
+  } else {
+    // Add vote
+    votes[pollId][option] = (votes[pollId][option] || 0) + 1;
+    myVotes[pollId].push(option);
+  }
 
   await saveVotes(votes);
-
-  myVotes[pollId].push(option);
   localStorage.setItem('myVotes', JSON.stringify(myVotes));
-
-  btn.classList.add('voted');
-  btn.textContent = 'Voted';
   updateDisplays(votes, myVotes);
 }
 
@@ -684,6 +689,9 @@ async function updateDisplays(votes, myVotes) {
       if (myVotes[pollId] && myVotes[pollId].includes(option)) {
         btn.classList.add('voted');
         btn.textContent = 'Voted';
+      } else {
+        btn.classList.remove('voted');
+        btn.textContent = 'Vote';
       }
     });
   });
