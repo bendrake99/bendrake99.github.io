@@ -391,6 +391,52 @@ footer a { color: var(--gold); text-decoration: none; }
         <div><button class="vote-btn" onclick="vote('scotland-dining','St Andrews local',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
+
+    <h3>St Andrews Saturday & Sunday lunch</h3>
+    <p style="font-size:0.95rem; color:#666;">Championship days — book well ahead. Places near the Old Course fill quickly during The Open.</p>
+    <div class="poll" data-poll="standrews-lunch">
+      <div class="poll-option" data-option="Clarets">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-clarets')">Clarets</a></strong> — All-day brasserie in R&A World Golf Museum, Old Course views
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-lunch','Clarets',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="The Jigger Inn">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-jigger')">The Jigger Inn</a></strong> — Classic 19th-hole pub at Old Course Hotel
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-lunch','The Jigger Inn',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Forgan’s">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-forgans')">Forgan’s</a></strong> — Central Scottish comfort food, reliable
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-lunch','Forgan’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+
+    <h3>St Andrews Saturday & Sunday dinner</h3>
+    <p style="font-size:0.95rem; color:#666;">Reserve early for Open weekend — many restaurants take deposits or sell out weeks ahead.</p>
+    <div class="poll" data-poll="standrews-dinner">
+      <div class="poll-option" data-option="Road Hole Restaurant">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-roadhole')">Road Hole Restaurant</a></strong> — Fine dining at Old Course Hotel, views over the 17th
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-dinner','Road Hole Restaurant',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="The Seafood Ristorante">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-seafood')">The Seafood Ristorante</a></strong> — Iconic glass cube, bay views, Michelin-recommended
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-dinner','The Seafood Ristorante',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Ondine">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-ondine')">Ondine Oyster & Grill</a></strong> — Contemporary seafood with West Sands views
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-dinner','Ondine',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="london">
@@ -530,6 +576,60 @@ footer a { color: var(--gold); text-decoration: none; }
     <p>Search “best restaurants St Andrews” closer to the trip for the latest recommendations.</p>
   </div>
 </div>
+<div class="modal" id="modal-clarets">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-clarets')">&times;</button>
+    <img src="https://resizer.otstatic.com/v4/photos/92311520-2?width=640&height=640" alt="View of Old Course from Clarets area">
+    <h3>Clarets (R&A World Golf Museum)</h3>
+    <div class="rec"><strong>Why choose it:</strong> All-day café/brasserie right by the Old Course with panoramic views of the course, West Sands, and the R&A Clubhouse. Relaxed setting perfect for lunch during championship days. From the Rocca Group (same as Seafood Ristorante).<br><br><strong>Why you might skip it:</strong> More casual than fine dining; can be busy with Open spectators. Limited evening menu compared with dedicated dinner spots.</div>
+    <p>Official: <a href="https://www.claretsstandrews.com/" target="_blank">claretsstandrews.com</a> · First floor, R&A World Golf Museum, Bruce Embankment</p>
+  </div>
+</div>
+<div class="modal" id="modal-jigger">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-jigger')">&times;</button>
+    <img src="https://historic.cdn.tambourine.com/old-course-hotel-golf-resort-and-spa/media/hotelsunset_high-626c1cbc3f64a-691f2cef33a49.jpg" alt="Old Course Hotel and Swilcan Bridge">
+    <h3>The Jigger Inn</h3>
+    <div class="rec"><strong>Why choose it:</strong> The most famous 19th hole in golf — historic pub at the Old Course Hotel, steps from the 17th Road Hole. Hearty Scottish pub fare, great atmosphere, perfect for a post-round or lunchtime pint and pie.<br><br><strong>Why you might skip it:</strong> Casual pub setting (not refined dining). Extremely popular during The Open; expect queues or limited seating without a hotel booking.</div>
+    <p>At Old Course Hotel: <a href="https://www.oldcoursehotel.co.uk/" target="_blank">oldcoursehotel.co.uk</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-forgans">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-forgans')">&times;</button>
+    <h3>Forgan’s</h3>
+    <div class="rec"><strong>Why choose it:</strong> Central Market Street location. Reliable Scottish comfort food (steaks, seafood, classic mains) in a lively, welcoming space. Good for groups and consistent quality.<br><br><strong>Why you might skip it:</strong> No course or sea views. Can get busy; book ahead during Open week.</div>
+    <p>110 Market St, St Andrews. Search “Forgan’s St Andrews” for current menu and booking.</p>
+  </div>
+</div>
+<div class="modal" id="modal-roadhole">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-roadhole')">&times;</button>
+    <img src="https://www.scottishfield.co.uk/wp-content/uploads/2025/06/Hero_RoadHoleRestaurant.jpg" alt="Road Hole Restaurant interior with Old Course views">
+    <h3>Road Hole Restaurant</h3>
+    <div class="rec"><strong>Why choose it:</strong> Iconic fine-dining room on the 4th floor of the Old Course Hotel. Unmatched views over the 17th Road Hole, the Swilcan Bridge, and West Sands. Seasonal Scottish produce, 3 AA Rosettes. The special-occasion dinner of the weekend.<br><br><strong>Why you might skip it:</strong> Higher price point (£100+ pp with drinks). Smart-casual to smart dress. Book months ahead for Open weekend.</div>
+    <p>Official: <a href="https://www.oldcoursehotel.co.uk/" target="_blank">oldcoursehotel.co.uk</a> · Reservations +44 (0)1334 474371</p>
+  </div>
+</div>
+<div class="modal" id="modal-seafood">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-seafood')">&times;</button>
+    <img src="https://media-cdn.tripadvisor.com/media/photo-m/1280/24/db/5f/4e/sr.jpg" alt="The Seafood Ristorante interior with bay views">
+    <h3>The Seafood Ristorante</h3>
+    <div class="rec"><strong>Why choose it:</strong> Striking glass-cube restaurant cantilevered over St Andrews Bay, just behind the R&A Clubhouse. Excellent local seafood with a subtle Italian touch, Michelin Guide recommended. Beautiful views day or evening.<br><br><strong>Why you might skip it:</strong> Seafood-focused (less for non-fish eaters). Popular and books up quickly during The Open.</div>
+    <p>Official: <a href="https://www.theseafoodrestaurant.com/" target="_blank">theseafoodrestaurant.com</a> · Bruce Embankment</p>
+  </div>
+</div>
+<div class="modal" id="modal-ondine">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-ondine')">&times;</button>
+    <img src="https://resizer.otstatic.com/v4/photos/88011570-1?width=640&height=640" alt="Ondine Oyster & Grill interior">
+    <h3>Ondine Oyster & Grill</h3>
+    <div class="rec"><strong>Why choose it:</strong> Contemporary Scottish seafood in a restored Seaton House setting with sweeping West Sands and coastal views. Oyster bar, strong focus on East Coast catch. Good balance of quality and atmosphere.<br><br><strong>Why you might skip it:</strong> Slightly less iconic setting than the glass cube or Road Hole. Still books up for Open weekend.</div>
+    <p>76 The Scores, St Andrews. Search “Ondine St Andrews” for current booking links.</p>
+  </div>
+</div>
+
 <div class="modal" id="modal-stjohn">
   <div class="modal-content">
     <button class="close-btn" onclick="closeModal('modal-stjohn')">&times;</button>
