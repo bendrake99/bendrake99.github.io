@@ -435,78 +435,51 @@ footer a { color: var(--gold); text-decoration: none; }
   background: #fff;
   border: 1px solid rgba(201,162,39,0.28);
   border-radius: 4px;
-  padding: 1rem 1.1rem 1.05rem;
-  margin: 0.9rem 0 1.1rem;
+  padding: 0.38rem 0.7rem 0.4rem;
+  margin: 0.4rem 0 0.65rem;
 }
 .rental-card-head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.8rem;
-  padding-bottom: 0.75rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.65rem;
+  padding-bottom: 0.18rem;
   border-bottom: 1px solid rgba(201,162,39,0.2);
 }
-.rental-kicker {
-  font-size: 0.75rem;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.rental-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.45rem;
-  color: var(--navy);
-  line-height: 1.2;
-}
 .rental-status {
-  text-align: right;
   color: var(--navy);
   font-weight: 500;
-  line-height: 1.3;
+  font-size: 0.84rem;
+  line-height: 1.25;
 }
-.rental-status span {
-  display: block;
-  font-weight: 400;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-.rental-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem 1.2rem;
-  margin-top: 0.85rem;
-}
-.rental-block { margin-top: 0.85rem; }
-.rental-label {
-  font-size: 0.75rem;
-  color: var(--gold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  font-weight: 500;
-  margin-bottom: 0.2rem;
-}
-.rental-card p { font-size: 0.92rem; margin: 0.15rem 0; }
-.rental-note {
+.rental-vehicle {
+  color: var(--text);
   font-size: 0.82rem;
-  color: var(--muted);
-  margin-top: 0.3rem;
-  line-height: 1.5;
+  line-height: 1.25;
 }
-.rental-policies {
-  margin: 0.3rem 0 0 1.1rem;
-  font-size: 0.9rem;
+.rental-times {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+  margin-top: 0.22rem;
+  font-size: 0.78rem;
+  line-height: 1.28;
+  color: var(--text);
 }
-.rental-policies li { margin-bottom: 0.4rem; }
-.rental-badge {
-  display: inline-block;
-  margin-top: 0.35rem;
-  padding: 0.15rem 0.5rem;
-  border: 1px solid var(--gold);
-  color: var(--navy);
-  font-size: 0.75rem;
+.rental-leg strong {
   font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  color: var(--navy);
+}
+.rental-sep { color: var(--gold); }
+@media (max-width: 700px) {
+  .rental-card { padding: 0.34rem 0.55rem 0.36rem; }
+  .rental-times {
+    flex-direction: column;
+    gap: 0.06rem;
+    font-size: 0.74rem;
+  }
+  .rental-sep { display: none; }
 }
 @media (max-width: 600px) {
   .section { padding: 1.4rem 1rem; }
@@ -518,9 +491,6 @@ footer a { color: var(--gold); text-decoration: none; }
   .stay-price { text-align: left; white-space: normal; }
   .travel-table { font-size: 0.76rem; }
   .travel-table th, .travel-table td { padding: 0.5rem 0.55rem; }
-  .rental-card-head { flex-direction: column; gap: 0.35rem; }
-  .rental-status { text-align: left; }
-  .rental-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -542,7 +512,7 @@ footer a { color: var(--gold); text-decoration: none; }
       <strong>Return 22 July:</strong> UA17 LHR 10:25 → EWR 13:45 · UA1590 EWR 15:15 → DFW 18:30<br>
       Manage reservations at <a href="https://www.united.com/en/us/manageres/mytrips" target="_blank">united.com/mytrips</a>.
     </div>
-    <p><strong>Scotland weekend stay:</strong> Airbnb near St Andrews — check-in around Friday 16 July, depart Monday morning 19 July. <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank">Your reserved stay</a>.</p>
+    <p><strong>Scotland weekend stay:</strong> Airbnb in Perth (~55 min drive from EDI) — check-in around Friday 16 July, depart Monday morning 19 July. <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank">Your reserved stay</a>.</p>
   </section>
 
   <section class="section" id="paris">
@@ -668,42 +638,13 @@ footer a { color: var(--gold); text-decoration: none; }
     <h3>Reserved rental car</h3>
     <article class="rental-card">
       <div class="rental-card-head">
-        <div>
-          <div class="rental-kicker">France / Normandy</div>
-          <div class="rental-name">National Car Rental</div>
-        </div>
-        <div class="rental-status"><strong>Reserved</strong><span>Pay Later at counter</span></div>
+        <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
+        <div class="rental-vehicle">Premium SUV Automatic (Volvo XC60 or similar)</div>
       </div>
-      <div class="rental-grid">
-        <div>
-          <div class="rental-label">Vehicle</div>
-          <p><strong>Premium SUV Automatic</strong> — Volvo XC60 or similar (automatic transmission)</p>
-        </div>
-        <div>
-          <div class="rental-label">Duration &amp; estimated total</div>
-          <p><strong>~$503.12 USD</strong></p>
-          <p class="rental-note">Billed as 4 days for 3 days 2 hours elapsed. Includes base rate, Damage Waiver, location &amp; vehicle licence fees, and 20% VAT. Charged in local currency at the counter, so the exact USD total fluctuates with the exchange rate.</p>
-        </div>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Pickup</div>
-        <p><strong>Tue, Jul 13, 2027 at 10:00 AM</strong> — Paris District 17 – Ternes</p>
-        <p>38 Av. des Ternes, 75017 Paris · +33 1 45 72 02 01</p>
-        <p class="rental-note">Counter check-in; car park is downstairs in the Indigo garage. Mon–Fri 8:00 AM–6:00 PM.</p>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Return</div>
-        <p><strong>Fri, Jul 16, 2027 at 12:00 PM</strong> — Paris Charles de Gaulle Airport (CDG)</p>
-        <p class="rental-note">No separate one-way drop fee listed. If taking the 10:35 AM easyJet flight to Edinburgh, plan to return the car earlier that morning.</p>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Mileage &amp; key policies</div>
-        <ul class="rental-policies">
-          <li><strong>1,400 km (~870 miles) included</strong> ($0.39 per extra km — plenty for Paris ↔ Normandy)</li>
-          <li><strong>Damage Waiver &amp; third-party liability included</strong> (approx. $4,277 excess for Premium vehicles, or ~$374 with optional Excess Protection; keys and tyres excluded)</li>
-          <li><strong>France use only</strong> (cross-border travel requires written permission and a fee)</li>
-          <li><strong>Driver requirement:</strong> Primary driver must have held a licence for 10+ years for Premium vehicles. No additional driver or GPS/child seats added yet (optional extras available at counter).</li>
-        </ul>
+      <div class="rental-times">
+        <div class="rental-leg"><strong>Pickup:</strong> Tue Jul 13, 10:00 AM · Paris D17 – Ternes (38 Av. des Ternes)</div>
+        <span class="rental-sep" aria-hidden="true">|</span>
+        <div class="rental-leg"><strong>Drop-off:</strong> Fri Jul 16, 12:00 PM · Paris CDG Airport</div>
       </div>
     </article>
     <h3>Preferred base</h3>
@@ -737,55 +678,17 @@ footer a { color: var(--gold); text-decoration: none; }
 
   <section class="section" id="scotland">
     <h2>Friday–Sunday, 16–18 July — Edinburgh & The Open</h2>
-    <p>Morning flight from Paris area (or after returning the car) to Edinburgh. Pick up the reserved National Car Rental 7-seater SUV at Edinburgh Airport (EDI) and drive to the Airbnb near St Andrews for the weekend of The 155th Open (championship rounds through the 18th).</p>
+    <p>Morning flight from Paris area (or after returning the car) to Edinburgh. Pick up the reserved National Car Rental 7-seater SUV at Edinburgh Airport (EDI) and drive to the Airbnb in Perth (~55 min drive from EDI) for the weekend of The 155th Open (championship rounds through the 18th).</p>
     <h3>Reserved rental car</h3>
     <article class="rental-card">
       <div class="rental-card-head">
-        <div>
-          <div class="rental-kicker">Scotland / Edinburgh · EDI</div>
-          <div class="rental-name">National Car Rental</div>
-        </div>
-        <div class="rental-status"><strong>Reserved</strong><span>Pay Later at counter</span></div>
+        <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
+        <div class="rental-vehicle">7-Seater SUV Manual (Peugeot 5008 or similar)</div>
       </div>
-      <div class="rental-grid">
-        <div>
-          <div class="rental-label">Vehicle</div>
-          <p><strong>7-Seater SUV</strong> — Peugeot 5008 or similar</p>
-          <p><span class="rental-badge">Manual transmission</span></p>
-          <p class="rental-note">This reserved car is a <strong>manual</strong>. Confirm a driver in the group is comfortable with a stick shift.</p>
-        </div>
-        <div>
-          <div class="rental-label">Duration &amp; estimated total</div>
-          <p><strong>~$335.80 USD</strong> · 3 days</p>
-          <p class="rental-note">Pay Later at counter. Converted estimate; billed in local currency at the counter, so the exact USD total fluctuates with the exchange rate.</p>
-          <ul class="rental-policies">
-            <li>3 days time &amp; distance (~$70.97/day): ~$212.90</li>
-            <li>Premium Location Fee (22.5%): ~$51.40</li>
-            <li>Road tax / VED (3 days @ $5.18/day): ~$15.54</li>
-            <li>VAT (20%): ~$55.96</li>
-          </ul>
-        </div>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Pickup</div>
-        <p><strong>Fri, Jul 16, 2027 at 12:00 PM</strong> — Edinburgh Airport (EDI)</p>
-        <p>175 Jubilee Rd, Edinburgh, Lothian EH12 9FS · +44 131 341 4000</p>
-        <p class="rental-note">Open 7:00 AM – 11:59 PM daily. Counter in the car rental centre just outside the terminal (no shuttle; Emerald Club line available). Airport construction is ongoing — check in online ahead of time if offered.</p>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Return</div>
-        <p><strong>Mon, Jul 19, 2027 at 12:00 PM</strong> — same location (EDI)</p>
-        <p class="rental-note">Park in a National-designated spot in the airport rental car park and leave keys in the drop box on the wall of the car rental centre next to the main doors. Return the car before the Monday train or flight to London.</p>
-      </div>
-      <div class="rental-block">
-        <div class="rental-label">Mileage &amp; key policies</div>
-        <ul class="rental-policies">
-          <li><strong>Unlimited mileage</strong></li>
-          <li><strong>Damage Waiver and Excess Protection included.</strong> Standard Damage Waiver excess is ~$2,878 per incident (reduced by Excess Protection to ~$128–$320 depending on vehicle tier). Keys, wheels/rims/tires, and glass are not covered unless Roadside Assistance Protection is added.</li>
-          <li><strong>Minimum driver age 25.</strong> Credit or debit card required at counter for the security deposit hold. Additional driver ~$24.44/day at airport locations.</li>
-          <li><strong>UK mainland only</strong> (no off-mainland travel without written permission; no off-road).</li>
-          <li>Optional GPS or child seats ~$13.48/day each.</li>
-        </ul>
+      <div class="rental-times">
+        <div class="rental-leg"><strong>Pickup:</strong> Fri Jul 16, 12:00 PM · Edinburgh Airport (EDI)</div>
+        <span class="rental-sep" aria-hidden="true">|</span>
+        <div class="rental-leg"><strong>Drop-off:</strong> Mon Jul 19, 12:00 PM · Edinburgh Airport (EDI)</div>
       </div>
     </article>
     <h3>Paris → Edinburgh Nonstop Flight Options (Fri, July 16, 2027)</h3>
@@ -853,12 +756,35 @@ footer a { color: var(--gold); text-decoration: none; }
         </div>
         <div><button class="vote-btn" onclick="vote('scotland-dining','Dishoom Edinburgh',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
-      <div class="poll-option" data-option="St Andrews local">
+      <div class="poll-option" data-option="The North Port">
         <div>
-          <strong>St Andrews local restaurant</strong> — Settle straight into town
-          <button class="details-btn" onclick="openModal('modal-standrews')">Notes & tips</button>
+          <strong><a class="title-link" onclick="openModal('modal-north-port')">The North Port</a></strong> — Modern Scottish in a restored 18th-century building (Perth)
         </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','St Andrews local',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','The North Port',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="63 Tay Street">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-63-tay')">63 Tay Street</a></strong> — Award-winning relaxed fine dining using Perthshire produce (Perth)
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','63 Tay Street',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Deans">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-deans')">Deans</a></strong> — Modern Scottish/British with a cozy retro feel (Perth)
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Deans',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Café Tabou">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-cafe-tabou')">Café Tabou</a></strong> — Long-running French brasserie with moules, seafood, and steaks (Perth)
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Café Tabou',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Paco's">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-pacos')">Paco's</a></strong> — Casual, family-friendly all-rounder (steaks, burgers, pasta, seafood, Mexican) (Perth)
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Paco\'s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
 
@@ -1251,12 +1177,51 @@ footer a { color: var(--gold); text-decoration: none; }
     <p>Menu: <a href="https://www.dishoom.com/edinburgh" target="_blank">Official Dishoom Edinburgh</a></p>
   </div>
 </div>
-<div class="modal" id="modal-standrews">
+<div class="modal" id="modal-north-port">
   <div class="modal-content">
-    <button class="close-btn" onclick="closeModal('modal-standrews')">&times;</button>
-    <h3>St Andrews Local Options</h3>
-    <div class="rec">Settle straight into town near the Old Course. Popular choices often include The Seafood Ristorante (sea views), Forgan’s, or classic pub fare at places like The Dunvegan. Check current reviews and book ahead during Open week — many places fill up.</div>
-    <p>Search “best restaurants St Andrews” closer to the trip for the latest recommendations.</p>
+    <button class="close-btn" onclick="closeModal('modal-north-port')">&times;</button>
+    <img src="https://prod-pics.guide.michelin.com/api/public/content/071c8cfb18524052bd4b26f13b51ee75.jpeg?format=jpeg&amp;w=1000&amp;h=1000" alt="The North Port dining room">
+    <h3>The North Port</h3>
+    <div class="rec"><strong>Why choose it:</strong> Modern Scottish cooking in a restored 18th-century building, Michelin Guide listed. Intimate Perth city-centre room that works well after the drive from EDI. Walk-ins welcome; booking advised.<br><br><strong>Why you might skip it:</strong> Small and popular, so a Friday table is easier with a reservation. Closed Sunday and Monday.</div>
+    <p>8 North Port, Perth · Fri dinner 5:00–10:00 PM · Mains ~$24–$45 USD<br>
+    Official: <a href="https://www.thenorthport.co.uk/" target="_blank">thenorthport.co.uk</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-63-tay">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-63-tay')">&times;</button>
+    <h3>63 Tay Street</h3>
+    <div class="rec"><strong>Why choose it:</strong> Award-winning relaxed fine dining using Perthshire produce. Friday’s 6-course “Just Feed Us Fraser” surprise tasting menu is the signature dinner. Book ahead.<br><br><strong>Why you might skip it:</strong> Tasting-menu format with no children’s menu; last Friday dinner arrivals are early evening, so it suits a planned sit-down more than a late walk-in.</div>
+    <p>63 Tay St, Perth · Fri dinner 5:30–8:30 PM · Friday 6-course “Just Feed Us Fraser” surprise tasting menu ~$89/person USD (book ahead; no children’s menu)<br>
+    Official: <a href="https://www.63taystreet.com/" target="_blank">63taystreet.com</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-deans">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-deans')">&times;</button>
+    <img src="https://images.squarespace-cdn.com/content/v1/6720cbf135705f48481fb183/3fcefe95-291a-44f3-90e5-97dbddec6cab/IMG_5984.jpeg?format=1000w" alt="Deans restaurant interior">
+    <h3>Deans</h3>
+    <div class="rec"><strong>Why choose it:</strong> Modern Scottish/British cooking with a cozy retro feel, a short hop from central Perth. Sample menus change with the season and use local produce.<br><br><strong>Why you might skip it:</strong> Closed Monday–Wednesday; Friday dinner runs to last seating at 9:00 PM, so book if you want a later table after settling in.</div>
+    <p>77–79 Kinnoull St, Perth · Fri dinner 5:30–9:00 PM · Mains ~$26–$54 USD (sample menu)<br>
+    Official: <a href="https://www.deansperth.co.uk/" target="_blank">deansperth.co.uk</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-cafe-tabou">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-cafe-tabou')">&times;</button>
+    <h3>Café Tabou</h3>
+    <div class="rec"><strong>Why choose it:</strong> Long-running French brasserie in Perth’s historic centre, with moules, seafood, and steaks. Open through Friday dinner, so it is easier if arrival timing is uncertain.<br><br><strong>Why you might skip it:</strong> Classic brasserie rather than a tasting-menu special occasion; Friday service is continuous from late morning, so book if you want a specific dinner slot.</div>
+    <p>4 St John's Place, Perth · Fri 10:00 AM–9:00 PM · Mains ~$18–$32 USD (approx.)<br>
+    Official: <a href="https://www.cafetabou.co.uk/" target="_blank">cafetabou.co.uk</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-pacos">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal('modal-pacos')">&times;</button>
+    <h3>Paco's</h3>
+    <div class="rec"><strong>Why choose it:</strong> Casual, family-friendly all-rounder with steaks, burgers, pasta, seafood, and Mexican dishes. Easy group option after a travel day, with a junior menu if needed.<br><br><strong>Why you might skip it:</strong> Lively memorabilia-filled room rather than quiet fine dining. Friday last food orders are 9:00 PM; bookings are advisable.</div>
+    <p>3–5 Mill St, Perth · Fri 4:00–9:00 PM · Mains ~$20–$36 USD<br>
+    Official: <a href="https://www.pacos.co.uk/" target="_blank">pacos.co.uk</a></p>
   </div>
 </div>
 <div class="modal" id="modal-clarets">
