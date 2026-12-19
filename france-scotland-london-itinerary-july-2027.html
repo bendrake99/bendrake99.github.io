@@ -176,6 +176,7 @@ footer a { color: var(--gold); text-decoration: none; }
   position: relative;
   border-top: 3px solid var(--gold);
 }
+.modal-content.modal-wide { max-width: 680px; }
 .modal-content img {
   width: 100%;
   height: 220px;
@@ -196,19 +197,93 @@ footer a { color: var(--gold); text-decoration: none; }
   margin: 0.8rem 0;
   font-size: 0.9rem;
 }
+.price-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  background: var(--cream);
+  border-left: 3px solid var(--gold);
+  padding: 0.7rem 0.9rem;
+  margin: 0.8rem 0 1rem;
+  line-height: 1.5;
+}
+.stay-tier {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--navy);
+  margin: 1.15rem 0 0.5rem;
+}
+.stay-card {
+  background: #fff;
+  border: 1px solid rgba(201,162,39,0.28);
+  border-radius: 4px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.55rem;
+}
+.stay-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+.stay-name {
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.35;
+}
+.stay-price {
+  color: var(--navy);
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+.stay-price span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.stay-meta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.stay-desc {
+  font-size: 0.88rem;
+  margin-top: 0.35rem;
+}
+.stay-link {
+  font-size: 0.82rem;
+  margin-top: 0.3rem;
+}
+.stay-link a, .price-note a, .modal-content p a { color: var(--navy); }
+.poll-preview {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
 .close-btn {
   position: absolute;
   top: 0.8rem;
   right: 0.8rem;
-  background: none;
-  border: none;
-  font-size: 1.4rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: rgba(250,248,245,0.94);
+  border: 1px solid rgba(201,162,39,0.45);
+  border-radius: 50%;
+  font-size: 1.3rem;
+  line-height: 1.7rem;
   cursor: pointer;
-  color: var(--muted);
+  color: var(--navy);
+  z-index: 1;
 }
 @media (max-width: 600px) {
   .section { padding: 1.4rem 1rem; }
   .poll-option { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .modal-content.modal-wide { padding: 1.2rem 1rem 1.3rem; }
+  .stay-card-head { flex-direction: column; gap: 0.25rem; }
+  .stay-price { text-align: left; white-space: normal; }
 }
 </style>
 </head>
@@ -358,21 +433,24 @@ footer a { color: var(--gold); text-decoration: none; }
       <div class="poll-option" data-option="Bayeux">
         <div>
           <strong>Bayeux</strong> — Charming, near cathedral, easy to beaches
-          <button class="details-btn" onclick="openModal('modal-bayeux')">Hotels, prices & tips</button>
+          <div class="poll-preview">Walkable medieval town and closest base to Omaha Beach, Pointe du Hoc, and the American Cemetery.</div>
+          <button class="details-btn" onclick="openModal('modal-bayeux')">Compare 8 hotels & prices</button>
         </div>
         <div><button class="vote-btn" onclick="vote('normandy-base','Bayeux',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Caen">
         <div>
           <strong>Caen</strong> — Larger city, more hotel options
-          <button class="details-btn" onclick="openModal('modal-caen')">Hotels, prices & tips</button>
+          <div class="poll-preview">More dining, easier hotel availability, and the Mémorial de Caen nearby.</div>
+          <button class="details-btn" onclick="openModal('modal-caen')">Compare 6 hotels & prices</button>
         </div>
         <div><button class="vote-btn" onclick="vote('normandy-base','Caen',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Airbnb / Rental">
         <div>
           <strong>Airbnb / House rental</strong> — More space and local feel
-          <button class="details-btn" onclick="openModal('modal-airbnb')">Typical prices & tips</button>
+          <div class="poll-preview">Shared living space, full kitchen, and often better value for a group.</div>
+          <button class="details-btn" onclick="openModal('modal-airbnb')">Compare 5 Airbnbs & prices</button>
         </div>
         <div><button class="vote-btn" onclick="vote('normandy-base','Airbnb / Rental',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
@@ -712,33 +790,191 @@ footer a { color: var(--gold); text-decoration: none; }
   </div>
 </div>
 <div class="modal" id="modal-bayeux">
-  <div class="modal-content">
+  <div class="modal-content modal-wide">
     <button class="close-btn" onclick="closeModal('modal-bayeux')">&times;</button>
     <img src="https://cdn.iris-etourism.io/media/calvados_attractivite/HOTNOR014FS00227/87f114218d35fcd2-800x520.webp" alt="Villa Lara Hotel Bayeux exterior">
     <h3>Bayeux Base</h3>
-    <div class="rec"><strong>Why Bayeux:</strong> Charming medieval town, cathedral, Bayeux Tapestry, easy drives to D-Day beaches and American Cemetery. Compact and walkable.<br><br><strong>Example hotels:</strong><br>
-    • Villa Lara (5★ boutique, facing cathedral): ~€320–€450+/night. <a href="https://www.hotel-villalara.com/en" target="_blank">hotel-villalara.com</a><br>
-    • Mid-range 4★ options: typically €180–€280/night in July.<br>
-    • More budget: €120–€180.<br><br>
-    High season (July) books up; reserve early for best rooms.</div>
+    <div class="rec"><strong>Why Bayeux:</strong> Charming medieval town, walkable to the cathedral and Bayeux Tapestry, and the closest base to Omaha Beach, Pointe du Hoc, and the American Cemetery.</div>
+    <p class="price-note">Prices are live sample rates checked for <strong>Tue 13 – Fri 16 July 2027</strong> (3 nights; hotels for 2 adults / 1 room). Rates can change.</p>
+
+    <h4 class="stay-tier">Luxury (5★)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Villa Lara Hôtel</div>
+        <div class="stay-price">from $616/night<span>$1,848 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.9/5 · 179 reviews · 0.2 km from center, facing the cathedral</div>
+      <div class="stay-link">Official site: <a href="https://www.hotel-villalara.com/en" target="_blank" rel="noopener">hotel-villalara.com</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Château La Chenevière</div>
+        <div class="stay-price">from $482/night<span>$1,447 total</span></div>
+      </div>
+      <div class="stay-meta">5★ · 4.6/5 · 158 reviews · 7.3 km away, countryside château between Bayeux and Omaha Beach</div>
+    </article>
+
+    <h4 class="stay-tier">Upscale / Boutique (4★)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hotel Le Lion d'Or et restaurant la Table du Lion</div>
+        <div class="stay-price">from $303/night<span>$910 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.5/5 · 1,002 reviews · 0.3 km from center, historic coaching inn with renowned restaurant</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Domaine de Bayeux</div>
+        <div class="stay-price">from $283/night<span>$848 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.8/5 · 184 reviews · 0.6 km from center</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hôtel Belle Normandy &amp; Bar 1066</div>
+        <div class="stay-price">from $271/night<span>$812 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.8/5 · 170 reviews · 0.4 km from center</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Grand Hôtel du Luxembourg &amp; Spa</div>
+        <div class="stay-price">from $249/night<span>$748 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.3/5 · 987 reviews · 0.2 km from center</div>
+    </article>
+
+    <h4 class="stay-tier">Mid-Range &amp; Value (2–3★)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hôtel d'Argouges</div>
+        <div class="stay-price">from $192/night<span>$576 total</span></div>
+      </div>
+      <div class="stay-meta">3★ · 4.6/5 · 267 reviews · 0.5 km from center, 18th-century townhouse with garden</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hôtel Reine Mathilde</div>
+        <div class="stay-price">from $143/night<span>$428 total</span></div>
+      </div>
+      <div class="stay-meta">2★ · 4.5/5 · 1,067 reviews · 0.1 km from center</div>
+    </article>
+
     <p>Search hotels: <a href="https://www.google.com/travel/hotels/Bayeux" target="_blank">Google Hotels – Bayeux</a></p>
   </div>
 </div>
 <div class="modal" id="modal-caen">
-  <div class="modal-content">
+  <div class="modal-content modal-wide">
     <button class="close-btn" onclick="closeModal('modal-caen')">&times;</button>
-    <img src="https://cdn.budgetyourtrip.com/images/photos/headerphotos/large/france_caen.jpg" alt="Caen city view">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/City_view_from_Castle_of_Caen_2025-03-28.jpg/1280px-City_view_from_Castle_of_Caen_2025-03-28.jpg" alt="Caen city view from the castle">
     <h3>Caen Base</h3>
-    <div class="rec"><strong>Why Caen:</strong> Larger city with more hotel choice, restaurants, and transport links. Good central base for Memorial de Caen and day trips to beaches.<br><br><strong>Typical July prices:</strong> Mid-range 3–4★ €120–€220/night. Higher-end or special properties €200–€300+. More availability than tiny Bayeux.<br><br><strong>Tips:</strong> Look near the marina or city centre for walkability. Easy parking for the rental car.</div>
+    <div class="rec"><strong>Why Caen:</strong> Larger city with more dining, easier hotel availability, right next to the Mémorial de Caen, and easy highway access and rental-car parking.</div>
+    <p class="price-note">Prices are live sample rates checked for <strong>Tue 13 – Fri 16 July 2027</strong> (3 nights; hotels for 2 adults / 1 room). Rates can change.</p>
+
+    <h4 class="stay-tier">Boutique / Upscale (4★)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Hôtel La Particulière</div>
+        <div class="stay-price">from $284/night<span>$851 total + €34 at hotel</span></div>
+      </div>
+      <div class="stay-meta">4★ · 5.0/5 · 17 reviews · 0.4 km from center</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Best Western Plus Le Moderne</div>
+        <div class="stay-price">from $156/night<span>$469 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.3/5 · 551 reviews · 0.7 km from center</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Mercure Caen Centre Port de Plaisance</div>
+        <div class="stay-price">from $151/night<span>$453 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.1/5 · 640 reviews · 1.1 km, overlooking the marina</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Novotel Caen Côte de Nacre</div>
+        <div class="stay-price">from $137/night<span>$410 total</span></div>
+      </div>
+      <div class="stay-meta">4★ · 4.2/5 · 428 reviews · 2.3 km, convenient to the Mémorial de Caen and easy parking</div>
+    </article>
+
+    <h4 class="stay-tier">Solid Value (3★)</h4>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Best Western Royal Hotel Caen</div>
+        <div class="stay-price">from $131/night<span>$394 total</span></div>
+      </div>
+      <div class="stay-meta">3★ · 4.4/5 · 699 reviews · 0.6 km, central Place de la République</div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">ibis Caen Centre</div>
+        <div class="stay-price">from $114/night<span>$342 total</span></div>
+      </div>
+      <div class="stay-meta">3★ · 4.4/5 · 579 reviews · 1.1 km, near the marina</div>
+    </article>
+
     <p>Search hotels: <a href="https://www.google.com/travel/hotels/Caen" target="_blank">Google Hotels – Caen</a></p>
   </div>
 </div>
 <div class="modal" id="modal-airbnb">
-  <div class="modal-content">
+  <div class="modal-content modal-wide">
     <button class="close-btn" onclick="closeModal('modal-airbnb')">&times;</button>
-    <img src="https://images.squarespace-cdn.com/content/v1/5675d7b05a5668f86eba496c/c14db7f8-819a-46d1-9390-69d3fee17d49/IMG_9857+resize.JPG" alt="Normandy countryside">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/La_cath%C3%A9drale_Notre-Dame_de_Bayeux_vue_depuis_les_bords_de_l%27Aure.jpg/1280px-La_cath%C3%A9drale_Notre-Dame_de_Bayeux_vue_depuis_les_bords_de_l%27Aure.jpg" alt="Bayeux Cathedral seen from the banks of the Aure">
     <h3>Airbnb / House Rental</h3>
-    <div class="rec"><strong>Why a rental:</strong> More space, kitchen, local feel, often private parking and garden. Great for groups or relaxing after beach days.<br><br><strong>Typical July prices (Normandy):</strong> €150–€350+/night for a well-located 2–3 bedroom house or apartment near Bayeux/Caen, depending on size and quality. Entire homes often better value for families/groups.<br><br><strong>Tips:</strong> Filter for “Entire place”, free parking, and proximity to Bayeux or beaches. Book early; popular rural properties fill for summer.</div>
+    <div class="rec"><strong>Why a rental:</strong> Shared living space, full kitchen, garden or terrace, a local Normandy feel, and often better value for a group.</div>
+    <p class="price-note">Prices are live sample rates checked for <strong>Tue 13 – Fri 16 July 2027</strong> (3 nights; Airbnbs for 4 adults, entire-home; totals include service fees before any local taxes). Rates can change.</p>
+
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Quiet in the heart of Bayeux</div>
+        <div class="stay-price">$801 total<span>~$267/night</span></div>
+      </div>
+      <div class="stay-meta">Bayeux center (~5-min walk to Tapestry Museum &amp; cathedral) · 4 guests · 2 BR · 3 beds · 1 bath · 4.97★ (34 reviews, Guest Favorite / Superhost, top 5%)</div>
+      <p class="stay-desc">17th-century townhouse with courtyard views, full kitchen + espresso machine, private garden, washer/dryer.</p>
+      <div class="stay-link">Free cancellation before Jul 8 · <a href="https://www.airbnb.com/rooms/51096062" target="_blank" rel="noopener">Airbnb listing</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Manoir des Equerres – Your story in History</div>
+        <div class="stay-price">$529 total<span>~$176/night</span></div>
+      </div>
+      <div class="stay-meta">Monceaux-en-Bessin (countryside just outside Bayeux) · 4 guests · 2 BR · 2 beds · 1 bath · 4.98★ (567 reviews, Guest Favorite / Superhost)</div>
+      <p class="stay-desc">1780s country manor with countryside views; appeared under free-parking filter.</p>
+      <div class="stay-link">Free cancellation before Jul 12 · <a href="https://www.airbnb.com/rooms/33261989" target="_blank" rel="noopener">Airbnb listing</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Poplars</div>
+        <div class="stay-price">$801 total<span>~$267/night</span></div>
+      </div>
+      <div class="stay-meta">Longues-sur-Mer (countryside near the D-Day beaches) · 6 guests · 3 BR · 4 beds · 2.5 baths · 4.89★ (141 reviews, Guest Favorite / Superhost)</div>
+      <p class="stay-desc">Farmhouse with two private terraces (one covered); appeared under free-parking filter.</p>
+      <div class="stay-link">Free cancellation before Jul 12 · <a href="https://www.airbnb.com/rooms/888768052193057455" target="_blank" rel="noopener">Airbnb listing</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">The Northwest of the Port</div>
+        <div class="stay-price">$858 total<span>~$286/night</span></div>
+      </div>
+      <div class="stay-meta">Port-en-Bessin-Huppain (by the fishing harbor, fish market &amp; restaurants) · 8 guests · 3 BR · 4 beds · 2 baths · 4.94★ (143 reviews, Guest Favorite / Superhost, top 5%)</div>
+      <p class="stay-desc">Renovated fisherman's house with private fenced courtyard, outdoor seating &amp; grill; appeared under free-parking filter.</p>
+      <div class="stay-link">Free cancellation before Jun 13 · <a href="https://www.airbnb.com/rooms/43886449" target="_blank" rel="noopener">Airbnb listing</a></div>
+    </article>
+    <article class="stay-card">
+      <div class="stay-card-head">
+        <div class="stay-name">Baya House by Melrose</div>
+        <div class="stay-price">$2,573 total<span>~$858/night</span></div>
+      </div>
+      <div class="stay-meta">Bayeux · 8 guests · 4 BR · 4 beds · 3 baths · 4.97★ (68 reviews, Guest Favorite)</div>
+      <p class="stay-desc">Large family home with terrace overlooking the cathedral.</p>
+      <div class="stay-link">Free cancellation before Jul 8 · <a href="https://www.airbnb.com/rooms/782505443631327841" target="_blank" rel="noopener">Airbnb listing</a></div>
+    </article>
+
+    <div class="rec"><strong>Tips:</strong> Confirm parking on the listing page before booking, especially for central Bayeux homes.</div>
     <p>Search: <a href="https://www.airbnb.com/s/Bayeux--France/homes" target="_blank">Airbnb – Bayeux area</a> · <a href="https://www.airbnb.com/s/Caen--France/homes" target="_blank">Caen area</a></p>
   </div>
 </div>
