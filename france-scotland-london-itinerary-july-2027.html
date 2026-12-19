@@ -315,6 +315,10 @@ footer a { color: var(--gold); text-decoration: none; }
   color: var(--navy);
   min-width: 10.2rem;
 }
+.travel-table.fare-table { min-width: 640px; }
+.travel-table.fare-table td:first-child,
+.travel-table.fare-table th:first-child { min-width: 8.4rem; }
+.fare { font-weight: 500; color: var(--navy); white-space: nowrap; }
 .travel-note {
   font-size: 0.88rem;
   color: var(--muted);
@@ -613,6 +617,66 @@ footer a { color: var(--gold); text-decoration: none; }
   <section class="section" id="scotland">
     <h2>Friday–Sunday, 16–18 July — Edinburgh & The Open</h2>
     <p>Morning flight from Paris area (or after returning the car) to Edinburgh. Transfer to Airbnb near St Andrews for the weekend of The 155th Open (championship rounds through the 18th).</p>
+    <h3>Paris → Edinburgh Nonstop Flight Options (Fri, July 16, 2027)</h3>
+    <p class="price-note">Live Friday, 16 July 2027 nonstop fares for 1 adult, economy, in USD. Low-cost and Basic fares exclude checked bags; check each airline’s carry-on rules before booking. Rates can change.</p>
+    <div class="travel-table-wrap">
+      <table class="travel-table fare-table">
+        <thead>
+          <tr>
+            <th>Flight</th>
+            <th>Times</th>
+            <th>Duration</th>
+            <th>Fare (USD)</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>easyJet<br><span style="font-weight:400;color:var(--muted);">CDG → EDI</span></td>
+            <td>10:35 → 11:20</td>
+            <td>1h 45m</td>
+            <td class="fare">$100</td>
+            <td>Best value + convenient morning timing from CDG</td>
+          </tr>
+          <tr>
+            <td>easyJet<br><span style="font-weight:400;color:var(--muted);">CDG → EDI</span></td>
+            <td>21:55 → 22:45</td>
+            <td>1h 50m</td>
+            <td class="fare">$132</td>
+            <td>Late evening option</td>
+          </tr>
+          <tr>
+            <td>Ryanair<br><span style="font-weight:400;color:var(--muted);">BVA → EDI</span></td>
+            <td>16:10 → 16:50</td>
+            <td>1h 40m</td>
+            <td class="fare">$103</td>
+            <td>Beauvais airport is ~1h 15m by coach north of central Paris</td>
+          </tr>
+          <tr>
+            <td>Air France<br><span style="font-weight:400;color:var(--muted);">CDG → EDI · Basic</span></td>
+            <td>09:40 → 10:35</td>
+            <td>1h 55m</td>
+            <td class="fare">$449.50</td>
+            <td>Basic fare; checked bag extra</td>
+          </tr>
+          <tr>
+            <td>Air France<br><span style="font-weight:400;color:var(--muted);">CDG → EDI · Basic</span></td>
+            <td>16:25 → 17:15</td>
+            <td>1h 50m</td>
+            <td class="fare">$470.50</td>
+            <td>Basic fare; checked bag extra</td>
+          </tr>
+          <tr>
+            <td>Air France<br><span style="font-weight:400;color:var(--muted);">CDG → EDI · Basic</span></td>
+            <td>20:00 → 20:50</td>
+            <td>1h 50m</td>
+            <td class="fare">$379.50</td>
+            <td>Basic fare; checked bag extra</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="travel-note">Scroll sideways on a small screen to see every column. CDG is Paris Charles de Gaulle; BVA is Paris Beauvais; EDI is Edinburgh.</p>
     <div class="summary-box">
       <strong>The 155th Open</strong> at the Old Course, St Andrews (11–18 July 2027). Your weekend stay covers the later rounds.
     </div>
@@ -688,14 +752,63 @@ footer a { color: var(--gold); text-decoration: none; }
 
   <section class="section" id="london">
     <h2>Monday–Thursday, 19–22 July — London</h2>
-    <p>Monday morning flight from Edinburgh to London. First-timer highlights plus Harry Potter Studio Tour. Optional day trip to Stonehenge/Bath. Depart LHR Thursday 22 July on UA17 (10:25 → EWR 13:45, then UA1590 to DFW).</p>
+    <p>Morning train or flight from Edinburgh to London (vote below). First-timer highlights plus Harry Potter Studio Tour. Depart LHR Thursday 22 July on UA17 (10:25 → EWR 13:45, then UA1590 to DFW).</p>
     <ul>
       <li>Tower of London (Crown Jewels, Yeoman Warder tour) — timed tickets.</li>
       <li>Westminster Abbey.</li>
       <li>Buckingham Palace exterior / Changing of the Guard (check schedule).</li>
       <li>Harry Potter Studio Tour (Warner Bros. Leavesden) — book timed entry well ahead.</li>
-      <li>Optional: London Eye, Thames cruise, Covent Garden/Soho evening, or full day to Stonehenge & Bath.</li>
+      <li>Optional: London Eye, Thames cruise, or Covent Garden/Soho evening.</li>
     </ul>
+    <h3>Monday 19 July — Edinburgh to London</h3>
+    <p style="font-size:0.95rem; color:#666;">Choose train or flight. Click each option for operator and fare details. Shared comments are available on both choices.</p>
+    <div class="poll" data-poll="edi-to-london">
+      <div class="poll-option" data-option="Train — Edinburgh Waverley → London King’s Cross / Euston">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-edi-london-train')">Train — Edinburgh Waverley → London King’s Cross / Euston</a></strong> — ~4.5–5 hours city centre to city centre
+          <div class="poll-preview">No airport transfers or security queues; scenic East Coast ride. LNER, Lumo, and Avanti West Coast options in the details.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('edi-to-london','Train — Edinburgh Waverley → London King’s Cross / Euston',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-edi-london-flight')">Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)</a></strong> — ~4–4.5 hours door-to-door via Heathrow
+          <div class="poll-preview">Live Monday 19 July 2027 nonstop fares from about $53. Heathrow has the best connection into central London.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('edi-to-london','Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+    <p class="price-note">Timing and USD price comparison for Monday, 19 July 2027. July 2027 rail tickets typically open ~12–26 weeks ahead. Train fares below are typical advance/walk-up prices converted to USD at $1.28 per pound. Flight fares are live 1-adult economy prices; bag fees are extra on Basic and low-cost fares.</p>
+    <div class="travel-table-wrap">
+      <table class="travel-table fare-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Door-to-door</th>
+            <th>Typical timing</th>
+            <th>Typical USD fare</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Train<br><span style="font-weight:400;color:var(--muted);">Waverley → King’s Cross / Euston</span></td>
+            <td>~4.5–5 hours city centre to city centre</td>
+            <td>LNER ~4h 11m · Lumo ~4h 10m–4h 20m · Avanti direct ~5h 38m–6h 06m</td>
+            <td>Lumo advance ~$32–$45 · LNER advance ~$44–$77 · Avanti from ~$41</td>
+            <td>No airport transfers or security queues. Book 8+ weeks ahead for the lowest Advance fares.</td>
+          </tr>
+          <tr>
+            <td>Flight<br><span style="font-weight:400;color:var(--muted);">EDI → LHR / LGW / LTN / STN</span></td>
+            <td>~4–4.5 hours via Heathrow; longer from Stansted or Luton</td>
+            <td>1h 10m–1h 40m in the air, plus ~45–60 min to EDI, ~90 min security/boarding, and ~30–60 min into central London</td>
+            <td>From $53 (easyJet Luton) · BA Heathrow from $87.20 · easyJet Gatwick from $85</td>
+            <td>Heathrow has the best airport connection into central London (Heathrow Express / Elizabeth Line / Piccadilly Line).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="travel-note">Open the train or flight option above for the full operator and timetable breakdown. Scroll sideways on a small screen to see every column.</p>
     <h3>Preferred London area</h3>
     <div class="poll" data-poll="london-area">
       <div class="poll-option" data-option="Central / Westminster">
@@ -1745,6 +1858,119 @@ footer a { color: var(--gold); text-decoration: none; }
     </article>
 
     <p>Search hotels: <a href="https://www.google.com/travel/hotels/Paddington%20London" target="_blank">Google Hotels – Paddington</a></p>
+  </div>
+</div>
+
+<div class="modal" id="modal-edi-london-train">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-edi-london-train')">&times;</button>
+    <h3>Train — Edinburgh Waverley → London King’s Cross / Euston</h3>
+    <div class="rec"><strong>Door-to-door:</strong> ~4.5–5 hours city centre to city centre, with no airport transfers or security queues and a scenic East Coast ride.<br><br><strong>Booking window:</strong> July 2027 rail tickets typically open ~12–26 weeks ahead. Prices below are typical advance/walk-up fares converted to USD at $1.28 per pound.</div>
+    <h4 class="stay-tier">Operators, timing &amp; typical USD fares</h4>
+    <div class="travel-table-wrap">
+      <table class="travel-table fare-table">
+        <thead>
+          <tr>
+            <th>Operator</th>
+            <th>Route &amp; timing</th>
+            <th>Typical USD fares</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>LNER</td>
+            <td>Waverley → King’s Cross · ~4h 11m average · 29 direct trains/weekday (~every 30 min around midday)</td>
+            <td>Advance ~$44–$77 (booked 8+ weeks ahead) · semi-flexible “70min Flex” ~$120 · Anytime walk-up ~$262 · First Class Advance from ~$129 (Anytime ~$431)</td>
+          </tr>
+          <tr>
+            <td>Lumo</td>
+            <td>Waverley → King’s Cross · ~4h 10m–4h 20m · up to 5 direct all-electric trains/day · Standard class only</td>
+            <td>Advance ~$32–$45 (booked 8+ weeks ahead) · Anytime Day Single ~$119</td>
+          </tr>
+          <tr>
+            <td>Avanti West Coast</td>
+            <td>Waverley → Euston · ~5h 38m–6h 06m direct (~3/day), or ~4h 30m–5h with 1 change</td>
+            <td>From ~$41 advance</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>LNER replaced Off-Peak singles with 70min Flex and Anytime. Lumo is the budget-friendly Standard-class option.</p>
+    <p>Book: <a href="https://www.lner.co.uk/routes/edinburgh-to-london-kings-cross-trains/" target="_blank" rel="noopener">LNER Edinburgh to London King’s Cross</a> · <a href="https://www.lumo.co.uk/" target="_blank" rel="noopener">Lumo</a> · <a href="https://www.avantiwestcoast.co.uk/" target="_blank" rel="noopener">Avanti West Coast</a></p>
+  </div>
+</div>
+<div class="modal" id="modal-edi-london-flight">
+  <div class="modal-content modal-wide">
+    <button class="close-btn" onclick="closeModal('modal-edi-london-flight')">&times;</button>
+    <h3>Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)</h3>
+    <div class="rec"><strong>Door-to-door:</strong> ~4–4.5 hours for Heathrow (1h 20m–1h 35m flight + ~45–60 min to EDI + ~90 min security/boarding + ~30–60 min into central London). Allow longer from Stansted or Luton.<br><br><strong>Fares:</strong> Live Monday, 19 July 2027 nonstop fares for 1 adult, economy, in USD. Bag fees are extra on Basic and low-cost fares.</div>
+    <h4 class="stay-tier">British Airways → Heathrow (LHR)</h4>
+    <p>1h 20m–1h 35m · Economy Basic. Best airport connection into central London (Heathrow Express / Elizabeth Line / Piccadilly Line).</p>
+    <div class="travel-table-wrap">
+      <table class="travel-table fare-table">
+        <thead>
+          <tr><th>Depart → Arrive</th><th>Fare (USD)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>06:20 → 07:55</td><td class="fare">$92.20</td></tr>
+          <tr><td>07:00 → 08:35</td><td class="fare">$175.20</td></tr>
+          <tr><td>09:00 → 10:35</td><td class="fare">$202.20</td></tr>
+          <tr><td>10:05 → 11:40</td><td class="fare">$315.20</td></tr>
+          <tr><td>11:25 → 13:00</td><td class="fare">$309.20</td></tr>
+          <tr><td>13:20 → 14:55</td><td class="fare">$240.20</td></tr>
+          <tr><td>15:10 → 16:45</td><td class="fare">$160.20</td></tr>
+          <tr><td>18:50 → 20:10</td><td class="fare">$92.20</td></tr>
+          <tr><td>19:35 → 20:55</td><td class="fare">$87.20</td></tr>
+          <tr><td>20:30 → 21:50</td><td class="fare">$87.20</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 class="stay-tier">easyJet → Gatwick (LGW)</h4>
+    <p>1h 30m–1h 40m.</p>
+    <div class="travel-table-wrap">
+      <table class="travel-table fare-table">
+        <thead>
+          <tr><th>Depart → Arrive</th><th>Fare (USD)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>06:00 → 07:30</td><td class="fare">$85</td></tr>
+          <tr><td>08:15 → 09:45</td><td class="fare">$100</td></tr>
+          <tr><td>11:55 → 13:35</td><td class="fare">$97</td></tr>
+          <tr><td>21:10 → 22:40</td><td class="fare">$123</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 class="stay-tier">easyJet → Luton (LTN)</h4>
+    <p>1h 10m–1h 20m.</p>
+    <div class="travel-table-wrap">
+      <table class="travel-table fare-table">
+        <thead>
+          <tr><th>Depart → Arrive</th><th>Fare (USD)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>07:00 → 08:10</td><td class="fare">$56</td></tr>
+          <tr><td>13:40 → 15:00</td><td class="fare">$92</td></tr>
+          <tr><td>21:05 → 22:20</td><td class="fare">$53</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4 class="stay-tier">Ryanair UK / easyJet → Stansted (STN)</h4>
+    <p>1h 25m.</p>
+    <div class="travel-table-wrap">
+      <table class="travel-table fare-table">
+        <thead>
+          <tr><th>Flight</th><th>Depart → Arrive</th><th>Fare (USD)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Ryanair</td><td>06:55 → 08:20</td><td class="fare">$75</td></tr>
+          <tr><td>Ryanair</td><td>10:50 → 12:15</td><td class="fare">$101</td></tr>
+          <tr><td>Ryanair</td><td>17:35 → 19:00</td><td class="fare">$79</td></tr>
+          <tr><td>easyJet</td><td>07:05 → 08:30</td><td class="fare">$77</td></tr>
+          <tr><td>easyJet</td><td>13:30 → 14:55</td><td class="fare">$132</td></tr>
+          <tr><td>easyJet</td><td>19:35 → 21:00</td><td class="fare">$56</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </div>
 
