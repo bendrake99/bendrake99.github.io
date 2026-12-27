@@ -26,7 +26,7 @@ body {
 }
 header {
   text-align: center;
-  padding: 3.5rem 1.5rem 2rem;
+  padding: 2.1rem 1.2rem 1.15rem;
   color: white;
   position: relative;
   background: linear-gradient(180deg, rgba(10,22,40,0.9), rgba(10,22,40,0.7)), url('https://images.squarespace-cdn.com/content/v1/5675d7b05a5668f86eba496c/c14db7f8-819a-46d1-9390-69d3fee17d49/IMG_9857+resize.JPG') center/cover;
@@ -501,9 +501,9 @@ footer a { color: var(--gold); text-decoration: none; }
 }
 .purpose {
   max-width: 34rem;
-  margin: 0.85rem auto 0;
-  font-size: 1.08rem;
-  line-height: 1.5;
+  margin: 0.55rem auto 0;
+  font-size: 1.02rem;
+  line-height: 1.45;
   opacity: 0.95;
 }
 .lede {
@@ -553,11 +553,15 @@ footer a { color: var(--gold); text-decoration: none; }
 .decision-groups a {
   display: inline-block;
   color: var(--navy);
-  margin: 0.15rem 0.7rem 0.15rem 0;
+  margin: 0.2rem 0.45rem 0.2rem 0;
+  padding: 0.28rem 0.65rem;
   text-decoration: none;
-  border-bottom: 1px solid rgba(201,162,39,0.55);
+  border: 1px solid rgba(201,162,39,0.55);
+  border-radius: 2px;
+  background: #fff;
 }
-.decision-groups a:hover { color: var(--gold); }
+.decision-groups a:hover { background: var(--navy); color: var(--gold-soft); }
+.stay-jumps { margin-top: 0.85rem; }
 details.more {
   margin: 0.9rem 0 0.2rem;
   background: #fffdf8;
@@ -589,8 +593,16 @@ details.more[open] { padding-bottom: 0.8rem; }
 
 <div class="container">
   <section class="section" id="start">
-    <h2>What this page is for</h2>
-    <p class="lede">This is the shared plan for the trip. Vote for what you like. You can pick more than one option, change a vote, or leave a short comment.</p>
+    <h2>Please weigh in</h2>
+    <p class="lede">If you only have a minute, start with where we stay. You can pick more than one option, change a vote, or leave a short comment.</p>
+    <div class="decision-groups stay-jumps">
+      <div>
+        <strong>Where we stay</strong>
+        <a href="#paris-hotel">Paris hotel</a>
+        <a href="#normandy-base">Normandy base</a>
+        <a href="#london-area">London area</a>
+      </div>
+    </div>
     <div class="booked-grid">
       <div>
         <strong>Flights booked</strong>
@@ -605,25 +617,7 @@ details.more[open] { padding-bottom: 0.8rem; }
         <span>One in France, one in Scotland</span>
       </div>
     </div>
-    <details class="more">
-      <summary>Reservation details</summary>
-      <div class="summary-box">
-        <strong>United flights</strong><br>
-        <strong>Outbound 11 July:</strong> UA358 DFW 12:10 → IAD 15:55 · UA915 IAD 18:05 → CDG 07:45 (12 July)<br>
-        <strong>Return 22 July:</strong> UA17 LHR 10:25 → EWR 13:45 · UA1590 EWR 15:15 → DFW 18:30<br>
-        Manage reservations at <a href="https://www.united.com/en/us/manageres/mytrips" target="_blank">united.com/mytrips</a>.
-      </div>
-      <p><strong>Scotland weekend stay:</strong> Airbnb in Perth, about 55 minutes from Edinburgh Airport. Check-in Friday 16 July, leave Monday morning 19 July. <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank">Reserved stay</a>.</p>
-    </details>
-    <h3>Please weigh in</h3>
-    <p class="lede">If you only have a minute, start with where we stay.</p>
     <div class="decision-groups">
-      <div>
-        <strong>Where we stay</strong>
-        <a href="#paris-hotel">Paris hotel</a>
-        <a href="#normandy-base">Normandy base</a>
-        <a href="#london-area">London area</a>
-      </div>
       <div>
         <strong>How we travel</strong>
         <a href="#paris-to-edi">Paris to Edinburgh</a>
@@ -639,6 +633,16 @@ details.more[open] { padding-bottom: 0.8rem; }
         <a href="#london-dinner-mon">London dinners</a>
       </div>
     </div>
+    <details class="more">
+      <summary>Reservation details</summary>
+      <div class="summary-box">
+        <strong>United flights</strong><br>
+        <strong>Outbound 11 July:</strong> UA358 DFW 12:10 → IAD 15:55 · UA915 IAD 18:05 → CDG 07:45 (12 July)<br>
+        <strong>Return 22 July:</strong> UA17 LHR 10:25 → EWR 13:45 · UA1590 EWR 15:15 → DFW 18:30<br>
+        Manage reservations at <a href="https://www.united.com/en/us/manageres/mytrips" target="_blank">united.com/mytrips</a>.
+      </div>
+      <p><strong>Scotland weekend stay:</strong> Airbnb in Perth, about 55 minutes from Edinburgh Airport. Check-in Friday 16 July, leave Monday morning 19 July. <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank">Reserved stay</a>.</p>
+    </details>
   </section>
 
   <section class="section" id="paris">
