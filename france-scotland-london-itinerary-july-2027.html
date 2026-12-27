@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>France → Scotland → London · July 12–22, 2027</title>
+<title>Our Europe trip · July 12–22, 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -492,36 +492,165 @@ footer a { color: var(--gold); text-decoration: none; }
   .travel-table { font-size: 0.76rem; }
   .travel-table th, .travel-table td { padding: 0.5rem 0.55rem; }
 }
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--gold-soft);
+  margin-bottom: 0.55rem;
+}
+.purpose {
+  max-width: 34rem;
+  margin: 0.85rem auto 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+.lede {
+  font-size: 1.02rem;
+  margin-bottom: 0.8rem;
+}
+.booked-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin: 1rem 0 0.4rem;
+}
+.booked-grid div {
+  background: #fffdf8;
+  border: 1px solid rgba(201,162,39,0.28);
+  border-radius: 4px;
+  padding: 0.8rem 0.85rem;
+}
+.booked-grid strong {
+  display: block;
+  color: var(--navy);
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+.booked-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.decision-groups {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+}
+.decision-groups div {
+  background: #fffdf8;
+  border-left: 3px solid var(--gold);
+  padding: 0.75rem 0.9rem;
+}
+.decision-groups strong {
+  display: block;
+  color: var(--navy);
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+.decision-groups a {
+  display: inline-block;
+  color: var(--navy);
+  margin: 0.15rem 0.7rem 0.15rem 0;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201,162,39,0.55);
+}
+.decision-groups a:hover { color: var(--gold); }
+details.more {
+  margin: 0.9rem 0 0.2rem;
+  background: #fffdf8;
+  border: 1px solid rgba(201,162,39,0.22);
+  border-radius: 4px;
+  padding: 0.15rem 0.9rem 0.2rem;
+}
+details.more summary {
+  cursor: pointer;
+  color: var(--navy);
+  font-weight: 500;
+  padding: 0.65rem 0;
+}
+details.more[open] { padding-bottom: 0.8rem; }
+.section h2 + .lede { margin-top: -0.15rem; }
+@media (max-width: 700px) {
+  .booked-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>France → Scotland → London</h1>
-  <p>Paris · Normandy · The 155th Open at St Andrews · London</p>
-  <p style="font-size:1.05rem; opacity:0.9;">July 12–22, 2027</p>
+  <p class="eyebrow">July 12–22, 2027</p>
+  <h1>Our Europe trip</h1>
+  <p>Paris · Normandy · St Andrews · London</p>
+  <p class="purpose">A few things are already booked. Please vote on what’s still open. Tap a name if you want more detail.</p>
   <div class="gold-line"></div>
 </header>
 
 <div class="container">
-  <section class="section">
-    <h2>Trip Overview</h2>
-    <p>A balanced 11-day itinerary: arrive Paris CDG morning Monday 12 July (United flight from DFW the previous day). Book the Paris hotel for the night of 11 July so the room is ready for immediate early check-in on arrival. Then explore Paris, drive a rental car through Normandy, fly to Edinburgh for The Open weekend at St Andrews, then finish in London before departing LHR Thursday 22 July.</p>
-    <div class="summary-box">
-      <strong>United flights</strong><br>
-      <strong>Outbound 11 July:</strong> UA358 DFW 12:10 → IAD 15:55 · UA915 IAD 18:05 → CDG 07:45 (12 July)<br>
-      <strong>Return 22 July:</strong> UA17 LHR 10:25 → EWR 13:45 · UA1590 EWR 15:15 → DFW 18:30<br>
-      Manage reservations at <a href="https://www.united.com/en/us/manageres/mytrips" target="_blank">united.com/mytrips</a>.
+  <section class="section" id="start">
+    <h2>What this page is for</h2>
+    <p class="lede">This is the shared plan for the trip. Vote for what you like. You can pick more than one option, change a vote, or leave a short comment.</p>
+    <div class="booked-grid">
+      <div>
+        <strong>Flights booked</strong>
+        <span>Dallas to Paris, then London home on July 22</span>
+      </div>
+      <div>
+        <strong>Scotland stay booked</strong>
+        <span>Airbnb in Perth, July 16–19</span>
+      </div>
+      <div>
+        <strong>Cars booked</strong>
+        <span>One in France, one in Scotland</span>
+      </div>
     </div>
-    <p><strong>Scotland weekend stay:</strong> Airbnb in Perth (~55 min drive from EDI) — check-in around Friday 16 July, depart Monday morning 19 July. <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank">Your reserved stay</a>.</p>
+    <details class="more">
+      <summary>Reservation details</summary>
+      <div class="summary-box">
+        <strong>United flights</strong><br>
+        <strong>Outbound 11 July:</strong> UA358 DFW 12:10 → IAD 15:55 · UA915 IAD 18:05 → CDG 07:45 (12 July)<br>
+        <strong>Return 22 July:</strong> UA17 LHR 10:25 → EWR 13:45 · UA1590 EWR 15:15 → DFW 18:30<br>
+        Manage reservations at <a href="https://www.united.com/en/us/manageres/mytrips" target="_blank">united.com/mytrips</a>.
+      </div>
+      <p><strong>Scotland weekend stay:</strong> Airbnb in Perth, about 55 minutes from Edinburgh Airport. Check-in Friday 16 July, leave Monday morning 19 July. <a href="https://www.airbnb.com/rooms/1418878594262188488" target="_blank">Reserved stay</a>.</p>
+    </details>
+    <h3>Please weigh in</h3>
+    <p class="lede">If you only have a minute, start with where we stay.</p>
+    <div class="decision-groups">
+      <div>
+        <strong>Where we stay</strong>
+        <a href="#paris-hotel">Paris hotel</a>
+        <a href="#normandy-base">Normandy base</a>
+        <a href="#london-area">London area</a>
+      </div>
+      <div>
+        <strong>How we travel</strong>
+        <a href="#paris-to-edi">Paris to Edinburgh</a>
+        <a href="#edi-to-london">Edinburgh to London</a>
+      </div>
+      <div>
+        <strong>Meals and one Paris evening</strong>
+        <a href="#eiffel-tower">Eiffel Tower</a>
+        <a href="#paris-dining">Paris dinner</a>
+        <a href="#scotland-dining">Scotland arrival dinner</a>
+        <a href="#standrews-lunch">St Andrews lunch</a>
+        <a href="#standrews-dinner">St Andrews dinner</a>
+        <a href="#london-dinner-mon">London dinners</a>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="paris">
-    <h2>Paris hotel (book night of 11 July for early check-in)</h2>
-    <div class="summary-box">
-      <strong>Early check-in plan:</strong> Book your chosen Paris hotel starting the night of <strong>11 July</strong>. This guarantees the room is ready when you arrive mid-morning on 12 July after the red-eye, so you can check in immediately, shower, and leave luggage.<br><br>
-      <strong>Important reminder:</strong> After booking, email the hotel (and keep a copy) explaining that you are arriving the morning of 12 July after an overnight flight and that the 11 July night is only to secure early access. Confirm they will not treat the reservation as a no-show. Get written confirmation.
-    </div>
-    <h3>Paris hotel preference</h3>
+    <h2 id="paris-hotel">Paris hotel</h2>
+    <p class="lede">We land Monday morning. Which hotel do you prefer?</p>
+    <details class="more">
+      <summary>Why we book the night of July 11</summary>
+      <div class="summary-box">
+        <strong>Early check-in plan:</strong> Book the Paris hotel starting the night of <strong>11 July</strong>. The room is then ready when we arrive mid-morning on 12 July after the overnight flight.<br><br>
+        <strong>After booking:</strong> Email the hotel and keep a copy. Say we arrive the morning of 12 July after an overnight flight, and that the 11 July night is only to secure early access. Ask them to confirm they will not treat it as a no-show.
+      </div>
+    </details>
     <div class="poll" data-poll="paris-hotel">
       <div class="poll-option" data-option="Pullman Paris Tour Eiffel">
         <div>
@@ -555,15 +684,17 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
     </div>
 
-    <h2>Monday, 12 July 2027 — Paris</h2>
-    <p><strong>Arrive Paris CDG ~07:45</strong> (UA915 from IAD). Transfer to your Paris hotel for immediate early check-in (room booked from 11 July).</p>
-    <ul>
-      <li>Morning: Check in, shower, drop luggage, and rest if needed.</li>
-      <li>Afternoon: Musée du Louvre — book timed entry. Focus on highlights (Mona Lisa, Winged Victory, Venus de Milo).</li>
-      <li>Evening: Eiffel Tower (book timed ascent if desired) and dinner with views.</li>
-    </ul>
-    <h3>Eiffel Tower ascent</h3>
-    <p style="font-size:0.95rem; color:#666;">Should we try to book a time to go up in the Eiffel Tower?</p>
+    <details class="more">
+      <summary>Monday in Paris, July 12</summary>
+      <p><strong>Arrive Paris CDG ~07:45</strong> (UA915 from IAD). Transfer to the hotel for early check-in.</p>
+      <ul>
+        <li>Morning: Check in, shower, drop luggage, and rest if needed.</li>
+        <li>Afternoon: Musée du Louvre — book timed entry. Focus on highlights (Mona Lisa, Winged Victory, Venus de Milo).</li>
+        <li>Evening: Eiffel Tower and dinner with views.</li>
+      </ul>
+    </details>
+    <h3 id="eiffel-tower">Eiffel Tower</h3>
+    <p class="lede">Should we book a time to go up?</p>
     <div class="poll" data-poll="eiffel-tower">
       <div class="poll-option" data-option="Yes, book a time">
         <div>
@@ -578,7 +709,8 @@ footer a { color: var(--gold); text-decoration: none; }
         <div><button class="vote-btn" onclick="vote('eiffel-tower','No, skip the ascent',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
-    <h3>Dinner options (vote for one or more)</h3>
+    <h3 id="paris-dining">Paris dinner</h3>
+    <p class="lede">Pick any places that sound good. Tap a name for details.</p>
     <div class="poll" data-poll="paris-dining">
       <div class="poll-option" data-option="Le Jules Verne">
         <div>
@@ -639,25 +771,27 @@ footer a { color: var(--gold); text-decoration: none; }
   </section>
 
   <section class="section" id="normandy">
-    <h2>Tuesday–Thursday, 13–15 July — Normandy</h2>
-    <p>Pick up the reserved National Car Rental automatic SUV on Tuesday 13 July and drive west. Base in Bayeux or Caen area for D-Day beaches, American Cemetery, Bayeux Tapestry, and Mont-Saint-Michel.</p>
-    <ul>
-      <li>Non-rushed days: one major site or beach area per day, time for countryside and local food.</li>
-      <li>Return the car Friday 16 July at Paris Charles de Gaulle Airport (CDG) before the flight to Edinburgh.</li>
-    </ul>
-    <h3>Reserved rental car</h3>
-    <article class="rental-card">
-      <div class="rental-card-head">
-        <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
-        <div class="rental-vehicle">Premium SUV Automatic (Volvo XC60 or similar)</div>
-      </div>
-      <div class="rental-times">
-        <div class="rental-leg"><strong>Pickup:</strong> Tue Jul 13, 10:00 AM · Paris D17 – Ternes (38 Av. des Ternes)</div>
-        <span class="rental-sep" aria-hidden="true">|</span>
-        <div class="rental-leg"><strong>Drop-off:</strong> Fri Jul 16, 12:00 PM · Paris CDG Airport</div>
-      </div>
-    </article>
-    <h3>Preferred base</h3>
+    <h2 id="normandy-base">Normandy base</h2>
+    <p class="lede">July 13–15. We drive west in the reserved car. Where should we stay?</p>
+    <details class="more">
+      <summary>Normandy days and the reserved car</summary>
+      <p>Pick up the National automatic SUV on Tuesday 13 July and drive west. Base near Bayeux or Caen for the D-Day beaches, American Cemetery, Bayeux Tapestry, and Mont-Saint-Michel.</p>
+      <ul>
+        <li>One major site or beach area per day, with time for the countryside and local food.</li>
+        <li>Return the car Friday 16 July at Paris CDG before the flight to Edinburgh.</li>
+      </ul>
+      <article class="rental-card">
+        <div class="rental-card-head">
+          <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
+          <div class="rental-vehicle">Premium SUV Automatic (Volvo XC60 or similar)</div>
+        </div>
+        <div class="rental-times">
+          <div class="rental-leg"><strong>Pickup:</strong> Tue Jul 13, 10:00 AM · Paris D17 – Ternes (38 Av. des Ternes)</div>
+          <span class="rental-sep" aria-hidden="true">|</span>
+          <div class="rental-leg"><strong>Drop-off:</strong> Fri Jul 16, 12:00 PM · Paris CDG Airport</div>
+        </div>
+      </article>
+    </details>
     <div class="poll" data-poll="normandy-base">
       <div class="poll-option" data-option="Bayeux">
         <div>
@@ -687,72 +821,73 @@ footer a { color: var(--gold); text-decoration: none; }
   </section>
 
   <section class="section" id="scotland">
-    <h2>Friday–Sunday, 16–18 July — Edinburgh & The Open</h2>
-    <p>Morning flight from Paris area (or after returning the car) to Edinburgh. Pick up the reserved National Car Rental 7-seater SUV at Edinburgh Airport (EDI) and drive to the Airbnb in Perth (~55 min drive from EDI) for the weekend of The 155th Open (championship rounds through the 18th).</p>
-    <h3>Reserved rental car</h3>
-    <article class="rental-card">
-      <div class="rental-card-head">
-        <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
-        <div class="rental-vehicle">7-Seater SUV Manual (Peugeot 5008 or similar)</div>
+    <h2 id="paris-to-edi">Paris to Edinburgh</h2>
+    <p class="lede">Friday, July 16. Which flight times work for you?</p>
+    <details class="more">
+      <summary>Scotland weekend and the reserved car</summary>
+      <p>After returning the France car, fly to Edinburgh. Pick up the reserved 7-seater at Edinburgh Airport and drive to the Airbnb in Perth, about 55 minutes away. The 155th Open is at St Andrews through July 18.</p>
+      <article class="rental-card">
+        <div class="rental-card-head">
+          <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
+          <div class="rental-vehicle">7-Seater SUV Manual (Peugeot 5008 or similar)</div>
+        </div>
+        <div class="rental-times">
+          <div class="rental-leg"><strong>Pickup:</strong> Fri Jul 16, 12:00 PM · Edinburgh Airport (EDI)</div>
+          <span class="rental-sep" aria-hidden="true">|</span>
+          <div class="rental-leg"><strong>Drop-off:</strong> Mon Jul 19, 12:00 PM · Edinburgh Airport (EDI)</div>
+        </div>
+      </article>
+      <p class="price-note">Fares below are estimated per adult, including 1 checked bag, in USD. Bag fees are estimates. Rates can change.</p>
+      <div class="summary-box">
+        <strong>The 155th Open</strong> at the Old Course, St Andrews (11–18 July 2027). The weekend stay covers the later rounds.
       </div>
-      <div class="rental-times">
-        <div class="rental-leg"><strong>Pickup:</strong> Fri Jul 16, 12:00 PM · Edinburgh Airport (EDI)</div>
-        <span class="rental-sep" aria-hidden="true">|</span>
-        <div class="rental-leg"><strong>Drop-off:</strong> Mon Jul 19, 12:00 PM · Edinburgh Airport (EDI)</div>
-      </div>
-    </article>
-    <h3>Paris → Edinburgh Nonstop Flight Options (Fri, July 16, 2027)</h3>
-    <p style="font-size:0.95rem; color:#666;">Choose one or more Friday nonstop flights. Shared comments are available on every option.</p>
-    <p class="price-note">Live Friday, 16 July 2027 nonstop fares estimated per adult including 1 checked bag, economy, in USD. Checked-bag fees are estimated because easyJet, Ryanair, and Air France price bags dynamically at booking. Rates can change.</p>
+    </details>
     <div class="poll" data-poll="paris-to-edi">
       <div class="poll-option" data-option="easyJet CDG → EDI 10:35">
         <div>
           <strong>easyJet CDG → EDI 10:35</strong> — ~$145 · 10:35 → 11:20 · 1h 45m
-          <div class="poll-preview">Best value + convenient morning timing from CDG. Standard fare + 23kg hold bag (est.). Includes 1 small under-seat bag (large cabin bag extra). Advance seat selection costs extra (otherwise random seat at check-in). Non-refundable.</div>
+          <div class="poll-preview">Morning flight from CDG. Price includes a checked bag estimate.</div>
         </div>
         <div><button class="vote-btn" onclick="vote('paris-to-edi','easyJet CDG → EDI 10:35',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="easyJet CDG → EDI 21:55">
         <div>
           <strong>easyJet CDG → EDI 21:55</strong> — ~$177 · 21:55 → 22:45 · 1h 50m
-          <div class="poll-preview">Late evening option. Standard fare + 23kg hold bag (est.). Includes 1 small under-seat bag (large cabin bag extra). Advance seat selection costs extra (otherwise random seat at check-in). Non-refundable.</div>
+          <div class="poll-preview">Late evening flight from CDG. Price includes a checked bag estimate.</div>
         </div>
         <div><button class="vote-btn" onclick="vote('paris-to-edi','easyJet CDG → EDI 21:55',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Ryanair BVA → EDI 16:10">
         <div>
           <strong>Ryanair BVA → EDI 16:10</strong> — ~$147 · 16:10 → 16:50 · 1h 40m
-          <div class="poll-preview">Beauvais airport is ~1h 15m by coach north of central Paris. Basic fare + 20kg checked bag (est.). Includes 1 small under-seat bag (overhead cabin bag extra). Advance seat selection costs extra (otherwise random seat at check-in); Ryanair Plus includes 20kg bag + standard seat.</div>
+          <div class="poll-preview">Leaves from Beauvais, about 1 hour 15 minutes north of Paris.</div>
         </div>
         <div><button class="vote-btn" onclick="vote('paris-to-edi','Ryanair BVA → EDI 16:10',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Air France CDG → EDI 09:40 Basic">
         <div>
           <strong>Air France CDG → EDI 09:40 Basic</strong> — ~$514 · 09:40 → 10:35 · 1h 55m
-          <div class="poll-preview">Economy Basic + 23kg checked bag (est.; Standard tier includes 1x23kg bag + full cabin bag). Basic includes only a small under-seat bag. Advance seat selection costs extra; free seat changes at check-in (30h before) if available.</div>
+          <div class="poll-preview">Morning Air France from CDG. Basic fare; bag rules are in the fare note above.</div>
         </div>
         <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 09:40 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Air France CDG → EDI 16:25 Basic">
         <div>
           <strong>Air France CDG → EDI 16:25 Basic</strong> — ~$535 · 16:25 → 17:15 · 1h 50m
-          <div class="poll-preview">Economy Basic + 23kg checked bag (est.; Standard tier includes 1x23kg bag + full cabin bag). Basic includes only a small under-seat bag. Advance seat selection costs extra; free seat changes at check-in (30h before) if available.</div>
+          <div class="poll-preview">Afternoon Air France from CDG. Basic fare; bag rules are in the fare note above.</div>
         </div>
         <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 16:25 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Air France CDG → EDI 20:00 Basic">
         <div>
           <strong>Air France CDG → EDI 20:00 Basic</strong> — ~$444 · 20:00 → 20:50 · 1h 50m
-          <div class="poll-preview">Economy Basic + 23kg checked bag (est.; Standard tier includes 1x23kg bag + full cabin bag). Basic includes only a small under-seat bag. Advance seat selection costs extra; free seat changes at check-in (30h before) if available.</div>
+          <div class="poll-preview">Evening Air France from CDG. Basic fare; bag rules are in the fare note above.</div>
         </div>
         <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 20:00 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
-    <p class="travel-note">CDG is Paris Charles de Gaulle; BVA is Paris Beauvais; EDI is Edinburgh.</p>
-    <div class="summary-box">
-      <strong>The 155th Open</strong> at the Old Course, St Andrews (11–18 July 2027). Your weekend stay covers the later rounds.
-    </div>
-    <h3>Arrival evening dining preference</h3>
+    <h3 id="scotland-dining">Scotland arrival dinner</h3>
+    <p class="lede">Friday night. Pick any places that sound good.</p>
     <div class="poll" data-poll="scotland-dining">
       <div class="poll-option" data-option="The Witchery">
         <div>
@@ -805,8 +940,8 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
     </div>
 
-    <h3>St Andrews Saturday & Sunday lunch</h3>
-    <p style="font-size:0.95rem; color:#666;">Championship days — book well ahead. Places near the Old Course fill quickly during The Open.</p>
+    <h3 id="standrews-lunch">St Andrews lunch</h3>
+    <p class="lede">Saturday and Sunday. Places near the Old Course fill up during The Open.</p>
     <div class="poll" data-poll="standrews-lunch">
       <div class="poll-option" data-option="Clarets">
         <div>
@@ -835,8 +970,8 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
     </div>
 
-    <h3>St Andrews Saturday & Sunday dinner</h3>
-    <p style="font-size:0.95rem; color:#666;">Reserve early for Open weekend — many restaurants take deposits or sell out weeks ahead.</p>
+    <h3 id="standrews-dinner">St Andrews dinner</h3>
+    <p class="lede">Open weekend dinners book up early.</p>
     <div class="poll" data-poll="standrews-dinner">
       <div class="poll-option" data-option="Road Hole Restaurant">
         <div>
@@ -867,17 +1002,19 @@ footer a { color: var(--gold); text-decoration: none; }
   </section>
 
   <section class="section" id="london">
-    <h2>Monday–Thursday, 19–22 July — London</h2>
-    <p>Morning train or flight from Edinburgh to London (vote below). First-timer highlights plus Harry Potter Studio Tour. Depart LHR Thursday 22 July on UA17 (10:25 → EWR 13:45, then UA1590 to DFW).</p>
-    <ul>
-      <li>Tower of London (Crown Jewels, Yeoman Warder tour) — timed tickets.</li>
-      <li>Westminster Abbey.</li>
-      <li>Buckingham Palace exterior / Changing of the Guard (check schedule).</li>
-      <li>Harry Potter Studio Tour (Warner Bros. Leavesden) — book timed entry well ahead.</li>
-      <li>Optional: London Eye, Thames cruise, or Covent Garden/Soho evening.</li>
-    </ul>
-    <h3>Monday 19 July — Edinburgh to London</h3>
-    <p style="font-size:0.95rem; color:#666;">Choose train or flight. Click each option for operator and fare details. Shared comments are available on both choices.</p>
+    <h2 id="edi-to-london">Edinburgh to London</h2>
+    <p class="lede">Monday, July 19. Train or flight?</p>
+    <details class="more">
+      <summary>London days, July 19–22</summary>
+      <p>After London, we fly home Thursday 22 July from Heathrow on UA17.</p>
+      <ul>
+        <li>Tower of London (Crown Jewels, Yeoman Warder tour) — timed tickets.</li>
+        <li>Westminster Abbey.</li>
+        <li>Buckingham Palace exterior / Changing of the Guard (check schedule).</li>
+        <li>Harry Potter Studio Tour — book timed entry well ahead.</li>
+        <li>Optional: London Eye, Thames cruise, or Covent Garden/Soho evening.</li>
+      </ul>
+    </details>
     <div class="poll" data-poll="edi-to-london">
       <div class="poll-option" data-option="Train — Edinburgh Waverley → London King’s Cross / Euston">
         <div>
@@ -894,6 +1031,8 @@ footer a { color: var(--gold); text-decoration: none; }
         <div><button class="vote-btn" onclick="vote('edi-to-london','Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
+    <details class="more">
+      <summary>Train and flight timing and prices</summary>
     <p class="price-note">Timing and USD price comparison for Monday, 19 July 2027. July 2027 rail tickets typically open ~12–26 weeks ahead. Train fares below are typical advance/walk-up prices converted to USD at $1.28 per pound. Flight fares are estimated per adult including 1 checked bag.</p>
     <div class="travel-table-wrap">
       <table class="travel-table fare-table">
@@ -925,7 +1064,9 @@ footer a { color: var(--gold); text-decoration: none; }
       </table>
     </div>
     <p class="travel-note">Open the train or flight option above for the full operator and timetable breakdown. Scroll sideways on a small screen to see every column.</p>
-    <h3>Preferred London area</h3>
+    </details>
+    <h3 id="london-area">London area</h3>
+    <p class="lede">Where should we stay? Tap Compare if you want hotel prices.</p>
     <div class="poll" data-poll="london-area">
       <div class="poll-option" data-option="Central / Westminster">
         <div>
@@ -969,7 +1110,8 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
     </div>
 
-    <h3>Travel times from each area</h3>
+    <details class="more">
+      <summary>Travel times from each London area</summary>
     <p style="font-size:0.95rem; color:#666;">One-way Tube and walking times from TfL weekday timetables, door-to-door including station walks, to the key sights and Heathrow Terminal 2. Scroll sideways to see every destination.</p>
     <div class="travel-table-wrap">
       <table class="travel-table">
@@ -1034,8 +1176,10 @@ footer a { color: var(--gold); text-decoration: none; }
       </table>
     </div>
     <p class="travel-note">For Thursday 22 July’s 10:25 AM United flight from Heathrow Terminal 2, plan to arrive by ~7:30 AM (leave the hotel around 6:15–6:45 AM depending on area).</p>
+    </details>
 
-    <h3>Night 1 — Monday 19 July (Arrival: Classic British / West End)</h3>
+    <h3 id="london-dinner-mon">London dinner, Monday</h3>
+    <p class="lede">Arrival night. Pick any places that sound good.</p>
     <div class="poll" data-poll="london-dinner-mon">
       <div class="poll-option" data-option="Rules">
         <div>
@@ -1070,7 +1214,7 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
     </div>
 
-    <h3>Night 2 — Tuesday 20 July (Borough / City / Historic)</h3>
+    <h3 id="london-dinner-tue">London dinner, Tuesday</h3>
     <div class="poll" data-poll="london-dinner-tue">
       <div class="poll-option" data-option="St. John">
         <div>
@@ -1111,7 +1255,7 @@ footer a { color: var(--gold); text-decoration: none; }
       </div>
     </div>
 
-    <h3>Night 3 — Wednesday 21 July (Farewell: Celebratory)</h3>
+    <h3 id="london-dinner-wed">London dinner, Wednesday</h3>
     <div class="poll" data-poll="london-dinner-wed">
       <div class="poll-option" data-option="Clos Maggiore">
         <div>
@@ -1154,15 +1298,19 @@ footer a { color: var(--gold); text-decoration: none; }
   </section>
 
   <section class="section">
-    <h2>Current Poll Results</h2>
+    <h2>How the group is voting</h2>
     <div id="results-summary" class="summary-box">Vote on the options above. Shared totals update for everyone.</div>
-    <button class="btn" onclick="resetVotes()">Reset all votes</button>
+    <details class="more">
+      <summary>Organizer tools</summary>
+      <p>Resetting clears every shared vote. This affects everyone.</p>
+      <button class="btn" onclick="resetVotes()">Reset all votes</button>
+    </details>
   </section>
 </div>
 
 <footer>
   <p style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;">France · Scotland · London</p>
-  <p>A private itinerary for Ben Drake · July 2027</p>
+  <p>A private trip page for friends · July 2027</p>
 </footer>
 
 <!-- Modals -->
@@ -3008,9 +3156,12 @@ function initCommentForm() {
     document.getElementById('comment-count-hint').textContent = textInput.value.length + ' / ' + COMMENT_MAX;
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && document.getElementById('comment-modal').classList.contains('open')) {
+    if (e.key !== 'Escape') return;
+    if (document.getElementById('comment-modal').classList.contains('open')) {
       closeCommentModal();
+      return;
     }
+    document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open'));
   });
 }
 
