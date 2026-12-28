@@ -26,7 +26,7 @@ body {
 }
 header {
   text-align: center;
-  padding: 2.1rem 1.2rem 1.15rem;
+  padding: 1.45rem 1.2rem 0.9rem;
   color: white;
   position: relative;
   background: linear-gradient(180deg, rgba(10,22,40,0.9), rgba(10,22,40,0.7)), url('https://images.squarespace-cdn.com/content/v1/5675d7b05a5668f86eba496c/c14db7f8-819a-46d1-9390-69d3fee17d49/IMG_9857+resize.JPG') center/cover;
@@ -37,7 +37,7 @@ header h1 {
   font-weight: 500;
   letter-spacing: 0.03em;
 }
-.gold-line { width: 70px; height: 2px; background: var(--gold); margin: 1rem auto; }
+.gold-line { width: 70px; height: 2px; background: var(--gold); margin: 0.7rem auto; }
 .container { max-width: 960px; margin: 0 auto; padding: 0 1.2rem 4rem; }
 .section {
   background: rgba(250,248,245,0.95);
@@ -482,7 +482,12 @@ footer a { color: var(--gold); text-decoration: none; }
   .rental-sep { display: none; }
 }
 @media (max-width: 600px) {
-  .section { padding: 1.4rem 1rem; }
+  header { padding: 1rem 1rem 0.65rem; }
+  header h1 { font-size: 2rem; }
+  .purpose { font-size: 0.95rem; }
+  .gold-line { margin: 0.5rem auto; }
+  .section { padding: 1.05rem 0.9rem; }
+  .section h2 { font-size: 1.55rem; }
   .poll-option { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
   .poll-actions { width: 100%; }
   .comment-form-row { flex-direction: column; align-items: stretch; }
@@ -510,58 +515,15 @@ footer a { color: var(--gold); text-decoration: none; }
   font-size: 1.02rem;
   margin-bottom: 0.8rem;
 }
-.booked-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.7rem;
-  margin: 1rem 0 0.4rem;
-}
-.booked-grid div {
-  background: #fffdf8;
-  border: 1px solid rgba(201,162,39,0.28);
-  border-radius: 4px;
-  padding: 0.8rem 0.85rem;
-}
-.booked-grid strong {
-  display: block;
-  color: var(--navy);
-  font-weight: 500;
-  margin-bottom: 0.2rem;
-}
-.booked-grid span {
-  display: block;
+.booked-line {
+  margin: 0.7rem 0 0.2rem;
   color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.4;
+  font-size: 0.95rem;
 }
-.decision-groups {
-  display: grid;
-  gap: 0.85rem;
-  margin-top: 0.8rem;
+.poll-option > div:first-child {
+  min-width: 0;
+  padding-right: 0.7rem;
 }
-.decision-groups div {
-  background: #fffdf8;
-  border-left: 3px solid var(--gold);
-  padding: 0.75rem 0.9rem;
-}
-.decision-groups strong {
-  display: block;
-  color: var(--navy);
-  font-weight: 500;
-  margin-bottom: 0.35rem;
-}
-.decision-groups a {
-  display: inline-block;
-  color: var(--navy);
-  margin: 0.2rem 0.45rem 0.2rem 0;
-  padding: 0.28rem 0.65rem;
-  text-decoration: none;
-  border: 1px solid rgba(201,162,39,0.55);
-  border-radius: 2px;
-  background: #fff;
-}
-.decision-groups a:hover { background: var(--navy); color: var(--gold-soft); }
-.stay-jumps { margin-top: 0.85rem; }
 details.more {
   margin: 0.9rem 0 0.2rem;
   background: #fffdf8;
@@ -577,9 +539,7 @@ details.more summary {
 }
 details.more[open] { padding-bottom: 0.8rem; }
 .section h2 + .lede { margin-top: -0.15rem; }
-@media (max-width: 700px) {
-  .booked-grid { grid-template-columns: 1fr; }
-}
+#start .lede { margin-bottom: 0.45rem; }
 </style>
 </head>
 <body>
@@ -593,46 +553,9 @@ details.more[open] { padding-bottom: 0.8rem; }
 
 <div class="container">
   <section class="section" id="start">
-    <h2>Please weigh in</h2>
-    <p class="lede">If you only have a minute, start with where we stay. You can pick more than one option, change a vote, or leave a short comment.</p>
-    <div class="decision-groups stay-jumps">
-      <div>
-        <strong>Where we stay</strong>
-        <a href="#paris-hotel">Paris hotel</a>
-        <a href="#normandy-base">Normandy base</a>
-        <a href="#london-area">London area</a>
-      </div>
-    </div>
-    <div class="booked-grid">
-      <div>
-        <strong>Flights booked</strong>
-        <span>Dallas to Paris, then London home on July 22</span>
-      </div>
-      <div>
-        <strong>Scotland stay booked</strong>
-        <span>Airbnb in Perth, July 16–19</span>
-      </div>
-      <div>
-        <strong>Cars booked</strong>
-        <span>One in France, one in Scotland</span>
-      </div>
-    </div>
-    <div class="decision-groups">
-      <div>
-        <strong>How we travel</strong>
-        <a href="#paris-to-edi">Paris to Edinburgh</a>
-        <a href="#edi-to-london">Edinburgh to London</a>
-      </div>
-      <div>
-        <strong>Meals and one Paris evening</strong>
-        <a href="#eiffel-tower">Eiffel Tower</a>
-        <a href="#paris-dining">Paris dinner</a>
-        <a href="#scotland-dining">Scotland arrival dinner</a>
-        <a href="#standrews-lunch">St Andrews lunch</a>
-        <a href="#standrews-dinner">St Andrews dinner</a>
-        <a href="#london-dinner-mon">London dinners</a>
-      </div>
-    </div>
+    <h2>Please vote</h2>
+    <p class="lede">Where we stay and how we travel come first. Meals are further down.</p>
+    <p class="booked-line">Already booked: Dallas to Paris flights, London home on July 22, the Perth Airbnb for July 16–19, and cars in France and Scotland.</p>
     <details class="more">
       <summary>Reservation details</summary>
       <div class="summary-box">
@@ -648,13 +571,6 @@ details.more[open] { padding-bottom: 0.8rem; }
   <section class="section" id="paris">
     <h2 id="paris-hotel">Paris hotel</h2>
     <p class="lede">We land Monday morning. Which hotel do you prefer?</p>
-    <details class="more">
-      <summary>Why we book the night of July 11</summary>
-      <div class="summary-box">
-        <strong>Early check-in plan:</strong> Book the Paris hotel starting the night of <strong>11 July</strong>. The room is then ready when we arrive mid-morning on 12 July after the overnight flight.<br><br>
-        <strong>After booking:</strong> Email the hotel and keep a copy. Say we arrive the morning of 12 July after an overnight flight, and that the 11 July night is only to secure early access. Ask them to confirm they will not treat it as a no-show.
-      </div>
-    </details>
     <div class="poll" data-poll="paris-hotel">
       <div class="poll-option" data-option="Pullman Paris Tour Eiffel">
         <div>
@@ -689,6 +605,13 @@ details.more[open] { padding-bottom: 0.8rem; }
     </div>
 
     <details class="more">
+      <summary>Why we book the night of July 11</summary>
+      <div class="summary-box">
+        <strong>Early check-in plan:</strong> Book the Paris hotel starting the night of <strong>11 July</strong>. The room is then ready when we arrive mid-morning on 12 July after the overnight flight.<br><br>
+        <strong>After booking:</strong> Email the hotel and keep a copy. Say we arrive the morning of 12 July after an overnight flight, and that the 11 July night is only to secure early access. Ask them to confirm they will not treat it as a no-show.
+      </div>
+    </details>
+    <details class="more">
       <summary>Monday in Paris, July 12</summary>
       <p><strong>Arrive Paris CDG ~07:45</strong> (UA915 from IAD). Transfer to the hotel for early check-in.</p>
       <ul>
@@ -697,105 +620,11 @@ details.more[open] { padding-bottom: 0.8rem; }
         <li>Evening: Eiffel Tower and dinner with views.</li>
       </ul>
     </details>
-    <h3 id="eiffel-tower">Eiffel Tower</h3>
-    <p class="lede">Should we book a time to go up?</p>
-    <div class="poll" data-poll="eiffel-tower">
-      <div class="poll-option" data-option="Yes, book a time">
-        <div>
-          <strong>Yes, book a time</strong> — Try to reserve a timed ascent of the Tower
-        </div>
-        <div><button class="vote-btn" onclick="vote('eiffel-tower','Yes, book a time',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="No, skip the ascent">
-        <div>
-          <strong>No, skip the ascent</strong> — Enjoy the Tower from the ground and keep the evening flexible
-        </div>
-        <div><button class="vote-btn" onclick="vote('eiffel-tower','No, skip the ascent',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-    </div>
-    <h3 id="paris-dining">Paris dinner</h3>
-    <p class="lede">Pick any places that sound good. Tap a name for details.</p>
-    <div class="poll" data-poll="paris-dining">
-      <div class="poll-option" data-option="Le Jules Verne">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-jules')">Le Jules Verne</a></strong> — Michelin-starred inside the Tower
-        </div>
-        <div>
-          <button class="vote-btn" onclick="vote('paris-dining','Le Jules Verne',this)">Vote</button>
-          <span class="vote-count">0 votes</span>
-        </div>
-      </div>
-      <div class="poll-option" data-option="Madame Brasserie">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-madame')">Madame Brasserie</a></strong> — Contemporary brasserie on the Tower’s 1st floor
-        </div>
-        <div>
-          <button class="vote-btn" onclick="vote('paris-dining','Madame Brasserie',this)">Vote</button>
-          <span class="vote-count">0 votes</span>
-        </div>
-      </div>
-      <div class="poll-option" data-option="Les Ombres">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-ombres')">Les Ombres</a></strong> — Rooftop with excellent Tower views at Quai Branly
-        </div>
-        <div>
-          <button class="vote-btn" onclick="vote('paris-dining','Les Ombres',this)">Vote</button>
-          <span class="vote-count">0 votes</span>
-        </div>
-      </div>
-      <div class="poll-option" data-option="Les Cocottes Tour Eiffel">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-cocottes')">Les Cocottes Tour Eiffel</a></strong> — Casual bistronomic French, close to the Tower
-        </div>
-        <div>
-          <button class="vote-btn" onclick="vote('paris-dining','Les Cocottes Tour Eiffel',this)">Vote</button>
-          <span class="vote-count">0 votes</span>
-        </div>
-      </div>
-      <div class="poll-option" data-option="Café de Mars">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-cafemars')">Café de Mars</a></strong> — Relaxed neighborhood bistro near Champ de Mars
-        </div>
-        <div>
-          <button class="vote-btn" onclick="vote('paris-dining','Café de Mars',this)">Vote</button>
-          <span class="vote-count">0 votes</span>
-        </div>
-      </div>
-      <div class="poll-option" data-option="Just find something that day - no reservations">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-walkin-paris')">Just find something that day - no reservations</a></strong> — Walk-in spots near the Eiffel Tower
-          <div><button class="details-btn" onclick="openModal('modal-walkin-paris')">Walk-in ideas</button></div>
-        </div>
-        <div>
-          <button class="vote-btn" onclick="vote('paris-dining','Just find something that day - no reservations',this)">Vote</button>
-          <span class="vote-count">0 votes</span>
-        </div>
-      </div>
-    </div>
   </section>
 
   <section class="section" id="normandy">
     <h2 id="normandy-base">Normandy base</h2>
     <p class="lede">July 13–15. We drive west in the reserved car. Where should we stay?</p>
-    <details class="more">
-      <summary>Normandy days and the reserved car</summary>
-      <p>Pick up the National automatic SUV on Tuesday 13 July and drive west. Base near Bayeux or Caen for the D-Day beaches, American Cemetery, Bayeux Tapestry, and Mont-Saint-Michel.</p>
-      <ul>
-        <li>One major site or beach area per day, with time for the countryside and local food.</li>
-        <li>Return the car Friday 16 July at Paris CDG before the flight to Edinburgh.</li>
-      </ul>
-      <article class="rental-card">
-        <div class="rental-card-head">
-          <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
-          <div class="rental-vehicle">Premium SUV Automatic (Volvo XC60 or similar)</div>
-        </div>
-        <div class="rental-times">
-          <div class="rental-leg"><strong>Pickup:</strong> Tue Jul 13, 10:00 AM · Paris D17 – Ternes (38 Av. des Ternes)</div>
-          <span class="rental-sep" aria-hidden="true">|</span>
-          <div class="rental-leg"><strong>Drop-off:</strong> Fri Jul 16, 12:00 PM · Paris CDG Airport</div>
-        </div>
-      </article>
-    </details>
     <div class="poll" data-poll="normandy-base">
       <div class="poll-option" data-option="Bayeux">
         <div>
@@ -822,255 +651,30 @@ details.more[open] { padding-bottom: 0.8rem; }
         <div><button class="vote-btn" onclick="vote('normandy-base','Airbnb / Rental',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
     </div>
-  </section>
-
-  <section class="section" id="scotland">
-    <h2 id="paris-to-edi">Paris to Edinburgh</h2>
-    <p class="lede">Friday, July 16. Which flight times work for you?</p>
     <details class="more">
-      <summary>Scotland weekend and the reserved car</summary>
-      <p>After returning the France car, fly to Edinburgh. Pick up the reserved 7-seater at Edinburgh Airport and drive to the Airbnb in Perth, about 55 minutes away. The 155th Open is at St Andrews through July 18.</p>
+      <summary>Normandy days and the reserved car</summary>
+      <p>Pick up the National automatic SUV on Tuesday 13 July and drive west. Base near Bayeux or Caen for the D-Day beaches, American Cemetery, Bayeux Tapestry, and Mont-Saint-Michel.</p>
+      <ul>
+        <li>One major site or beach area per day, with time for the countryside and local food.</li>
+        <li>Return the car Friday 16 July at Paris CDG before the flight to Edinburgh.</li>
+      </ul>
       <article class="rental-card">
         <div class="rental-card-head">
           <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
-          <div class="rental-vehicle">7-Seater SUV Manual (Peugeot 5008 or similar)</div>
+          <div class="rental-vehicle">Premium SUV Automatic (Volvo XC60 or similar)</div>
         </div>
         <div class="rental-times">
-          <div class="rental-leg"><strong>Pickup:</strong> Fri Jul 16, 12:00 PM · Edinburgh Airport (EDI)</div>
+          <div class="rental-leg"><strong>Pickup:</strong> Tue Jul 13, 10:00 AM · Paris D17 – Ternes (38 Av. des Ternes)</div>
           <span class="rental-sep" aria-hidden="true">|</span>
-          <div class="rental-leg"><strong>Drop-off:</strong> Mon Jul 19, 12:00 PM · Edinburgh Airport (EDI)</div>
+          <div class="rental-leg"><strong>Drop-off:</strong> Fri Jul 16, 12:00 PM · Paris CDG Airport</div>
         </div>
       </article>
-      <p class="price-note">Fares below are estimated per adult, including 1 checked bag, in USD. Bag fees are estimates. Rates can change.</p>
-      <div class="summary-box">
-        <strong>The 155th Open</strong> at the Old Course, St Andrews (11–18 July 2027). The weekend stay covers the later rounds.
-      </div>
     </details>
-    <div class="poll" data-poll="paris-to-edi">
-      <div class="poll-option" data-option="easyJet CDG → EDI 10:35">
-        <div>
-          <strong>easyJet CDG → EDI 10:35</strong> — ~$145 · 10:35 → 11:20 · 1h 45m
-          <div class="poll-preview">Morning flight from CDG. Price includes a checked bag estimate.</div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-to-edi','easyJet CDG → EDI 10:35',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="easyJet CDG → EDI 21:55">
-        <div>
-          <strong>easyJet CDG → EDI 21:55</strong> — ~$177 · 21:55 → 22:45 · 1h 50m
-          <div class="poll-preview">Late evening flight from CDG. Price includes a checked bag estimate.</div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-to-edi','easyJet CDG → EDI 21:55',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Ryanair BVA → EDI 16:10">
-        <div>
-          <strong>Ryanair BVA → EDI 16:10</strong> — ~$147 · 16:10 → 16:50 · 1h 40m
-          <div class="poll-preview">Leaves from Beauvais, about 1 hour 15 minutes north of Paris.</div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-to-edi','Ryanair BVA → EDI 16:10',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Air France CDG → EDI 09:40 Basic">
-        <div>
-          <strong>Air France CDG → EDI 09:40 Basic</strong> — ~$514 · 09:40 → 10:35 · 1h 55m
-          <div class="poll-preview">Morning Air France from CDG. Basic fare; bag rules are in the fare note above.</div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 09:40 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Air France CDG → EDI 16:25 Basic">
-        <div>
-          <strong>Air France CDG → EDI 16:25 Basic</strong> — ~$535 · 16:25 → 17:15 · 1h 50m
-          <div class="poll-preview">Afternoon Air France from CDG. Basic fare; bag rules are in the fare note above.</div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 16:25 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Air France CDG → EDI 20:00 Basic">
-        <div>
-          <strong>Air France CDG → EDI 20:00 Basic</strong> — ~$444 · 20:00 → 20:50 · 1h 50m
-          <div class="poll-preview">Evening Air France from CDG. Basic fare; bag rules are in the fare note above.</div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 20:00 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-    </div>
-    <h3 id="scotland-dining">Scotland arrival dinner</h3>
-    <p class="lede">Friday night. Pick any places that sound good.</p>
-    <div class="poll" data-poll="scotland-dining">
-      <div class="poll-option" data-option="The Witchery">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-witchery')">The Witchery by the Castle</a></strong> — Gothic fine dining, Edinburgh
-        </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','The Witchery',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Dishoom Edinburgh">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-dishoom')">Dishoom Edinburgh</a></strong> — Lively Bombay-style, great for groups
-        </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','Dishoom Edinburgh',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="The North Port">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-north-port')">The North Port</a></strong> — Modern Scottish in a restored 18th-century building (Perth)
-        </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','The North Port',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="63 Tay Street">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-63-tay')">63 Tay Street</a></strong> — Award-winning relaxed fine dining using Perthshire produce (Perth)
-        </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','63 Tay Street',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Deans">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-deans')">Deans</a></strong> — Modern Scottish/British with a cozy retro feel (Perth)
-        </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','Deans',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Café Tabou">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-cafe-tabou')">Café Tabou</a></strong> — Long-running French brasserie with moules, seafood, and steaks (Perth)
-        </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','Café Tabou',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Paco's">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-pacos')">Paco's</a></strong> — Casual, family-friendly all-rounder (steaks, burgers, pasta, seafood, Mexican) (Perth)
-        </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','Paco\'s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Just find something that day - no reservations">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-walkin-scotland')">Just find something that day - no reservations</a></strong> — Walk-in pubs and casual spots in Edinburgh or Perth
-          <div><button class="details-btn" onclick="openModal('modal-walkin-scotland')">Walk-in ideas</button></div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('scotland-dining','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-    </div>
-
-    <h3 id="standrews-lunch">St Andrews lunch</h3>
-    <p class="lede">Saturday and Sunday. Places near the Old Course fill up during The Open.</p>
-    <div class="poll" data-poll="standrews-lunch">
-      <div class="poll-option" data-option="Clarets">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-clarets')">Clarets</a></strong> — All-day brasserie in R&A World Golf Museum, Old Course views
-        </div>
-        <div><button class="vote-btn" onclick="vote('standrews-lunch','Clarets',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="The Jigger Inn">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-jigger')">The Jigger Inn</a></strong> — Classic 19th-hole pub at Old Course Hotel
-        </div>
-        <div><button class="vote-btn" onclick="vote('standrews-lunch','The Jigger Inn',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Forgan’s">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-forgans')">Forgan’s</a></strong> — Central Scottish comfort food, reliable
-        </div>
-        <div><button class="vote-btn" onclick="vote('standrews-lunch','Forgan’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Just find something that day - no reservations">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-walkin-standrews')">Just find something that day - no reservations</a></strong> — Walk-in fish and chips, burgers, and casual town spots
-          <div><button class="details-btn" onclick="openModal('modal-walkin-standrews')">Walk-in ideas</button></div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('standrews-lunch','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-    </div>
-
-    <h3 id="standrews-dinner">St Andrews dinner</h3>
-    <p class="lede">Open weekend dinners book up early.</p>
-    <div class="poll" data-poll="standrews-dinner">
-      <div class="poll-option" data-option="Road Hole Restaurant">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-roadhole')">Road Hole Restaurant</a></strong> — Fine dining at Old Course Hotel, views over the 17th
-        </div>
-        <div><button class="vote-btn" onclick="vote('standrews-dinner','Road Hole Restaurant',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="The Seafood Ristorante">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-seafood')">The Seafood Ristorante</a></strong> — Iconic glass cube, bay views, Michelin-recommended
-        </div>
-        <div><button class="vote-btn" onclick="vote('standrews-dinner','The Seafood Ristorante',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Ondine">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-ondine')">Ondine Oyster & Grill</a></strong> — Contemporary seafood with West Sands views
-        </div>
-        <div><button class="vote-btn" onclick="vote('standrews-dinner','Ondine',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Just find something that day - no reservations">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-walkin-standrews')">Just find something that day - no reservations</a></strong> — Walk-in fish and chips, burgers, and casual town spots
-          <div><button class="details-btn" onclick="openModal('modal-walkin-standrews')">Walk-in ideas</button></div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('standrews-dinner','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-    </div>
   </section>
 
-  <section class="section" id="london">
-    <h2 id="edi-to-london">Edinburgh to London</h2>
-    <p class="lede">Monday, July 19. Train or flight?</p>
-    <details class="more">
-      <summary>London days, July 19–22</summary>
-      <p>After London, we fly home Thursday 22 July from Heathrow on UA17.</p>
-      <ul>
-        <li>Tower of London (Crown Jewels, Yeoman Warder tour) — timed tickets.</li>
-        <li>Westminster Abbey.</li>
-        <li>Buckingham Palace exterior / Changing of the Guard (check schedule).</li>
-        <li>Harry Potter Studio Tour — book timed entry well ahead.</li>
-        <li>Optional: London Eye, Thames cruise, or Covent Garden/Soho evening.</li>
-      </ul>
-    </details>
-    <div class="poll" data-poll="edi-to-london">
-      <div class="poll-option" data-option="Train — Edinburgh Waverley → London King’s Cross / Euston">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-edi-london-train')">Train — Edinburgh Waverley → London King’s Cross / Euston</a></strong> — ~4.5–5 hours city centre to city centre
-          <div class="poll-preview">No airport transfers or security queues; scenic East Coast ride. LNER, Lumo, and Avanti West Coast options in the details.</div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('edi-to-london','Train — Edinburgh Waverley → London King’s Cross / Euston',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-      <div class="poll-option" data-option="Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)">
-        <div>
-          <strong><a class="title-link" onclick="openModal('modal-edi-london-flight')">Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)</a></strong> — ~4–4.5 hours door-to-door via Heathrow
-          <div class="poll-preview">Live Monday 19 July 2027 nonstop fares from ~$98 (with 1 checked bag est.). Heathrow has the best connection into central London.</div>
-        </div>
-        <div><button class="vote-btn" onclick="vote('edi-to-london','Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)',this)">Vote</button> <span class="vote-count">0 votes</span></div>
-      </div>
-    </div>
-    <details class="more">
-      <summary>Train and flight timing and prices</summary>
-    <p class="price-note">Timing and USD price comparison for Monday, 19 July 2027. July 2027 rail tickets typically open ~12–26 weeks ahead. Train fares below are typical advance/walk-up prices converted to USD at $1.28 per pound. Flight fares are estimated per adult including 1 checked bag.</p>
-    <div class="travel-table-wrap">
-      <table class="travel-table fare-table">
-        <thead>
-          <tr>
-            <th>Option</th>
-            <th>Door-to-door</th>
-            <th>Typical timing</th>
-            <th>Typical USD fare</th>
-            <th>Notes</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Train<br><span style="font-weight:400;color:var(--muted);">Waverley → King’s Cross / Euston</span></td>
-            <td>~4.5–5 hours city centre to city centre</td>
-            <td>LNER ~4h 11m · Lumo ~4h 10m–4h 20m · Avanti direct ~5h 38m–6h 06m</td>
-            <td>Lumo advance ~$32–$45 · LNER advance ~$44–$77 · Avanti from ~$41</td>
-            <td>No airport transfers or security queues. Book 8+ weeks ahead for the lowest Advance fares.</td>
-          </tr>
-          <tr>
-            <td>Flight<br><span style="font-weight:400;color:var(--muted);">EDI → LHR / LGW / LTN / STN</span></td>
-            <td>~4–4.5 hours via Heathrow; longer from Stansted or Luton</td>
-            <td>1h 10m–1h 40m in the air, plus ~45–60 min to EDI, ~90 min security/boarding, and ~30–60 min into central London</td>
-            <td>From ~$98 (easyJet Luton) · BA Heathrow from ~$147.20 · easyJet Gatwick from ~$130 (with 1 checked bag est.)</td>
-            <td>Heathrow has the best airport connection into central London (Heathrow Express / Elizabeth Line / Piccadilly Line).</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="travel-note">Open the train or flight option above for the full operator and timetable breakdown. Scroll sideways on a small screen to see every column.</p>
-    </details>
-    <h3 id="london-area">London area</h3>
-    <p class="lede">Where should we stay? Tap Compare if you want hotel prices.</p>
+  <section class="section" id="london-stay">
+    <h2 id="london-area">London area</h2>
+    <p class="lede">July 19–22. Where should we stay? Tap Compare if you want hotel prices.</p>
     <div class="poll" data-poll="london-area">
       <div class="poll-option" data-option="Central / Westminster">
         <div>
@@ -1181,37 +785,361 @@ details.more[open] { padding-bottom: 0.8rem; }
     </div>
     <p class="travel-note">For Thursday 22 July’s 10:25 AM United flight from Heathrow Terminal 2, plan to arrive by ~7:30 AM (leave the hotel around 6:15–6:45 AM depending on area).</p>
     </details>
+  </section>
 
+  <section class="section" id="scotland">
+    <h2 id="paris-to-edi">Paris to Edinburgh</h2>
+    <p class="lede">Friday, July 16. Which flight times work for you? Fares are estimated per adult, including 1 checked bag.</p>
+    <div class="poll" data-poll="paris-to-edi">
+      <div class="poll-option" data-option="easyJet CDG → EDI 10:35">
+        <div>
+          <strong>easyJet CDG → EDI 10:35</strong> — about $145 per person · 10:35 → 11:20 · 1h 45m
+          <div class="poll-preview">Morning flight from CDG. Price includes a checked bag estimate.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','easyJet CDG → EDI 10:35',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="easyJet CDG → EDI 21:55">
+        <div>
+          <strong>easyJet CDG → EDI 21:55</strong> — about $177 per person · 21:55 → 22:45 · 1h 50m
+          <div class="poll-preview">Late evening flight from CDG. Price includes a checked bag estimate.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','easyJet CDG → EDI 21:55',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Ryanair BVA → EDI 16:10">
+        <div>
+          <strong>Ryanair BVA → EDI 16:10</strong> — about $147 per person · 16:10 → 16:50 · 1h 40m
+          <div class="poll-preview">Leaves from Beauvais, about 1 hour 15 minutes north of Paris.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','Ryanair BVA → EDI 16:10',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Air France CDG → EDI 09:40 Basic">
+        <div>
+          <strong>Air France CDG → EDI 09:40 Basic</strong> — about $514 per person · 09:40 → 10:35 · 1h 55m
+          <div class="poll-preview">Morning Air France from CDG. Basic fare; bag rules are in the fare note below.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 09:40 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Air France CDG → EDI 16:25 Basic">
+        <div>
+          <strong>Air France CDG → EDI 16:25 Basic</strong> — about $535 per person · 16:25 → 17:15 · 1h 50m
+          <div class="poll-preview">Afternoon Air France from CDG. Basic fare; bag rules are in the fare note below.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 16:25 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Air France CDG → EDI 20:00 Basic">
+        <div>
+          <strong>Air France CDG → EDI 20:00 Basic</strong> — about $444 per person · 20:00 → 20:50 · 1h 50m
+          <div class="poll-preview">Evening Air France from CDG. Basic fare; bag rules are in the fare note below.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('paris-to-edi','Air France CDG → EDI 20:00 Basic',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+    <details class="more">
+      <summary>Scotland weekend and the reserved car</summary>
+      <p>After returning the France car, fly to Edinburgh. Pick up the reserved 7-seater at Edinburgh Airport and drive to the Airbnb in Perth, about 55 minutes away. The 155th Open is at St Andrews through July 18.</p>
+      <article class="rental-card">
+        <div class="rental-card-head">
+          <div class="rental-status"><strong>Reserved</strong> · National Car Rental</div>
+          <div class="rental-vehicle">7-Seater SUV Manual (Peugeot 5008 or similar)</div>
+        </div>
+        <div class="rental-times">
+          <div class="rental-leg"><strong>Pickup:</strong> Fri Jul 16, 12:00 PM · Edinburgh Airport (EDI)</div>
+          <span class="rental-sep" aria-hidden="true">|</span>
+          <div class="rental-leg"><strong>Drop-off:</strong> Mon Jul 19, 12:00 PM · Edinburgh Airport (EDI)</div>
+        </div>
+      </article>
+      <p class="price-note">Fares above are estimated per adult, including 1 checked bag, in USD. Bag fees are estimates. Rates can change.</p>
+      <div class="summary-box">
+        <strong>The 155th Open</strong> at the Old Course, St Andrews (11–18 July 2027). The weekend stay covers the later rounds.
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="london">
+    <h2 id="edi-to-london">Edinburgh to London</h2>
+    <p class="lede">Monday, July 19. Train or flight?</p>
+    <div class="poll" data-poll="edi-to-london">
+      <div class="poll-option" data-option="Train — Edinburgh Waverley → London King’s Cross / Euston">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-edi-london-train')">Train — Edinburgh Waverley → London King’s Cross / Euston</a></strong> — about $48 per person · ~4.5–5 hours city centre to city centre
+          <div class="poll-preview">No airport transfers or security queues; scenic East Coast ride. LNER, Lumo, and Avanti West Coast options in the details.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('edi-to-london','Train — Edinburgh Waverley → London King’s Cross / Euston',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-edi-london-flight')">Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)</a></strong> — about $177 per person · ~4–4.5 hours door-to-door via Heathrow
+          <div class="poll-preview">Live Monday 19 July 2027 nonstop fares from ~$98 (with 1 checked bag est.). Heathrow has the best connection into central London.</div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('edi-to-london','Flight — Edinburgh (EDI) → London (LHR / LGW / LTN / STN)',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+    <details class="more">
+      <summary>London days, July 19–22</summary>
+      <p>After London, we fly home Thursday 22 July from Heathrow on UA17.</p>
+      <ul>
+        <li>Tower of London (Crown Jewels, Yeoman Warder tour) — timed tickets.</li>
+        <li>Westminster Abbey.</li>
+        <li>Buckingham Palace exterior / Changing of the Guard (check schedule).</li>
+        <li>Harry Potter Studio Tour — book timed entry well ahead.</li>
+        <li>Optional: London Eye, Thames cruise, or Covent Garden/Soho evening.</li>
+      </ul>
+    </details>
+    <details class="more">
+      <summary>Train and flight timing and prices</summary>
+    <p class="price-note">Timing and USD price comparison for Monday, 19 July 2027. July 2027 rail tickets typically open ~12–26 weeks ahead. Train fares below are typical advance/walk-up prices converted to USD at $1.28 per pound. Flight fares are estimated per adult including 1 checked bag.</p>
+    <div class="travel-table-wrap">
+      <table class="travel-table fare-table">
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Door-to-door</th>
+            <th>Typical timing</th>
+            <th>Typical USD fare</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Train<br><span style="font-weight:400;color:var(--muted);">Waverley → King’s Cross / Euston</span></td>
+            <td>~4.5–5 hours city centre to city centre</td>
+            <td>LNER ~4h 11m · Lumo ~4h 10m–4h 20m · Avanti direct ~5h 38m–6h 06m</td>
+            <td>Lumo advance ~$32–$45 · LNER advance ~$44–$77 · Avanti from ~$41</td>
+            <td>No airport transfers or security queues. Book 8+ weeks ahead for the lowest Advance fares.</td>
+          </tr>
+          <tr>
+            <td>Flight<br><span style="font-weight:400;color:var(--muted);">EDI → LHR / LGW / LTN / STN</span></td>
+            <td>~4–4.5 hours via Heathrow; longer from Stansted or Luton</td>
+            <td>1h 10m–1h 40m in the air, plus ~45–60 min to EDI, ~90 min security/boarding, and ~30–60 min into central London</td>
+            <td>From ~$98 (easyJet Luton) · BA Heathrow from ~$147.20 · easyJet Gatwick from ~$130 (with 1 checked bag est.)</td>
+            <td>Heathrow has the best airport connection into central London (Heathrow Express / Elizabeth Line / Piccadilly Line).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="travel-note">Open the train or flight option above for the full operator and timetable breakdown. Scroll sideways on a small screen to see every column.</p>
+    </details>
+  </section>
+
+  <section class="section" id="paris-evening">
+    <h2>Monday evening in Paris</h2>
+    <p class="lede">July 12. Prices below are approximate per person.</p>
+    <h3 id="eiffel-tower">Eiffel Tower</h3>
+    <p class="lede">Should we book a time to go up?</p>
+    <div class="poll" data-poll="eiffel-tower">
+      <div class="poll-option" data-option="Yes, book a time">
+        <div>
+          <strong>Yes, book a time</strong> — Try to reserve a timed ascent of the Tower
+        </div>
+        <div><button class="vote-btn" onclick="vote('eiffel-tower','Yes, book a time',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="No, skip the ascent">
+        <div>
+          <strong>No, skip the ascent</strong> — Enjoy the Tower from the ground and keep the evening flexible
+        </div>
+        <div><button class="vote-btn" onclick="vote('eiffel-tower','No, skip the ascent',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+    <h3 id="paris-dining">Paris dinner</h3>
+    <p class="lede">Pick any places that sound good. Prices are approximate per person. Tap a name for details.</p>
+    <div class="poll" data-poll="paris-dining">
+      <div class="poll-option" data-option="Le Jules Verne">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-jules')">Le Jules Verne</a></strong> — Michelin-starred inside the Tower · about $348 per person
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Le Jules Verne',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
+      <div class="poll-option" data-option="Madame Brasserie">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-madame')">Madame Brasserie</a></strong> — Contemporary brasserie on the Tower’s 1st floor · about $119 per person
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Madame Brasserie',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
+      <div class="poll-option" data-option="Les Ombres">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-ombres')">Les Ombres</a></strong> — Rooftop with excellent Tower views at Quai Branly · about $46 per person
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Les Ombres',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
+      <div class="poll-option" data-option="Les Cocottes Tour Eiffel">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-cocottes')">Les Cocottes Tour Eiffel</a></strong> — Casual bistronomic French, close to the Tower · about $48 per person
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Les Cocottes Tour Eiffel',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
+      <div class="poll-option" data-option="Café de Mars">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-cafemars')">Café de Mars</a></strong> — Relaxed neighborhood bistro near Champ de Mars · about $43 per person
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Café de Mars',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-paris')">Just find something that day - no reservations</a></strong> — Walk-in spots near the Eiffel Tower · about $20 per person
+          <div><button class="details-btn" onclick="openModal('modal-walkin-paris')">Walk-in ideas</button></div>
+        </div>
+        <div>
+          <button class="vote-btn" onclick="vote('paris-dining','Just find something that day - no reservations',this)">Vote</button>
+          <span class="vote-count">0 votes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="scotland-meals">
+    <h2>Scotland meals</h2>
+    <p class="lede">Prices below are approximate per person.</p>
+    <h3 id="scotland-dining">Scotland arrival dinner</h3>
+    <p class="lede">Friday night in Perth. Pick any places that sound good.</p>
+    <div class="poll" data-poll="scotland-dining">
+      <div class="poll-option" data-option="The North Port">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-north-port')">The North Port</a></strong> — Modern Scottish in a restored 18th-century building (Perth) · about $35 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','The North Port',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="63 Tay Street">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-63-tay')">63 Tay Street</a></strong> — Award-winning relaxed fine dining using Perthshire produce (Perth) · about $89 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','63 Tay Street',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Deans">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-deans')">Deans</a></strong> — Modern Scottish/British with a cozy retro feel (Perth) · about $40 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Deans',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Café Tabou">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-cafe-tabou')">Café Tabou</a></strong> — Long-running French brasserie with moules, seafood, and steaks (Perth) · about $25 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Café Tabou',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Paco's">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-pacos')">Paco's</a></strong> — Casual, family-friendly all-rounder (steaks, burgers, pasta, seafood, Mexican) (Perth) · about $28 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Paco\'s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-scotland')">Just find something that day - no reservations</a></strong> — Walk-in pubs and casual spots in Perth · about $25 per person
+          <div><button class="details-btn" onclick="openModal('modal-walkin-scotland')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('scotland-dining','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+
+    <h3 id="standrews-lunch">St Andrews lunch</h3>
+    <p class="lede">Saturday and Sunday. Places near the Old Course fill up during The Open.</p>
+    <div class="poll" data-poll="standrews-lunch">
+      <div class="poll-option" data-option="Clarets">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-clarets')">Clarets</a></strong> — All-day brasserie in R&A World Golf Museum, Old Course views · about $23 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-lunch','Clarets',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="The Jigger Inn">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-jigger')">The Jigger Inn</a></strong> — Classic 19th-hole pub at Old Course Hotel · about $28 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-lunch','The Jigger Inn',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Forgan’s">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-forgans')">Forgan’s</a></strong> — Central Scottish comfort food, reliable · about $30 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-lunch','Forgan’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-standrews')">Just find something that day - no reservations</a></strong> — Walk-in fish and chips, burgers, and casual town spots · about $20 per person
+          <div><button class="details-btn" onclick="openModal('modal-walkin-standrews')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-lunch','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+
+    <h3 id="standrews-dinner">St Andrews dinner</h3>
+    <p class="lede">Open weekend dinners book up early.</p>
+    <div class="poll" data-poll="standrews-dinner">
+      <div class="poll-option" data-option="Road Hole Restaurant">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-roadhole')">Road Hole Restaurant</a></strong> — Fine dining at Old Course Hotel, views over the 17th · about $128 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-dinner','Road Hole Restaurant',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="The Seafood Ristorante">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-seafood')">The Seafood Ristorante</a></strong> — Iconic glass cube, bay views, Michelin-recommended · about $125 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-dinner','The Seafood Ristorante',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Ondine">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-ondine')">Ondine Oyster & Grill</a></strong> — Contemporary seafood with West Sands views · about $60 per person
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-dinner','Ondine',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+      <div class="poll-option" data-option="Just find something that day - no reservations">
+        <div>
+          <strong><a class="title-link" onclick="openModal('modal-walkin-standrews')">Just find something that day - no reservations</a></strong> — Walk-in fish and chips, burgers, and casual town spots · about $20 per person
+          <div><button class="details-btn" onclick="openModal('modal-walkin-standrews')">Walk-in ideas</button></div>
+        </div>
+        <div><button class="vote-btn" onclick="vote('standrews-dinner','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="london-meals">
+    <h2>London dinners</h2>
+    <p class="lede">Prices below are approximate per person.</p>
     <h3 id="london-dinner-mon">London dinner, Monday</h3>
     <p class="lede">Arrival night. Pick any places that sound good.</p>
     <div class="poll" data-poll="london-dinner-mon">
       <div class="poll-option" data-option="Rules">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-rules')">Rules</a></strong> — London’s oldest restaurant (1798), Covent Garden
+          <strong><a class="title-link" onclick="openModal('modal-rules')">Rules</a></strong> — London’s oldest restaurant (1798), Covent Garden · about $55 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-mon','Rules',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Dishoom Covent Garden">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-dishoom-cg')">Dishoom Covent Garden</a></strong> — Bombay-style café, lively and great for sharing
+          <strong><a class="title-link" onclick="openModal('modal-dishoom-cg')">Dishoom Covent Garden</a></strong> — Bombay-style café, lively and great for sharing · about $30 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-mon','Dishoom Covent Garden',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Hawksmoor Seven Dials">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-hawksmoor-sd')">Hawksmoor Seven Dials</a></strong> — Steak &amp; seafood in a former brewery
+          <strong><a class="title-link" onclick="openModal('modal-hawksmoor-sd')">Hawksmoor Seven Dials</a></strong> — Steak &amp; seafood in a former brewery · about $75 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-mon','Hawksmoor Seven Dials',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="The Wolseley">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-wolseley')">The Wolseley</a></strong> — Grand European café-restaurant on Piccadilly
+          <strong><a class="title-link" onclick="openModal('modal-wolseley')">The Wolseley</a></strong> — Grand European café-restaurant on Piccadilly · about $50 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-mon','The Wolseley',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Just find something that day - no reservations">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-walkin-london-westend')">Just find something that day - no reservations</a></strong> — Walk-in food halls and Soho counters
+          <strong><a class="title-link" onclick="openModal('modal-walkin-london-westend')">Just find something that day - no reservations</a></strong> — Walk-in food halls and Soho counters · about $30 per person
           <div><button class="details-btn" onclick="openModal('modal-walkin-london-westend')">Walk-in ideas</button></div>
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-mon','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
@@ -1222,37 +1150,37 @@ details.more[open] { padding-bottom: 0.8rem; }
     <div class="poll" data-poll="london-dinner-tue">
       <div class="poll-option" data-option="St. John">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-stjohn')">St. John</a></strong> — Nose-to-tail British, Smithfield
+          <strong><a class="title-link" onclick="openModal('modal-stjohn')">St. John</a></strong> — Nose-to-tail British, Smithfield · about $45 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-tue','St. John',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Hawksmoor Borough">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-hawksmoor-borough')">Hawksmoor Borough</a></strong> — Steak &amp; seafood by Borough Market
+          <strong><a class="title-link" onclick="openModal('modal-hawksmoor-borough')">Hawksmoor Borough</a></strong> — Steak &amp; seafood by Borough Market · about $75 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-tue','Hawksmoor Borough',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Padella">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-padella')">Padella</a></strong> — Handmade fresh pasta at Borough Market
+          <strong><a class="title-link" onclick="openModal('modal-padella')">Padella</a></strong> — Handmade fresh pasta at Borough Market · about $20 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-tue','Padella',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Blacklock City">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-blacklock')">Blacklock City</a></strong> — Chophouse with chops &amp; steaks over coals
+          <strong><a class="title-link" onclick="openModal('modal-blacklock')">Blacklock City</a></strong> — Chophouse with chops &amp; steaks over coals · about $40 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-tue','Blacklock City',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Roast">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-roast')">Roast</a></strong> — Classic British produce overlooking Borough Market
+          <strong><a class="title-link" onclick="openModal('modal-roast')">Roast</a></strong> — Classic British produce overlooking Borough Market · about $50 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-tue','Roast',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Just find something that day - no reservations">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-walkin-london-borough')">Just find something that day - no reservations</a></strong> — Walk-in Borough and City spots
+          <strong><a class="title-link" onclick="openModal('modal-walkin-london-borough')">Just find something that day - no reservations</a></strong> — Walk-in Borough and City spots · about $35 per person
           <div><button class="details-btn" onclick="openModal('modal-walkin-london-borough')">Walk-in ideas</button></div>
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-tue','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
@@ -1263,37 +1191,37 @@ details.more[open] { padding-bottom: 0.8rem; }
     <div class="poll" data-poll="london-dinner-wed">
       <div class="poll-option" data-option="Clos Maggiore">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-clos')">Clos Maggiore</a></strong> — Romantic modern European in a flower-filled conservatory
+          <strong><a class="title-link" onclick="openModal('modal-clos')">Clos Maggiore</a></strong> — Romantic modern European in a flower-filled conservatory · about $90 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-wed','Clos Maggiore',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Gymkhana">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-gymkhana')">Gymkhana</a></strong> — Two-Michelin-star Indian in Mayfair
+          <strong><a class="title-link" onclick="openModal('modal-gymkhana')">Gymkhana</a></strong> — Two-Michelin-star Indian in Mayfair · about $80 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-wed','Gymkhana',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Kerridge’s">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-kerridges')">Kerridge’s</a></strong> — Modern British by Tom Kerridge at Corinthia London
+          <strong><a class="title-link" onclick="openModal('modal-kerridges')">Kerridge’s</a></strong> — Modern British by Tom Kerridge at Corinthia London · about $80 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-wed','Kerridge’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="The Ivy">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-ivy')">The Ivy (Original West Street)</a></strong> — Glamorous British brasserie in theatre-land
+          <strong><a class="title-link" onclick="openModal('modal-ivy')">The Ivy (Original West Street)</a></strong> — Glamorous British brasserie in theatre-land · about $50 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-wed','The Ivy',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Scott’s">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-scotts')">Scott’s</a></strong> — Classic British seafood in Mayfair since 1851
+          <strong><a class="title-link" onclick="openModal('modal-scotts')">Scott’s</a></strong> — Classic British seafood in Mayfair since 1851 · about $60 per person
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-wed','Scott’s',this)">Vote</button> <span class="vote-count">0 votes</span></div>
       </div>
       <div class="poll-option" data-option="Just find something that day - no reservations">
         <div>
-          <strong><a class="title-link" onclick="openModal('modal-walkin-london-westend')">Just find something that day - no reservations</a></strong> — Walk-in food halls and Soho counters
+          <strong><a class="title-link" onclick="openModal('modal-walkin-london-westend')">Just find something that day - no reservations</a></strong> — Walk-in food halls and Soho counters · about $30 per person
           <div><button class="details-btn" onclick="openModal('modal-walkin-london-westend')">Walk-in ideas</button></div>
         </div>
         <div><button class="vote-btn" onclick="vote('london-dinner-wed','Just find something that day - no reservations',this)">Vote</button> <span class="vote-count">0 votes</span></div>
@@ -1361,24 +1289,6 @@ details.more[open] { padding-bottom: 0.8rem; }
     <h3>Café de Mars</h3>
     <div class="rec"><strong>Why choose it:</strong> Excellent local favorite on a quiet street right by the Champ de Mars (11 Rue Augereau). Casual, warm neighborhood bistro with a short seasonal menu mixing French and international flavors. Consistently high ratings and reasonable prices for the area.<br><br><strong>Why you might skip it:</strong> Small and popular — reserve ahead; no big views of the Tower.</div>
     <p>Menu & prices: <a href="https://lefooding.com/restaurants/restaurant-le-cafe-de-mars-paris-14" target="_blank">Fooding notes</a> (mains typically $20–$26; full meal often $32–$53). Strong ratings (4.6 on Google/Yelp).</p>
-  </div>
-</div>
-<div class="modal" id="modal-witchery">
-  <div class="modal-content">
-    <button class="close-btn" onclick="closeModal('modal-witchery')">&times;</button>
-    <img src="https://s3-media0.fl.yelpcdn.com/bphoto/4aD2xAerTOn1IVyLYm58eg/o.jpg" alt="The Witchery by the Castle">
-    <h3>The Witchery by the Castle</h3>
-    <div class="rec"><strong>Why choose it:</strong> Iconic gothic atmosphere right by Edinburgh Castle. Memorable Scottish fine dining, highly atmospheric.<br><br><strong>Why you might skip it:</strong> Can feel touristy and pricey; formal dress suggested. Book well ahead.</div>
-    <p>Menus: <a href="https://www.thewitchery.com/menus/a-la-carte/" target="_blank">Official à la carte</a></p>
-  </div>
-</div>
-<div class="modal" id="modal-dishoom">
-  <div class="modal-content">
-    <button class="close-btn" onclick="closeModal('modal-dishoom')">&times;</button>
-    <img src="https://img.restaurantguru.com/w550/h367/ra69-interior-Dishoom-Edinburgh-2024-08-2.jpg" alt="Dishoom Edinburgh">
-    <h3>Dishoom Edinburgh</h3>
-    <div class="rec"><strong>Why choose it:</strong> Fun, lively Bombay-café vibe. Excellent for groups, sharing plates, great value and atmosphere.<br><br><strong>Why you might skip it:</strong> Can have long waits; not the quiet special-occasion spot.</div>
-    <p>Menu: <a href="https://www.dishoom.com/edinburgh" target="_blank">Official Dishoom Edinburgh</a></p>
   </div>
 </div>
 <div class="modal" id="modal-north-port">
@@ -2329,18 +2239,8 @@ details.more[open] { padding-bottom: 0.8rem; }
 <div class="modal" id="modal-walkin-scotland">
   <div class="modal-content modal-wide">
     <button class="close-btn" onclick="closeModal('modal-walkin-scotland')">&times;</button>
-    <h3>Walk-in ideas for Edinburgh &amp; Perth</h3>
-    <div class="rec">Arrival evening: eat in Edinburgh or settle into Perth without booking ahead. Hours can change, so check the linked pages before you go.</div>
-    <h4 class="stay-tier">Edinburgh</h4>
-    <article class="stay-card">
-      <div class="stay-name"><a class="title-link" href="https://www.edinburghtourism.org/royal-mile-restaurants/" target="_blank" rel="noopener">Royal Mile Restaurants &amp; Pubs Guide</a></div>
-      <div class="stay-meta">Walk-in pubs like Deacon Brodie's, Royal Mile Tavern, and The Mitre, plus quick spots like Oink.</div>
-    </article>
-    <article class="stay-card">
-      <div class="stay-name"><a class="title-link" href="https://everythingedinburgh.com/edinburgh-old-town-pubs/" target="_blank" rel="noopener">Edinburgh Old Town Pubs</a></div>
-      <div class="stay-meta">Classic pubs for casual pints and dinner without booking.</div>
-    </article>
-    <h4 class="stay-tier">Perth (Airbnb town)</h4>
+    <h3>Walk-in ideas in Perth</h3>
+    <div class="rec">Arrival evening: settle into Perth without booking ahead. Hours can change, so check the linked pages before you go.</div>
     <article class="stay-card">
       <div class="stay-name"><a class="title-link" href="https://www.sharpscot.co.uk/best-restaurants-in-perth-scotland/" target="_blank" rel="noopener">10 Best Restaurants in Perth</a></div>
       <div class="stay-meta">Overview of Perth favorites including first-come, first-served spots.</div>
