@@ -482,7 +482,12 @@ footer a { color: var(--gold); text-decoration: none; }
   .rental-sep { display: none; }
 }
 @media (max-width: 600px) {
-  .section { padding: 1.4rem 1rem; }
+  header { padding: 1rem 1rem 0.65rem; }
+  header h1 { font-size: 2rem; }
+  .purpose { font-size: 0.95rem; }
+  .gold-line { margin: 0.5rem auto; }
+  .section { padding: 1.05rem 0.9rem; }
+  .section h2 { font-size: 1.55rem; }
   .poll-option { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
   .poll-actions { width: 100%; }
   .comment-form-row { flex-direction: column; align-items: stretch; }
@@ -534,6 +539,7 @@ details.more summary {
 }
 details.more[open] { padding-bottom: 0.8rem; }
 .section h2 + .lede { margin-top: -0.15rem; }
+#start .lede { margin-bottom: 0.45rem; }
 </style>
 </head>
 <body>
@@ -547,8 +553,8 @@ details.more[open] { padding-bottom: 0.8rem; }
 
 <div class="container">
   <section class="section" id="start">
-    <h2>Please vote on the open decisions</h2>
-    <p class="lede">Where we stay and how we travel come first. Meals are further down. You can pick more than one option, change a vote, or leave a short comment.</p>
+    <h2>Please vote</h2>
+    <p class="lede">Where we stay and how we travel come first. Meals are further down.</p>
     <p class="booked-line">Already booked: Dallas to Paris flights, London home on July 22, the Perth Airbnb for July 16–19, and cars in France and Scotland.</p>
     <details class="more">
       <summary>Reservation details</summary>
